@@ -23,6 +23,8 @@
 .oi-t button.oi-hz{cursor:pointer}
 .oi-t .oi-ic{position:absolute;inset:0;border-radius:50%}
 .oi-t .oi-ic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:50%;transition:transform .9s cubic-bezier(.2,0,0,1)}
+.oi-t .oi-ic.yukl::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%) 0 0/250% 100%;animation:oiYuk 1.1s linear infinite}
+@keyframes oiYuk{to{background-position:-250% 0}}
 .oi-t .oi-ic img.yeni{animation:oiYerles .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes oiYerles{0%{translate:0 -14%;scale:1.16;opacity:0;filter:brightness(1.25) drop-shadow(0 18px 14px rgba(0,0,0,.5))}55%{opacity:1}100%{translate:0 0;scale:1;filter:none}}
 .oi-t .oi-bos{position:absolute;inset:28%;border-radius:50%;border:1px dashed rgba(237,232,223,.3);display:grid;place-items:center;font:500 .85rem/1 system-ui;color:rgba(237,232,223,.55);transition:transform .9s cubic-bezier(.2,0,0,1)}
@@ -49,6 +51,10 @@
           const ilk = h._s === undefined; h._s = s;
           // kesitler gerçek kutudaki ışık yönünü taşır; tamburla birlikte döner
           ic.innerHTML = s ? `<img class="${ilk ? "" : "yeni"}" src="${kesit(K[s].govde)}" alt="" draggable="false">` : `<span class="oi-bos" style="transform:rotate(${-aci}deg)">${i + 1}</span>`;
+          // O06: görsel gelene kadar hazne rengiyle dolu ve parlayarak yüklenir (boş hazneden ayrı); gelmezse renk kalır
+          ic.style.background = s ? R[K[s].govde].hex : ""; ic.classList.remove("yukl");
+          const yi = ic.querySelector("img");
+          if (yi && !(yi.complete && yi.naturalWidth)) { ic.classList.add("yukl"); yi.onload = () => ic.classList.remove("yukl"); yi.onerror = () => { ic.classList.remove("yukl"); yi.remove(); }; }
         }
         const b = ic.querySelector(".oi-bos"); if (b) b.style.transform = `rotate(${-aci}deg)`;
         // rulolar tamburla döner ama logo hep dik okunur (ters dönmüş logo görünmesin)
