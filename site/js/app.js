@@ -44,6 +44,18 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !ik.hidden) isikKap
 
 /* ---------- sepet ---------- */
 let sepet = JSON.parse(localStorage.getItem("oi_sepet") || "[]");
+// O03: tutar her zaman ürün verisinden (V.fiyat) hesaplanır; sepette saklanan fiyat yalnız eski kayıtlar için yedek
+const birim = s => (V.fiyat && V.fiyat[s.tip]) ?? s.fiyat;
+sepet.forEach(s => s.fiyat = birim(s));
+// O04: kargo, tahmini teslimat ve iade aynı veriden; karar verilmemişse açıkça yazılır
+const TS = V.teslimat || {};
+const kargoUcret = ara => TS.kargo == null ? null : (TS.ucretsizEsik != null && ara >= TS.ucretsizEsik ? 0 : TS.kargo);
+const ozetSatirlar = ara => { const k = kargoUcret(ara);
+  return `<div class="ozet-satir"><span>Ara toplam</span><span>${TL(ara)}</span></div>
+  <div class="ozet-satir"><span>Kargo</span><span>${k == null ? "Ücret karar bekliyor" : k === 0 ? "Ücretsiz" : TL(k)}</span></div>
+  <div class="ozet-satir"><span>Tahmini teslimat</span><span>${TS.sure || "Karar bekliyor"}</span></div>
+  <div class="ozet-satir toplam"><span>Toplam${k == null ? " (kargo hariç)" : ""}</span><span>${TL(ara + (k || 0))}</span></div>
+  <p style="color:var(--sis);font-size:.8rem;margin:0">Mührü açılmamış ürün ${TS.iadeGun || 14} gün içinde iade edilir. <a href="#/sayfa/iade">İade koşulları</a></p>`; };
 function sepetKaydet(zipla) {
   localStorage.setItem("oi_sepet", JSON.stringify(sepet));
   const n = sepet.reduce((a, s) => a + s.adet, 0), b = $("#sepet-sayi");
@@ -439,13 +451,10 @@ function sayfaSepet() {
         <div class="satir-sag"><b>${TL(s.fiyat * s.adet)}</b><div class="adet"><button data-i="${i}" data-d="-1" aria-label="Azalt">−</button><span>${s.adet}</span><button data-i="${i}" data-d="1" aria-label="Arttır">+</button></div><button class="sil" data-sil="${i}">Çıkar</button></div>
       </div>`).join("")}</div>
       <aside class="ozet">
-        <div class="ozet-satir"><span>Ara toplam</span><span>${TL(ara)}</span></div>
-        <div class="ozet-satir"><span>Kargo</span><span>Hesaplanacak</span></div>
-        <div class="ozet-satir toplam"><span>Toplam</span><span>${TL(ara)}</span></div>
+        ${ozetSatirlar(ara)}
         <label>Hediye notu (ücretsiz, en çok 200 karakter)<textarea id="ek-not" maxlength="200" rows="3">${esc(ek.not || "")}</textarea></label>
         <label class="onay-kutu"><input type="checkbox" id="ek-fatura" ${ek.fatura ? "checked" : ""}> Faturayı pakete koyma, dijital gönder</label>
         <a class="dugme tam" href="#/odeme">Ödemeye geç</a>
-        <p style="color:var(--sis);font-size:.8rem;margin:0">Mührü açılmamış ürün 14 gün içinde iade edilir. <a href="#/sayfa/iade">İade koşulları</a></p>
       </aside>
     </div></section>`;
   const ekKaydet = () => localStorage.setItem("oi_ek", JSON.stringify({ not: $("#ek-not").value, fatura: $("#ek-fatura").checked }));
@@ -476,21 +485,37 @@ function sayfaOdeme() {
         <label class="genis onay-kutu"><input type="checkbox" name="on" required> <span><a href="#/sayfa/on-bilgilendirme" target="_blank">Ön Bilgilendirme Formu</a>'nu okudum, onaylıyorum.</span></label>
         <label class="genis onay-kutu"><input type="checkbox" name="mss" required> <span><a href="#/sayfa/mesafeli-satis" target="_blank">Mesafeli Satış Sözleşmesi</a>'ni okudum, onaylıyorum.</span></label>
         <p class="genis" id="odeme-hata" style="color:var(--pirinc);margin:0;min-height:1.2em" aria-live="assertive"></p>
-        <button class="dugme genis" type="submit">Siparişi onayla · ${TL(ara)}</button>
+        <fieldset class="genis test-odeme" style="border:1px dashed var(--sis);padding:10px 14px;margin:0"><legend style="font-size:.8rem;color:var(--sis)">Test ortamı: ödeme sonucu</legend>
+          <label class="onay-kutu"><input type="radio" name="test" value="basarili" checked> Başarılı</label>
+          <label class="onay-kutu"><input type="radio" name="test" value="red"> Kart reddedildi</label>
+          <label class="onay-kutu"><input type="radio" name="test" value="iptal"> Kullanıcı iptal etti</label></fieldset>
+        <button class="dugme genis" type="submit" id="odeme-dugme">Siparişi onayla · ${TL(ara + (kargoUcret(ara) || 0))}</button>
       </form>
       <aside class="ozet">${sepet.map(s => `<div class="ozet-satir"><span>${esc(s.ad)} × ${s.adet}</span><span>${TL(s.fiyat * s.adet)}</span></div>`).join("")}
-        <div class="ozet-satir"><span>Kargo</span><span>Hesaplanacak</span></div>
-        <div class="ozet-satir toplam"><span>Toplam</span><span>${TL(ara)}</span></div></aside>
+        ${ozetSatirlar(ara)}</aside>
     </div></section>`;
   $("#odeme").addEventListener("submit", e => {
     e.preventDefault();
     const f = e.target, eksik = [...f.elements].filter(x => x.required && (x.type === "checkbox" ? !x.checked : !x.value.trim()));
     if (f.eposta.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.eposta.value)) eksik.push(f.eposta);
     if (eksik.length) { $("#odeme-hata").textContent = "Eksik ya da hatalı alan var: " + [...new Set(eksik.map(x => x.closest("label").textContent.trim().split(/\s{2,}|\n/)[0].slice(0, 30)))].join(", "); eksik[0].focus(); return; }
-    const t = new Date(), no = `OI-${String(t.getFullYear()).slice(2)}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`;
-    sessionStorage.setItem("oi_son", JSON.stringify({ no, sepet, ad: f.ad.value }));
-    sepet = []; sepetKaydet(); localStorage.removeItem("oi_ek");
-    location.hash = "#/onay/" + no;
+    // O04: aynı sepet için tek sipariş numarası; tekrar denemede ikinci sipariş oluşmaz, işlem sürerken düğme kilitli
+    const imza = JSON.stringify(sepet.map(s => [s.anahtar, s.adet])), b = $("#odeme-dugme");
+    if (b.disabled) return;
+    let bek = JSON.parse(sessionStorage.getItem("oi_bekleyen") || "null");
+    if (!bek || bek.imza !== imza) { const t = new Date(); bek = { imza, no: `OI-${String(t.getFullYear()).slice(2)}${String(t.getMonth() + 1).padStart(2, "0")}${String(t.getDate()).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`, deneme: 0 }; }
+    bek.deneme++; sessionStorage.setItem("oi_bekleyen", JSON.stringify(bek));
+    const sonuc = f.test.value; b.disabled = true; b.textContent = "Ödeme işleniyor…";
+    setTimeout(() => {
+      b.disabled = false; b.textContent = `Siparişi onayla · ${TL(ara + (kargoUcret(ara) || 0))}`;
+      if (sonuc === "red") { $("#odeme-hata").textContent = `Kart reddedildi (deneme ${bek.deneme}). Sepetin korunuyor; başka kartla tekrar dene. Sipariş no değişmedi: ${bek.no}.`; return; }
+      if (sonuc === "iptal") { $("#odeme-hata").textContent = "Ödemeyi iptal ettin. Sepetin ve bilgilerin korunuyor."; return; }
+      const sip = JSON.parse(localStorage.getItem("oi_siparisler") || "[]");
+      if (!sip.includes(bek.no)) sip.push(bek.no); localStorage.setItem("oi_siparisler", JSON.stringify(sip));
+      sessionStorage.setItem("oi_son", JSON.stringify({ no: bek.no, sepet, ad: f.ad.value })); sessionStorage.removeItem("oi_bekleyen");
+      sepet = []; sepetKaydet(); localStorage.removeItem("oi_ek");
+      location.hash = "#/onay/" + bek.no;
+    }, 600);
   });
 }
 function sayfaOnay(no) {

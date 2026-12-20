@@ -587,6 +587,13 @@ window.OI_VERI = {
   "SET7": 3900,
   "CUSTOM7": 4200
  },
+ "teslimat": {
+  "kargo": null,
+  "ucretsizEsik": null,
+  "sure": null,
+  "iadeGun": 14,
+  "onayli": false
+ },
  "hazneler": [
   {
    "no": 1,

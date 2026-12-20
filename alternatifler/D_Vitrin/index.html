@@ -120,6 +120,29 @@ body.acik-panel header:not(.koyu) nav a.vurgu{color:inherit;text-decoration:unde
 .oklar button:not(:disabled):hover{background:rgba(255,255,255,.14)}
 .kaydir-ip{font-family:AN;font-size:.92rem;opacity:.75}
 
+@media (min-width:981px){
+  .panel .rulo-k,.panel .dev{display:none}
+  .kart{left:40%;right:0;top:72px;bottom:0;width:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none!important;background:#D9D4CA;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:zoom-in}
+  .kart img{object-position:50% 46%}
+  .kart::after,.kart span{display:none}
+  .kart .bi{top:16px;right:16px;width:40px;height:40px}
+  .panel .yazi{top:72px;bottom:150px;transform:none;display:flex;flex-direction:column;justify-content:center;width:calc(40vw - clamp(20px,6vw,96px) - 28px)}
+  .ray{left:clamp(20px,6vw,96px);right:auto;top:auto;bottom:86px;transform:none;display:flex;gap:6px}
+  .ray button{width:44px;height:44px}
+  .ray button i{width:24px;height:24px}
+  .alt-cubuk{right:24px}
+  .oklar button{background:rgba(8,17,29,.6);border-color:rgba(237,232,223,.3);color:#EDE8DF}
+  .kaydir-ip{display:none}
+}
+@media (min-width:981px) and (max-width:1200px){
+  .panel h2{font-size:clamp(3rem,6vw,4.4rem);margin:6px 0 10px}
+  .panel .satir{display:none}
+  .panel .bel-l{margin:14px 0 8px}
+  .beller{gap:6px}.beller button{width:50px;height:50px}.beller .bk{max-width:54px;font-size:.74rem}
+  .al{gap:10px;margin-top:20px}.al .btn{min-height:48px;padding:0 16px;font-size:.92rem}
+  .al .fiyat{font-size:1.4rem}
+}
+.uzun-ek{display:none}
 /* bölümler */
 .bol{position:relative;z-index:2;padding:clamp(80px,10vw,150px) clamp(20px,5vw,80px);background:var(--l2)}
 .bol-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
@@ -164,6 +187,18 @@ body.acik-panel header:not(.koyu) nav a.vurgu{color:inherit;text-decoration:unde
 .gorunum button:nth-child(5){padding:0;overflow:hidden}.gorunum button:nth-child(5) img{object-fit:cover;object-position:50% 45%}
 .foto-sahne[data-gor="4"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:none}
 .foto-sahne[data-gor="4"]::after{display:none}
+/* W06: yan açı (model), bel lastiği ve kumaş yakın çekimleri; galeri kaydırılabilir */
+.foto-sahne[data-gor="5"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:none}
+.foto-sahne[data-gor="5"]::after,.foto-sahne[data-gor="6"]::after,.foto-sahne[data-gor="7"]::after{display:none}
+.foto-sahne[data-gor="6"]>img{transform:scale(2.6);transform-origin:50% 14%}
+.foto-sahne[data-gor="7"]>img{transform:scale(3.4);transform-origin:44% 56%}
+.gorunum{max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
+.gorunum button{flex:0 0 auto}
+.gorunum button:nth-child(6){padding:0;overflow:hidden}.gorunum button:nth-child(6) img{object-fit:cover}
+.gorunum button:nth-child(7){overflow:hidden}.gorunum button:nth-child(7) img{transform:scale(2.6);transform-origin:50% 14%}
+.gorunum button:nth-child(8){overflow:hidden}.gorunum button:nth-child(8) img{transform:scale(3.4);transform-origin:44% 56%}
+.buyut-f[data-gor="6"] img{transform:scale(2.6);transform-origin:50% 14%}
+.buyut-f[data-gor="7"] img{transform:scale(3.4);transform-origin:44% 56%}
 .gorunum button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
 .etiket-yeni{position:absolute;top:16px;left:16px;z-index:2;background:var(--l);color:var(--k);font-family:AN;font-size:.85rem;padding:5px 10px;border-radius:2px}
 .beller2{display:flex;gap:8px;flex-wrap:wrap}
@@ -232,6 +267,8 @@ body.acik-panel header:not(.koyu) nav a.vurgu{color:inherit;text-decoration:unde
 .s-oge .gun7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:8px 0 2px;max-width:230px}
 .s-oge .gun7 span{display:grid;justify-items:center;gap:2px;font-family:AN;font-size:.66rem;color:var(--s)}
 .s-oge .gun7 i{width:20px;height:20px;border-radius:50%;background:linear-gradient(var(--b) 34%,var(--g) 34%);box-shadow:0 0 0 1px rgba(237,232,223,.35)}
+.s-ozet{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:18px 0 0;font-size:.92rem}
+.s-ozet dt{color:var(--s)}.s-ozet dd{margin:0;text-align:right}
 .s-kont{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
 .s-kont button{min-width:36px;min-height:36px;border:1px solid var(--c);background:none;border-radius:20px;font-family:AN;font-size:.88rem;padding:0 10px}
 .s-kont button:hover{border-color:var(--k)}
@@ -409,29 +446,25 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   .bildirim.on{visibility:visible}
   .kaydir-ip{display:none!important}.kaydir-m{display:inline!important}
   footer{padding-bottom:100px}
-  /* MOBİL VİTRİN — tek hiyerarşi: üstte geniş model fotoğrafı, sağında sade renk sekmeleri, altta isim + bel + satın al */
-  .vitrin{height:calc(100svh - 62px);min-height:560px;--fh:clamp(230px,calc(100svh - 62px - 56px - 262px),470px)}
+  /* M01 MOBİL VİTRİN — geniş model fotoğrafı, altında yatay renk sırası, sonra isim + bel lastiği + satın al */
+  .vitrin{height:calc(100svh - 62px);min-height:560px;--fh:clamp(210px,calc(100svh - 62px - 56px - 60px - 240px),470px)}
   .al .btn.ikinci{display:none}
   .beller .bk{font-size:.74rem;flex:0 0 52px;max-width:52px}
   .alt-cubuk{display:none}
   .panel .dev,.panel .rulo-k,.panel .satir{display:none}
   .panel .isik{display:none}
-  /* fotoğraf */
-  .kart{display:block;left:14px;right:110px;top:56px;bottom:auto;width:auto;height:var(--fh);aspect-ratio:auto;border:0;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:none!important;background:#13233a}
-  .kart img{object-position:50% 32%}
+  .kart{display:block;left:14px;right:14px;top:56px;bottom:auto;width:auto;height:var(--fh);aspect-ratio:auto;border:0;border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:none!important;background:#D9D4CA}
+  .kart img{object-position:50% 64%}
   .kart span{display:none}.kart::after{display:none}
   .kart .bi{top:auto;bottom:10px;right:10px;width:36px;height:36px}
-  /* renk sekmeleri: fotoğrafla aynı yükseklikte, sade */
-  .ray{top:56px;right:12px;left:auto;transform:none;height:var(--fh);display:flex;flex-direction:column;gap:4px;color:var(--k)}
-  .ray button{flex:1;width:90px;height:auto;min-height:0;display:flex;align-items:center;justify-content:flex-start;gap:7px;padding:0 7px;border-radius:6px;background:rgba(8,17,29,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(237,232,223,.14);transition:background .25s,border-color .25s}
-  .ray button i{display:block;flex:0 0 14px;width:14px;height:14px;transform:none!important;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 45%,transparent)}
-  .ray button span{display:block;font-family:AN;font-size:.86rem;line-height:1;color:currentColor;opacity:.85;white-space:nowrap}
-  .ray button img{display:none}
-  .ray button[aria-current=true]{background:var(--c0);border-color:var(--p);transform:none}
-  .ray button[aria-current=true] span{color:var(--t);opacity:1;font-weight:600}
-  .ray button[aria-current=true] i{box-shadow:0 0 0 2px var(--t)!important}
-  /* alt blok */
-  .panel .yazi{left:14px;right:14px;top:calc(56px + var(--fh) + 14px);bottom:auto;transform:none;width:auto}
+  /* renkler: fotoğrafın altında tek sıra, sekizi de görünür */
+  .ray{top:calc(56px + var(--fh) + 8px);left:14px;right:14px;transform:none;height:44px;display:flex;flex-direction:row;gap:4px}
+  .ray button{flex:1;width:auto;height:44px;min-width:0;display:grid;place-items:center;padding:0;border-radius:6px;background:rgba(8,17,29,.35);border:1px solid rgba(237,232,223,.14)}
+  .ray button i{width:22px;height:22px;transform:none!important}
+  .ray button span,.ray button img{display:none}
+  .ray button[aria-current=true]{border-color:var(--p);background:rgba(8,17,29,.6)}
+  .ray button[aria-current=true] i{box-shadow:0 0 0 2px var(--p),0 0 0 4px rgba(201,162,74,.25)!important;transform:none!important}
+  .panel .yazi{left:14px;right:14px;top:calc(56px + var(--fh) + 62px);bottom:auto;transform:none;width:auto}
   .panel .seri-ad{font-size:.88rem}
   .panel h2{font-size:clamp(2rem,9.5vw,2.8rem);margin:2px 0 6px}
   .panel .bel-l{margin:4px 0 4px;font-size:.88rem}
@@ -441,6 +474,15 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   .al{margin-top:8px;gap:12px}.al .btn{min-height:46px;padding:0 24px}
   .al .fiyat{font-size:1.35rem}
   .set-l{margin-top:8px;font-size:.86rem}
+  @media (max-height:700px){.set-l{display:none}}
+  @media (min-height:880px){
+    .vitrin{--fh:clamp(210px,calc(100svh - 62px - 56px - 60px - 240px - 112px),470px)}
+    .uzun-ek{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px;border:1px solid rgba(237,232,223,.22);border-radius:8px;background:rgba(8,17,29,.35);text-decoration:none;color:inherit}
+    .uzun-ek img{width:72px;height:72px;border-radius:6px;object-fit:cover}
+    .uzun-ek b{display:block;font-weight:700;font-stretch:84%;font-size:1.05rem}
+    .uzun-ek small{font-family:AN;font-size:.84rem;opacity:.8}
+    .set-l{display:none}
+  }
   /* tekli */
   /* tekli: seçim yaparken ürün fotoğrafı üstte kalır */
   #tekli .sticky{position:sticky;top:50px;z-index:5;margin:0 -18px;padding:4px 18px 10px;background:linear-gradient(var(--l2) 90%,transparent)}
@@ -532,7 +574,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 
 <section class="bol" id="tekli">
   <div class="iki">
-    <div class="sticky"><div class="foto-sahne" id="t-sahne"><span class="etiket-yeni" id="t-yeni" hidden>Yeni öneri</span><img id="t-img" alt=""><span class="bi t-bi" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg></span><div class="gorunum" role="group" aria-label="Görünüm"><button type="button" aria-pressed="true" aria-label="Ürün"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Rulo"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Fişek tüpte"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kapalı Fişek tüp"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde"><img alt=""></button></div></div></div>
+    <div class="sticky"><div class="foto-sahne" id="t-sahne"><span class="etiket-yeni" id="t-yeni" hidden>Yeni öneri</span><img id="t-img" alt=""><span class="bi t-bi" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg></span><div class="gorunum" role="group" aria-label="Görünüm"><button type="button" aria-pressed="true" aria-label="Ürün"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Rulo"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Fişek tüpte"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kapalı Fişek tüp"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde, yan açı"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Bel lastiği yakın çekim"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kumaş yakın çekim"><img alt=""></button></div></div></div>
     <div>
       <div class="bol-bas" style="margin-bottom:0"><h2>Tekli</h2></div>
       <p class="not" id="t-ad" style="font-size:1.05rem;color:var(--k)"></p>
@@ -543,7 +585,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
         <button type="button" class="tup-g" id="tup-ac" aria-label="Kapalı Fişek tüpü büyük göster"><img src="../../site/img/fisek/fisek_kapali_1x.webp" alt="" loading="lazy"></button>
         <div><b>Her tekli, kendi Fişek tüpünde.</b><p>Siyah tüp, fırçalanmış pirinç kapak, kapakta kabartma logo. İçinde lacivert karton şeritli rulo. Boşalınca çorap ya da kol düğmesi kutusu olur.</p><button type="button" class="tup-l" id="tup-ic">Tüpün içini gör</button></div>
       </div>
-      <p class="not">Kumaş %92 modal, %8 elastan (taslak, numune onayı bekliyor).</p>
+      <p class="not" data-kumas></p>
       <div class="ek"><span class="fiyat" data-fiyat="TEKLI"></span><button type="button" class="btn dolu" data-ekle="tekli">Sepete ekle</button></div>
       <p class="uyari" role="alert" data-uyari="tekli"></p>
     </div>
@@ -596,10 +638,11 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 
 <section class="bol" id="kutu">
   <div class="kutu-gal">
-    <div class="kutu-buyuk" id="k-buyuk"></div>
+    <figure style="margin:0"><div class="kutu-buyuk" id="k-buyuk"></div><figcaption id="k-alt" aria-live="polite" style="margin-top:10px;font-family:AN;color:var(--s);font-size:.95rem"></figcaption></figure>
     <div>
       <div class="bol-bas" style="margin-bottom:18px"><h2>Kutu</h2></div>
       <p class="not" style="font-size:1.02rem;color:var(--k);max-width:440px">Lacivert tambur, yedi hazne. Kapakta pirinç kabartma logo, kapağın içinde slogan. Boşaldığında çekmecenin düzenleyicisi olur; tekli tüp çoraplara, kol düğmelerine kalır.</p>
+      <ul class="guven" style="margin-top:18px"><li>Kapak: lacivert, ortasında pirinç kabartma Oi logosu.</li><li>Kapağın içi: "Ateş eden erkekler için."</li><li>Çekmecede: yedi hazne çorap, kemer, saat kayışı için bölme olur.</li></ul>
       <div class="olcu"><span><b>Ø247</b>mm tambur</span><span><b>7</b>hazne</span><span><b>Ø79,6</b>mm hazne</span></div>
       <div class="kucukler" id="k-kucuk" role="group" aria-label="Kutu görünümleri"></div>
     </div>
@@ -632,8 +675,8 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"><span id="b-metin"></span><button type="button" id="b-sepet">Sepeti gör</button></div>
 
 <script src="../../site/js/veri.js"></script>
-<script src="../_ortak/sepet.js?v=20261220b"></script>
-<script src="../_ortak/tambur.js?v=20261220b"></script>
+<script src="../_ortak/sepet.js?v=20261220c"></script>
+<script src="../_ortak/tambur.js?v=20261220c"></script>
 <script>
 {
 const S = OiSepet, V = S.V, R = V.renkler, K = S.KOMBI, T = OiTambur, yol = S.yol, fmt = S.fmt;
@@ -648,7 +691,11 @@ let beden = null; try { beden = localStorage.getItem("oi_d_beden"); } catch (e) 
 $$("[data-fiyat]").forEach(x => x.textContent = fmt(V.fiyat[x.dataset.fiyat]));
 const tane = k => Math.round(V.fiyat[k] / 7), avantaj = k => Math.round((1 - V.fiyat[k] / 7 / V.fiyat.TEKLI) * 100);
 $$("[data-tane]").forEach(x => { const k = x.dataset.tane; x.textContent = `Tanesi ${fmt(tane(k))}, tekliye göre %${avantaj(k)} avantaj`; });
-$$(".ek").forEach(e => e.insertAdjacentHTML("afterend", `<ul class="guven"><li>Mührü açılmamış ürün 14 gün içinde koşulsuz iade.</li><li>Kusurlu ya da yanlış gelen ürün bizden.</li><li>%92 modal, %8 elastan. <a href="${yol("index.html#/sayfa/iade")}">İade koşulları</a></li></ul>`));
+// O01: ürün bilgisi tek kaynaktan (veri.js model.kumas); "taslak" notu orada kesinleşince kendiliğinden kalkar
+const KUMAS = V.model.kumas, KUMAS_KISA = KUMAS.split(",")[0].replace(" / ", ", ");
+$$("[data-kumas]").forEach(x => x.textContent = "Kumaş: " + KUMAS + ".");
+const TS = V.teslimat || {};
+$$(".ek").forEach(e => e.insertAdjacentHTML("afterend", `<ul class="guven"><li>Mührü açılmamış ürün ${TS.iadeGun || 14} gün içinde koşulsuz iade.</li><li>Kusurlu ya da yanlış gelen ürün bizden.</li><li>${KUMAS_KISA}. <a href="${yol("index.html#/sayfa/iade")}">İade koşulları</a></li></ul>`));
 const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const acikMi = g => lum(R[g].hex) > .28;
 
@@ -718,7 +765,7 @@ $("#paneller").innerHTML = SIRA.map((g, i) => {
       <h2>${r.ad}</h2><p class="satir">${SATIR[g] || ""}</p>
       <div class="bel-l"><span>Bel lastiği</span><span data-bel-ad></span></div>
       <div class="beller" role="group" aria-label="${r.ad} gövde için bel lastiği">${KOMBILER.filter(k => k.govde === g).map(k => `<span class="bk"><button type="button" data-sku="${k.sku}" aria-label="${R[k.bel].ad} bel lastiği" title="${S.kombiAd(k.sku)}${k.kosullu ? ", haslık testinden sonra" : ""}"><img src="${yol(SF(k.img_k))}" alt="" loading="lazy" decoding="async"><i style="--b:${R[k.bel].hex}"></i></button><span aria-hidden="true">${R[k.bel].ad}</span></span>`).join("")}</div>
-      <div class="al"><button type="button" class="btn dolu" data-tekli>Boxerını seç</button><a class="btn ikinci" href="#ozel">Tamburunu tasarla</a><span class="fiyat">${fmt(V.fiyat.TEKLI)}</span></div><a class="set-l" href="#tamdolu">Yedisi bir arada: hazır 7'li setler</a>
+      <div class="al"><button type="button" class="btn dolu" data-tekli>Boxerını seç</button><a class="btn ikinci" href="#ozel">Tamburunu tasarla</a><span class="fiyat">${fmt(V.fiyat.TEKLI)}</span></div><a class="set-l" href="#tamdolu">Yedisi bir arada: hazır 7'li setler</a><a class="uzun-ek" href="#tamdolu"><img src="${yol("img/kutu/02_7li_acik.webp")}" alt="" loading="lazy"><span><b>7'li setleri gör</b><small>Yedi boxer, tambur kutuda. ${fmt(V.fiyat.SET7)}'den</small></span></a>
     </div>
     <button type="button" class="kart" data-kart aria-label="Üzerinde görünümünü büyüt"><img alt=""><img alt=""><span></span><i class="bi" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6L17 17M8.5 6v5M6 8.5h5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></i></button>
   </article>`; }).join("");
@@ -851,24 +898,24 @@ bedenIkon(beden ? B.indexOf(beden) : 2);
 /* ---------- üzerinde görünümü: tam ekran büyütme ---------- */
 let bSku = null;
 let bTekli = false;
-const GOR_AD = ["Ürün", "Rulo", "Açık Fişek tüp", "Kapalı Fişek tüp", "Üzerinde"];
+const GOR_AD = ["Ürün", "Rulo", "Açık Fişek tüp", "Kapalı Fişek tüp", "Üzerinde", "Üzerinde, yan açı", "Bel lastiği, yakın", "Kumaş, yakın"], GN = GOR_AD.length;
 // Tekli galerisinden açıldıysa o anki görünüm; ürün görünümleri renge göre zeminde, tam sığar
 function bGor() {
-  const im = $("#buyut-img"), f = $("#buyut-f"); im.src = tKaynak(tSku, tGor); f.classList.toggle("urun", tGor !== 4); f.style.setProperty("--z", ZEMIN[K[tSku].govde]);
-  im.alt = tImg.alt; $("#buyut-ad").textContent = `${S.kombiAd(tSku)} · ${GOR_AD[tGor]} (${tGor + 1}/5)`; f.classList.remove("yakin"); }
+  const im = $("#buyut-img"), f = $("#buyut-f"); im.src = tKaynak(tSku, tGor); f.classList.toggle("urun", tGor !== 4 && tGor !== 5); f.dataset.gor = tGor; f.style.setProperty("--z", ZEMIN[K[tSku].govde]);
+  im.alt = tImg.alt; $("#buyut-ad").textContent = `${S.kombiAd(tSku)} · ${GOR_AD[tGor]} (${tGor + 1}/${GN})`; f.classList.remove("yakin"); }
 function buyutTekli() { bTekli = true; bSecim = false; bSku = tSku; bGor(); $("#buyut-t").hidden = true; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
 // Kendi Tamburun: ürünü büyük gör, oklarla tüm seçeneklerde gez, hazneye yükle
 let bSecim = false, bI = 0;
 function bSecGor() {
-  const s = satilir[bI].sku, im = $("#buyut-img"), f = $("#buyut-f"); bSku = s;
+  const s = satilir[bI].sku, im = $("#buyut-img"), f = $("#buyut-f"); bSku = s; delete f.dataset.gor;
   im.src = yol(SF(K[s].img)); im.alt = `KOVAN, ${S.kombiAd(s)}`; f.classList.add("urun"); f.classList.remove("yakin"); f.style.setProperty("--z", ZEMIN[K[s].govde]);
   $("#buyut-ad").textContent = `${S.kombiAd(s)} (${bI + 1}/${satilir.length})`;
   $("#buyut-t").textContent = oSk[oSec] === s ? `${T.GUN[oSec]} haznesinde` : `${T.GUN[oSec]} haznesine yükle`; }
 function buyutSecim(sku) { bTekli = true; bSecim = true; bI = Math.max(0, satilir.findIndex(c => c.sku === sku)); bSecGor();
   $("#buyut-t").hidden = false; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
 function buyutAdim(d) { if (bSecim) { bI = (bI + d + satilir.length) % satilir.length; bSecGor(); return; }
-  tGor = (tGor + d + 5) % 5; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === tGor)); tGoster(50, 50); bGor(); }
-function buyut(sku) { bTekli = false; bSecim = false; bSku = sku; const im = $("#buyut-img"); im.src = yol(MK(K[sku].img)); im.alt = `KOVAN trunk, ${S.kombiAd(sku)}, üzerinde`; $("#buyut-ad").textContent = S.kombiAd(sku);
+  tGor = (tGor + d + GN) % GN; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === tGor)); tGoster(50, 50); bGor(); }
+function buyut(sku) { bTekli = false; bSecim = false; bSku = sku; delete $("#buyut-f").dataset.gor; const im = $("#buyut-img"); im.src = yol(MK(K[sku].img)); im.alt = `KOVAN trunk, ${S.kombiAd(sku)}, üzerinde`; $("#buyut-ad").textContent = S.kombiAd(sku);
   $("#buyut-f").classList.remove("urun"); $("#buyut-t").hidden = false; $("#buyut-o").hidden = $("#buyut-s").hidden = true; buyutAc(); }
 let bDonus = null;
 function buyutAc() { const b = $("#buyut"); if ($("#buyut").hidden) bDonus = document.activeElement;
@@ -952,7 +999,9 @@ function sepetCiz() {
     return `<div class="s-oge" data-a="${x.anahtar.replace(/"/g, "&quot;")}"><img src="${yol(x.img)}" alt=""><div><b>${x.ad}</b><small>${alt}</small>${x.hazneler ? gun7(x.hazneler) : ""}
       ${x.hazneler ? `<small class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${x.hazneler.map((k, i) => `${T.GUN[i]}: ${S.kombiAd(k)}`).join(", ")}</small>` : ""}
       <div class="s-kont"><button type="button" data-is="-" aria-label="Bir azalt">−</button><output aria-label="Adet">${n}</output><button type="button" data-is="+" aria-label="Bir artır">+</button>${x.tip === "CUSTOM7" ? '<button type="button" data-is="duzenle">Düzenle</button>' : ""}<button type="button" data-is="sil">Sil</button></div></div><span>${fmt(x.fiyat * n)}</span></div>`; }).join("")
-    + `<div class="ek"><span class="fiyat">${fmt(S.toplam())}</span><button type="button" class="btn dolu" id="odeme">Ödemeye geç</button></div><p class="not">Kargo, teslimat ve ödeme bilgisi ödeme adımında. Önizleme: ödeme alınmaz.</p>` : `<p class="not">Sepet boş. Vitrinden bir renk seç ya da tamburunu kur.</p>`}`;
+    + (() => { const ara = S.toplam(), k = TS.kargo == null ? null : (TS.ucretsizEsik != null && ara >= TS.ucretsizEsik ? 0 : TS.kargo);
+      return `<dl class="s-ozet"><dt>Ara toplam</dt><dd>${fmt(ara)}</dd><dt>Kargo</dt><dd>${k == null ? "Ücret karar bekliyor" : k === 0 ? "Ücretsiz" : fmt(k)}</dd><dt>Tahmini teslimat</dt><dd>${TS.sure || "Karar bekliyor"}</dd><dt>İade</dt><dd>${TS.iadeGun || 14} gün, mühür açılmamışsa</dd></dl>
+      <div class="ek"><span class="fiyat-k"><span class="fiyat">${fmt(ara + (k || 0))}</span><small>${k == null ? "Toplam, kargo hariç" : "Toplam"}</small></span><button type="button" class="btn dolu" id="odeme">Ödemeye geç</button></div><p class="not">Önizleme: ödeme alınmaz.</p>`; })() : `<p class="not">Sepet boş. Vitrinden bir renk seç ya da tamburunu kur.</p>`}`;
   const o = $("#odeme"); o && (o.onclick = S.sepeteGit);
 }
 $("#c-ic").addEventListener("click", e => { const b = e.target.closest("[data-is]"); if (!b) return; const a = b.closest(".s-oge").dataset.a, x = S.oku().find(y => y.anahtar === a); if (!x) return;
@@ -989,7 +1038,7 @@ const ZEMIN = { GCE: "#DDD2BF", BRT: "#D3CFC8", KRS: "#D6DCE2", DMN: "#1C2B41", 
 const ZEMIN_T = { ...ZEMIN, DMN: "#D6DCE2", FLD: "#E4D9C6", KMK: "#E4D9C6" };
 let tSku = secili.GCE, tGor = 0;
 const tImg = $("#t-img"), tSahne = $("#t-sahne"), tGb = $$(".gorunum button", tSahne);
-const tKaynak = (s, g) => g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp`) : g === 3 ? yol("img/fisek/fisek_kapali.webp") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
+const tKaynak = (s, g) => g === 5 ? yol(MK(K[s].img).replace(".webp", "_yan.webp")) : g >= 6 ? yol(SF(K[s].img)) : g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp`) : g === 3 ? yol("img/fisek/fisek_kapali.webp") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
 let tNo = 0;
 function tGoster(ox, oy) {
   const src = tKaynak(tSku, tGor), no = ++tNo; tSahne.dataset.gor = tGor;
@@ -1003,8 +1052,8 @@ function tGoster(ox, oy) {
     tSahne.insertBefore(g, $(".gorunum", tSahne)); requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("on")));
     setTimeout(() => { tImg.src = src; g.remove(); }, 450);
   });
-  tImg.alt = tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN trunk, ${S.kombiAd(tSku)}`;
-  $("img", tGb[0]).src = yol(SF(K[tSku].img_k)); $("img", tGb[1]).src = tKaynak(tSku, 1); $("img", tGb[2]).src = tKaynak(tSku, 2); $("img", tGb[3]).src = yol("img/fisek/fisek_kapali_1x.webp"); $("img", tGb[4]).src = yol(MK(K[tSku].img_k));
+  tImg.alt = tGor === 5 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde, yan açı` : tGor === 6 ? `${S.kombiAd(tSku)}, bel lastiği yakın çekim` : tGor === 7 ? `${S.kombiAd(tSku)}, kumaş yakın çekim` : tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN trunk, ${S.kombiAd(tSku)}`;
+  $("img", tGb[0]).src = yol(SF(K[tSku].img_k)); $("img", tGb[1]).src = tKaynak(tSku, 1); $("img", tGb[2]).src = tKaynak(tSku, 2); $("img", tGb[3]).src = yol("img/fisek/fisek_kapali_1x.webp"); $("img", tGb[4]).src = yol(MK(K[tSku].img_k)); $("img", tGb[5]).src = yol(MK(K[tSku].img_k).replace("_k.webp", "_yan_k.webp")); $("img", tGb[6]).src = $("img", tGb[7]).src = yol(SF(K[tSku].img_k));
 }
 tGb.forEach((b, i) => b.onclick = () => { tGor = i; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); tGoster(10, 90); });
 // fotoğrafa dokun: tam ekran büyüt (galeri düğmeleri hariç)
@@ -1143,11 +1192,12 @@ $("#raf-i").onclick = () => raf.scrollBy({ left: raf.clientWidth * .8, behavior:
 rafCiz(false);
 
 /* ---------- kutu ---------- */
-const KUTU = [["02_7li_acik","Açık tambur kutu, yedi rulo"],["07_aile","Tambur kutu ve tekli Fişek tüp"],["01_7li_kapali","Kapalı tambur, pirinç kabartma logo"],["03_7li_ustten","Tambur üstten, yedi hazne"],["04_7li_yandan","Tambur yandan"],["06_tekli_acik","Açık Fişek tüp"],["05_tekli_kapali","Kapalı Fişek tüp"]];
+const KUTU = [["02_7li_acik","Açık tambur kutu, yedi rulo. Kapağın içinde slogan."],["07_aile","Tambur kutu ve tekli Fişek tüp yan yana."],["01_7li_kapali","Kapalı tambur. Kapakta pirinç kabartma Oi logosu."],["03_7li_ustten","Üstten: yedi hazne, her gün için bir rulo."],["04_7li_yandan","Yandan: lacivert tambur gövdesi."],["06_tekli_acik","Açık Fişek tüp: rulo lacivert karton şeritte."],["05_tekli_kapali","Kapalı Fişek tüp, fırçalanmış pirinç kapak."]];
 $("#k-buyuk").innerHTML = KUTU.map((k, i) => `<img src="${yol(`img/kutu/${k[0]}.webp`)}" alt="${k[1]}" loading="lazy" decoding="async" class="${i ? "" : "on"}">`).join("");
 $("#k-kucuk").innerHTML = KUTU.map((k, i) => `<button type="button" aria-pressed="${!i}" aria-label="${k[1]}"><img src="${yol(`img/kutu/${k[0]}.webp`)}" alt="" loading="lazy"></button>`).join("");
 $("#k-kucuk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const n = $$("#k-kucuk button").indexOf(b);
-  $$("#k-kucuk button").forEach((x, j) => x.setAttribute("aria-pressed", j === n)); $$("#k-buyuk img").forEach((x, j) => x.classList.toggle("on", j === n)); });
+  $$("#k-kucuk button").forEach((x, j) => x.setAttribute("aria-pressed", j === n)); $$("#k-buyuk img").forEach((x, j) => x.classList.toggle("on", j === n)); $("#k-alt").textContent = KUTU[n][1]; });
+$("#k-alt").textContent = KUTU[0][1];
 
 ekleDurum();
 $("#yasal").innerHTML = Object.entries(V.icerik).map(([id, x]) => `<li><a href="${S.sayfaUrl(id)}">${x.baslik}</a></li>`).join("");

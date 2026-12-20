@@ -9,7 +9,9 @@
   const dinleyiciler = [];
   const KOMBI = Object.fromEntries(V.kombinasyonlar.map(k => [k.sku, k]));
 
-  function oku() { try { return JSON.parse(localStorage.getItem(ANAHTAR) || "[]"); } catch (e) { return []; } }
+  // O03: tutar her okuyuşta ürün verisinden (V.fiyat) gelir; ana site de aynı kuralı kullanır
+  const birim = s => (V.fiyat && V.fiyat[s.tip]) ?? s.fiyat;
+  function oku() { try { return JSON.parse(localStorage.getItem(ANAHTAR) || "[]").map(s => ({ ...s, fiyat: birim(s) })); } catch (e) { return []; } }
   function yaz(s) { try { localStorage.setItem(ANAHTAR, JSON.stringify(s)); } catch (e) {} dinleyiciler.forEach(f => f(sayi())); }
   function sayi() { return oku().reduce((a, s) => a + (s.adet || 1), 0); }
   function toplam() { return oku().reduce((a, s) => a + s.fiyat * (s.adet || 1), 0); }
