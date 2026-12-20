@@ -197,8 +197,11 @@ header nav a:hover,header nav button:hover{opacity:1}
 .secici .renkler button:hover{transform:none}
 .secici .renkler button[aria-pressed=true]{border-color:var(--p)}
 .o-beller{display:flex;gap:10px;flex-wrap:wrap}
+.o-k{position:relative}
+.secici .o-beller .o-bi{position:absolute;top:5px;right:5px;width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(8,17,29,.72);color:var(--k);border:0;cursor:zoom-in}
+.secici .o-beller .o-bi svg{width:15px;height:15px}
 .secici .o-beller button{width:92px;height:auto;display:grid;gap:6px;padding:0;border:0;background:none;overflow:visible;font-family:AN;font-size:.84rem;color:var(--s);text-align:center}
-.o-beller i{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse 75% 70% at 50% 42%,#F1EFEA,#DCD8CF 75%,#CFCAC0);box-shadow:inset 0 0 0 1px rgba(14,26,43,.1);transition:box-shadow .2s}
+.o-beller i{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background-color:var(--z,#DDD8CF);background-image:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,255,255,.3),transparent 70%);box-shadow:inset 0 0 0 1px rgba(14,26,43,.1);transition:box-shadow .2s}
 .secici .o-beller img{width:100%;height:100%;object-fit:contain;transform:none;padding:8%}
 .o-beller button:hover i{box-shadow:inset 0 0 0 2px var(--s)}
 .secici .o-beller button.yuk{border:0;box-shadow:none}
@@ -284,6 +287,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 .buyut-f.urun img{object-fit:contain;padding:5%}
 .buyut-f.urun{height:auto;width:min(100%,calc(100svh - 170px))}
 #buyut-t[hidden]{display:none}
+#buyut-t{white-space:nowrap;flex:none}
 /* tambur büyütme: kutu + içindeki yedi boxer, her biri kendi renk zemininde */
 .tb-ac{position:absolute;top:12px;right:12px;z-index:7;width:40px;height:40px;border-radius:50%;border:1px solid rgba(237,232,223,.25);display:grid;place-items:center;background:rgba(8,17,29,.75);color:var(--k);cursor:zoom-in}
 .tb-ac svg{width:18px;height:18px}
@@ -805,15 +809,25 @@ const GOR_AD = ["Ürün", "Rulo", "Açık Fişek tüp", "Kapalı Fişek tüp", "
 function bGor() {
   const im = $("#buyut-img"), f = $("#buyut-f"); im.src = tKaynak(tSku, tGor); f.classList.toggle("urun", tGor !== 4); f.style.setProperty("--z", ZEMIN[K[tSku].govde]);
   im.alt = tImg.alt; $("#buyut-ad").textContent = `${S.kombiAd(tSku)} · ${GOR_AD[tGor]} (${tGor + 1}/5)`; f.classList.remove("yakin"); }
-function buyutTekli() { bTekli = true; bSku = tSku; bGor(); $("#buyut-t").hidden = true; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
-function buyutAdim(d) { tGor = (tGor + d + 5) % 5; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === tGor)); tGoster(50, 50); bGor(); }
-function buyut(sku) { bTekli = false; bSku = sku; const im = $("#buyut-img"); im.src = yol(MK(K[sku].img)); im.alt = `KOVAN trunk, ${S.kombiAd(sku)}, üzerinde`; $("#buyut-ad").textContent = S.kombiAd(sku);
+function buyutTekli() { bTekli = true; bSecim = false; bSku = tSku; bGor(); $("#buyut-t").hidden = true; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
+// Kendi Tamburun: ürünü büyük gör, oklarla tüm seçeneklerde gez, hazneye yükle
+let bSecim = false, bI = 0;
+function bSecGor() {
+  const s = satilir[bI].sku, im = $("#buyut-img"), f = $("#buyut-f"); bSku = s;
+  im.src = yol(SF(K[s].img)); im.alt = `KOVAN, ${S.kombiAd(s)}`; f.classList.add("urun"); f.classList.remove("yakin"); f.style.setProperty("--z", ZEMIN[K[s].govde]);
+  $("#buyut-ad").textContent = `${S.kombiAd(s)} (${bI + 1}/${satilir.length})`;
+  $("#buyut-t").textContent = oSk[oSec] === s ? `${T.GUN[oSec]} haznesinde` : `${T.GUN[oSec]} haznesine yükle`; }
+function buyutSecim(sku) { bTekli = true; bSecim = true; bI = Math.max(0, satilir.findIndex(c => c.sku === sku)); bSecGor();
+  $("#buyut-t").hidden = false; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
+function buyutAdim(d) { if (bSecim) { bI = (bI + d + satilir.length) % satilir.length; bSecGor(); return; }
+  tGor = (tGor + d + 5) % 5; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === tGor)); tGoster(50, 50); bGor(); }
+function buyut(sku) { bTekli = false; bSecim = false; bSku = sku; const im = $("#buyut-img"); im.src = yol(MK(K[sku].img)); im.alt = `KOVAN trunk, ${S.kombiAd(sku)}, üzerinde`; $("#buyut-ad").textContent = S.kombiAd(sku);
   $("#buyut-f").classList.remove("urun"); $("#buyut-t").hidden = false; $("#buyut-o").hidden = $("#buyut-s").hidden = true; buyutAc(); }
 function buyutAc() { const b = $("#buyut");
   $("#buyut-f").classList.remove("yakin"); b.hidden = false; requestAnimationFrame(() => b.classList.add("on")); document.body.classList.add("kilit"); $("#buyut-k").focus(); }
 function buyutKapat() { const b = $("#buyut"); b.classList.remove("on"); document.body.classList.remove("kilit"); setTimeout(() => b.hidden = true, AZ ? 0 : 300); }
 $("#buyut-k").onclick = buyutKapat; $("#buyut").addEventListener("click", e => { if (e.target.id === "buyut") buyutKapat(); });
-$("#buyut-t").onclick = () => { buyutKapat(); tekliAc(bSku); };
+$("#buyut-t").onclick = () => { buyutKapat(); if (bSecim) oYukle(bSku); else tekliAc(bSku); };
 $("#buyut-f").addEventListener("dblclick", e => { const f = $("#buyut-f"), r = f.getBoundingClientRect(); f.style.setProperty("--ox", ((e.clientX - r.left) / r.width * 100) + "%"); f.style.setProperty("--oy", ((e.clientY - r.top) / r.height * 100) + "%"); f.classList.toggle("yakin"); });
 addEventListener("keydown", e => { if ($("#buyut").hidden) return; if (e.key === "Escape") buyutKapat();
   if (bTekli && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); buyutAdim(e.key === "ArrowRight" ? 1 : -1); } }, true);
@@ -951,8 +965,11 @@ let oG = GOVDE[0];
 $("#o-sec").innerHTML = `<div class="o-adim"><span>Gövde</span><div class="renkler" id="o-govde">${GOVDE.map(g => `<button type="button" data-g="${g}" aria-label="${R[g].ad} gövde" title="${R[g].ad}"><i style="--r:${R[g].hex}"></i></button>`).join("")}</div></div><div class="o-adim"><span>Bel <small>Dokun, hazneye yüklensin.</small></span><div class="o-beller" id="o-bel"></div></div>`;
 function oBelCiz() {
   $$("#o-govde button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === oG));
-  $("#o-bel").innerHTML = satilir.filter(c => c.govde === oG).map(c => `<button type="button" data-sku="${c.sku}" class="${c.sku === oSk[oSec] ? "yuk" : ""}" aria-label="${S.kombiAd(c.sku)}"><i><img src="${yol(SF(c.img_k))}" alt="" loading="lazy" decoding="async"></i><span>${R[c.bel].ad} bel</span></button>`).join("");
+  $("#o-bel").innerHTML = satilir.filter(c => c.govde === oG).map(c => `<div class="o-k"><button type="button" data-sku="${c.sku}" class="${c.sku === oSk[oSec] ? "yuk" : ""}" aria-label="${S.kombiAd(c.sku)}"><i style="--z:${ZEMIN[c.govde]}"><img src="${yol(SF(c.img_k))}" alt="" loading="lazy" decoding="async"></i><span>${R[c.bel].ad} bel</span></button><button type="button" class="o-bi" data-bak="${c.sku}" aria-label="Büyüt: ${S.kombiAd(c.sku)}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg></button></div>`).join("");
 }
+// hazneye yükle ve sıradaki boş hazneye geç
+function oYukle(sku) { oSk[oSec] = sku; oBilgi(oSec, sku);
+  const n = oSk.findIndex((x, j) => !x && j > oSec), h = oSk.findIndex(x => !x); if (n >= 0) oSec = n; else if (h >= 0) oSec = h; oCiz(); $('[data-uyari="ozel"]').textContent = ""; }
 let oBt;
 function oBilgi(i, sku) { const e = $("#o-bilgi"); e.innerHTML = `<img src="${yol(SF(K[sku].img_k))}" alt=""><span><b>${T.GUN[i]}</b> · ${S.kombiAd(sku)}</span>`; e.classList.add("on"); clearTimeout(oBt); oBt = setTimeout(() => e.classList.remove("on"), 2600); }
 const KISA = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
@@ -969,8 +986,8 @@ $("#o-gun").addEventListener("click", e => { const b = e.target.closest("button"
 $("#o-gun").addEventListener("keydown", e => { if (!/Arrow(Left|Right)/.test(e.key)) return; e.preventDefault(); oSec = (oSec + (e.key === "ArrowRight" ? 1 : 6)) % 7; oCiz(); $(`#o-gun button[data-i="${oSec}"]`).focus(); });
 $("#o-sec").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.g) { oG = b.dataset.g; oBelCiz(); $("#o-tambur").closest(".tambur-sahne").style.setProperty("--z", ZEMIN_T[oG]); return; }
-  oSk[oSec] = b.dataset.sku; oBilgi(oSec, b.dataset.sku);
-  const n = oSk.findIndex((x, j) => !x && j > oSec), h = oSk.findIndex(x => !x); if (n >= 0) oSec = n; else if (h >= 0) oSec = h; oCiz(); $('[data-uyari="ozel"]').textContent = ""; });
+  if (b.dataset.bak) { buyutSecim(b.dataset.bak); return; }
+  oYukle(b.dataset.sku); });
 // yalnız boş hazneleri doldurur; seçtiklerin korunur (hepsi doluysa baştan karıştırır)
 $("#o-rast").onclick = () => { const rs = () => satilir[Math.floor(Math.random() * satilir.length)].sku, bos = oSk.some(x => !x); oSk = oSk.map(x => bos ? (x || rs()) : rs()); oCiz(); };
 $("#o-bos").onclick = () => { oSk = Array(7).fill(null); oSec = 0; oCiz(); };
