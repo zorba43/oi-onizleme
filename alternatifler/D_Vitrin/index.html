@@ -123,7 +123,7 @@ body.acik-panel header:not(.koyu) nav a.vurgu{color:inherit;text-decoration:unde
 @media (min-width:981px){
   .panel .rulo-k,.panel .dev{display:none}
   .kart{left:40%;right:0;top:72px;bottom:0;width:auto;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none!important;background:#D9D4CA;backdrop-filter:none;-webkit-backdrop-filter:none;cursor:zoom-in}
-  .kart img{object-position:50% 46%}
+  .kart img{object-position:50% 60%}
   .kart::after,.kart span{display:none}
   .kart .bi{top:16px;right:16px;width:40px;height:40px}
   .panel .yazi{top:72px;bottom:150px;transform:none;display:flex;flex-direction:column;justify-content:center;width:calc(40vw - clamp(20px,6vw,96px) - 28px)}
@@ -184,21 +184,16 @@ body.acik-panel header:not(.koyu) nav a.vurgu{color:inherit;text-decoration:unde
 .gorunum{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
 .gorunum button{width:64px;height:64px;padding:4px;background:rgba(255,255,255,.55);border:1px solid rgba(14,26,43,.14);border-radius:4px}
 .gorunum button img{width:100%;height:100%;object-fit:contain}
-.gorunum button:nth-child(5){padding:0;overflow:hidden}.gorunum button:nth-child(5) img{object-fit:cover;object-position:50% 45%}
-.foto-sahne[data-gor="4"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:none}
+.gorunum button:nth-child(5){padding:0;overflow:hidden}.gorunum button:nth-child(5) img{object-fit:cover;object-position:50% 56%}
+.foto-sahne[data-gor="4"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;filter:none}
 .foto-sahne[data-gor="4"]::after{display:none}
-/* W06: yan açı (model), bel lastiği ve kumaş yakın çekimleri; galeri kaydırılabilir */
-.foto-sahne[data-gor="5"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:none}
-.foto-sahne[data-gor="5"]::after,.foto-sahne[data-gor="6"]::after,.foto-sahne[data-gor="7"]::after{display:none}
-.foto-sahne[data-gor="6"]>img{transform:scale(2.6);transform-origin:50% 14%}
-.foto-sahne[data-gor="7"]>img{transform:scale(3.4);transform-origin:44% 56%}
+/* W06: gerçek fotoğraf görünümleri (Codex v3): önden, yandan, arkadan, bel lastiği ve kumaş yakın çekimi; galeri kaydırılabilir */
+.foto-sahne[data-gor="5"]>img,.foto-sahne[data-gor="6"]>img,.foto-sahne[data-gor="7"]>img,.foto-sahne[data-gor="8"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;filter:none}
+.foto-sahne[data-gor="7"]>img,.foto-sahne[data-gor="8"]>img{object-position:50% 50%}
+.foto-sahne[data-gor="5"]::after,.foto-sahne[data-gor="6"]::after,.foto-sahne[data-gor="7"]::after,.foto-sahne[data-gor="8"]::after{display:none}
 .gorunum{max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
 .gorunum button{flex:0 0 auto}
-.gorunum button:nth-child(6){padding:0;overflow:hidden}.gorunum button:nth-child(6) img{object-fit:cover}
-.gorunum button:nth-child(7){overflow:hidden}.gorunum button:nth-child(7) img{transform:scale(2.6);transform-origin:50% 14%}
-.gorunum button:nth-child(8){overflow:hidden}.gorunum button:nth-child(8) img{transform:scale(3.4);transform-origin:44% 56%}
-.buyut-f[data-gor="6"] img{transform:scale(2.6);transform-origin:50% 14%}
-.buyut-f[data-gor="7"] img{transform:scale(3.4);transform-origin:44% 56%}
+.gorunum button:nth-child(n+6){padding:0;overflow:hidden}.gorunum button:nth-child(n+6) img{object-fit:cover;object-position:50% 56%}
 .gorunum button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
 .etiket-yeni{position:absolute;top:16px;left:16px;z-index:2;background:var(--l);color:var(--k);font-family:AN;font-size:.85rem;padding:5px 10px;border-radius:2px}
 .beller2{display:flex;gap:8px;flex-wrap:wrap}
@@ -347,11 +342,13 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 .buyut{position:fixed;inset:0;z-index:150;background:rgba(5,9,15,.94);display:grid;grid-template-rows:1fr auto auto;place-items:center;padding:56px 14px 18px;opacity:0;transition:opacity .3s}
 .buyut.on{opacity:1}.buyut[hidden]{display:none}
 .buyut .kapat{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:1px solid var(--c);background:rgba(8,17,29,.6);color:var(--k)}
-.buyut-f{position:relative;height:100%;max-height:calc(100svh - 170px);aspect-ratio:4/5;max-width:100%;overflow:hidden;border-radius:6px;cursor:zoom-in;touch-action:pinch-zoom}
+.buyut-f{position:relative;height:100%;max-height:calc(100svh - 170px);aspect-ratio:2/3;max-width:100%;overflow:hidden;border-radius:6px;cursor:zoom-in;touch-action:pinch-zoom}
 .buyut-f.urun{aspect-ratio:1;background-color:var(--z,#DDD8CF);background-image:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,255,255,.32),transparent 70%),radial-gradient(ellipse 110% 100% at 50% 48%,transparent 50%,rgba(0,0,0,.2))}
 .buyut-f.urun img{object-fit:contain;padding:5%}
 .buyut-f.urun{height:auto;width:min(100%,calc(100svh - 170px))}
 #buyut-t[hidden]{display:none}
+.buyut-f[data-gor="7"]{aspect-ratio:3/2;height:auto;width:min(100%,calc((100svh - 170px) * 1.5))}
+.buyut-f[data-gor="8"]{aspect-ratio:1;height:auto;width:min(100%,calc(100svh - 170px))}
 #buyut-t{white-space:nowrap;flex:none}
 /* tambur büyütme: kutu + içindeki yedi boxer, her biri kendi renk zemininde */
 .tb-ac{position:absolute;top:12px;right:12px;z-index:7;width:40px;height:40px;border-radius:50%;border:1px solid rgba(237,232,223,.25);display:grid;place-items:center;background:rgba(8,17,29,.75);color:var(--k);cursor:zoom-in}
@@ -574,7 +571,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 
 <section class="bol" id="tekli">
   <div class="iki">
-    <div class="sticky"><div class="foto-sahne" id="t-sahne"><span class="etiket-yeni" id="t-yeni" hidden>Yeni öneri</span><img id="t-img" alt=""><span class="bi t-bi" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg></span><div class="gorunum" role="group" aria-label="Görünüm"><button type="button" aria-pressed="true" aria-label="Ürün"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Rulo"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Fişek tüpte"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kapalı Fişek tüp"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde, yan açı"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Bel lastiği yakın çekim"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kumaş yakın çekim"><img alt=""></button></div></div></div>
+    <div class="sticky"><div class="foto-sahne" id="t-sahne"><span class="etiket-yeni" id="t-yeni" hidden>Yeni öneri</span><img id="t-img" alt=""><span class="bi t-bi" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg></span><div class="gorunum" role="group" aria-label="Görünüm"><button type="button" aria-pressed="true" aria-label="Ürün"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Rulo"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Fişek tüpte"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kapalı Fişek tüp"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde, yandan"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde, arkadan"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Bel lastiği yakın çekim"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kumaş yakın çekim"><img alt=""></button></div></div></div>
     <div>
       <div class="bol-bas" style="margin-bottom:0"><h2>Tekli</h2></div>
       <p class="not" id="t-ad" style="font-size:1.05rem;color:var(--k)"></p>
@@ -683,7 +680,7 @@ const S = OiSepet, V = S.V, R = V.renkler, K = S.KOMBI, T = OiTambur, yol = S.yo
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const AZ = T.AZ, Q = new URLSearchParams(location.search), B = V.bedenler;
 const KOMBILER = V.kombinasyonlar;
-const SF = p => p.replace("img/urun/", "img/urun/seffaf/"), MK = p => p.replace("img/urun/", "img/model/"); // fonu kaldırılmış ürün
+const SF = p => p.replace("img/urun/", "img/urun/seffaf/"), MK = p => p.replace("img/urun/", "img/model/") + "?v=4"; // v3: Codex model fotoğrafları (eski önbellek görünmesin) // fonu kaldırılmış ürün
 const SIRA = ["GCE","BRT","KRS","DMN","KBL","ATS","KND","FLD"].filter(g => KOMBILER.some(k => k.govde === g));
 const GOVDE = SIRA;
 const SATIR = { GCE:"Markanın kendi rengi. Gece mavisi, sessiz ve derin.", BRT:"Barut. Her şeyin altına giyilen siyah.", KRS:"Kurşun. Siyaha en yakın gri, daha yumuşak.", DMN:"Duman melanj. Hafif, açık, gündelik.", KBL:"Kobalt. Tamburun canlı yüzü.", ATS:"Ateş. Hafta sonu için bir kırmızı.", KND:"Kahverengi. Sıcak, toprak bir koyu ton.", FLD:"Fildişi. Işığı toplayan açık ton." };
@@ -777,7 +774,7 @@ function panelSec(i, sku, ilk) {
   $$(".beller button", p).forEach(b => { b.setAttribute("aria-pressed", b.dataset.sku === sku); b.parentElement.dataset.sec = b.dataset.sku === sku; });
   $("[data-bel-ad]", p).textContent = K[sku].kosullu ? `${R[K[sku].bel].ad}: testten sonra` : ""; // adlar karoların altında
   const kart = $(".kart", p), im = $$("img", kart), on = im.find(x => x.classList.contains("on")), yeni = on === im[0] ? im[1] : im[0];
-  const src = yol(MK(K[sku].img_k));
+  const src = yol(MK(K[sku].img)); // tam çözünürlük (1024×1536); küçük sürüm büyük kartta bulanık görünüyordu
   const koy = () => { yeni.src = src; yeni.alt = `KOVAN, ${S.kombiAd(sku)}`; yeni.classList.add("on"); on && on.classList.remove("on"); };
   if (ilk) koy(); else { const pr = new Image(); pr.src = src; (pr.decode ? pr.decode() : Promise.resolve()).catch(() => {}).then(koy); }
   $("span", kart).textContent = S.kombiAd(sku);
@@ -898,10 +895,11 @@ bedenIkon(beden ? B.indexOf(beden) : 2);
 /* ---------- üzerinde görünümü: tam ekran büyütme ---------- */
 let bSku = null;
 let bTekli = false;
-const GOR_AD = ["Ürün", "Rulo", "Açık Fişek tüp", "Kapalı Fişek tüp", "Üzerinde", "Üzerinde, yan açı", "Bel lastiği, yakın", "Kumaş, yakın"], GN = GOR_AD.length;
+const GOR_AD = ["Ürün", "Rulo", "Açık Fişek tüp", "Kapalı Fişek tüp", "Üzerinde, önden", "Üzerinde, yandan", "Üzerinde, arkadan", "Bel lastiği, yakın", "Kumaş, yakın"], GN = GOR_AD.length;
+const MODEL_G = g => g >= 4; // model ve yakın çekim fotoğrafları kareyi doldurur
 // Tekli galerisinden açıldıysa o anki görünüm; ürün görünümleri renge göre zeminde, tam sığar
 function bGor() {
-  const im = $("#buyut-img"), f = $("#buyut-f"); im.src = tKaynak(tSku, tGor); f.classList.toggle("urun", tGor !== 4 && tGor !== 5); f.dataset.gor = tGor; f.style.setProperty("--z", ZEMIN[K[tSku].govde]);
+  const im = $("#buyut-img"), f = $("#buyut-f"); im.src = tKaynak(tSku, tGor); f.classList.toggle("urun", !MODEL_G(tGor)); f.dataset.gor = tGor; f.style.setProperty("--z", ZEMIN[K[tSku].govde]);
   im.alt = tImg.alt; $("#buyut-ad").textContent = `${S.kombiAd(tSku)} · ${GOR_AD[tGor]} (${tGor + 1}/${GN})`; f.classList.remove("yakin"); }
 function buyutTekli() { bTekli = true; bSecim = false; bSku = tSku; bGor(); $("#buyut-t").hidden = true; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
 // Kendi Tamburun: ürünü büyük gör, oklarla tüm seçeneklerde gez, hazneye yükle
@@ -1038,7 +1036,8 @@ const ZEMIN = { GCE: "#DDD2BF", BRT: "#D3CFC8", KRS: "#D6DCE2", DMN: "#1C2B41", 
 const ZEMIN_T = { ...ZEMIN, DMN: "#D6DCE2", FLD: "#E4D9C6", KMK: "#E4D9C6" };
 let tSku = secili.GCE, tGor = 0;
 const tImg = $("#t-img"), tSahne = $("#t-sahne"), tGb = $$(".gorunum button", tSahne);
-const tKaynak = (s, g) => g === 5 ? yol(MK(K[s].img).replace(".webp", "_yan.webp")) : g >= 6 ? yol(SF(K[s].img)) : g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp`) : g === 3 ? yol("img/fisek/fisek_kapali.webp") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
+const MV = (s, ek) => yol(MK(K[s].img).replace(".webp", ek + ".webp"));
+const tKaynak = (s, g) => g === 5 ? MV(s, "_yan") : g === 6 ? MV(s, "_arka") : g === 7 ? MV(s, "_bel") : g === 8 ? yol(`img/model/${K[s].govde}_kumas.webp?v=4`) : g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp`) : g === 3 ? yol("img/fisek/fisek_kapali.webp") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
 let tNo = 0;
 function tGoster(ox, oy) {
   const src = tKaynak(tSku, tGor), no = ++tNo; tSahne.dataset.gor = tGor;
@@ -1052,8 +1051,8 @@ function tGoster(ox, oy) {
     tSahne.insertBefore(g, $(".gorunum", tSahne)); requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("on")));
     setTimeout(() => { tImg.src = src; g.remove(); }, 450);
   });
-  tImg.alt = tGor === 5 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde, yan açı` : tGor === 6 ? `${S.kombiAd(tSku)}, bel lastiği yakın çekim` : tGor === 7 ? `${S.kombiAd(tSku)}, kumaş yakın çekim` : tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN trunk, ${S.kombiAd(tSku)}`;
-  $("img", tGb[0]).src = yol(SF(K[tSku].img_k)); $("img", tGb[1]).src = tKaynak(tSku, 1); $("img", tGb[2]).src = tKaynak(tSku, 2); $("img", tGb[3]).src = yol("img/fisek/fisek_kapali_1x.webp"); $("img", tGb[4]).src = yol(MK(K[tSku].img_k)); $("img", tGb[5]).src = yol(MK(K[tSku].img_k).replace("_k.webp", "_yan_k.webp")); $("img", tGb[6]).src = $("img", tGb[7]).src = yol(SF(K[tSku].img_k));
+  tImg.alt = tGor === 5 ? `KOVAN trunk, ${S.kombiAd(tSku)}, yandan` : tGor === 6 ? `KOVAN trunk, ${S.kombiAd(tSku)}, arkadan` : tGor === 7 ? `${S.kombiAd(tSku)}, bel lastiği yakın çekim` : tGor === 8 ? `${R[K[tSku].govde].ad} kumaş yakın çekim` : tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN trunk, ${S.kombiAd(tSku)}`;
+  $("img", tGb[0]).src = yol(SF(K[tSku].img_k)); $("img", tGb[1]).src = tKaynak(tSku, 1); $("img", tGb[2]).src = tKaynak(tSku, 2); $("img", tGb[3]).src = yol("img/fisek/fisek_kapali_1x.webp"); $("img", tGb[4]).src = yol(MK(K[tSku].img_k)); $("img", tGb[5]).src = MV(tSku, "_yan_k"); $("img", tGb[6]).src = MV(tSku, "_arka_k"); $("img", tGb[7]).src = MV(tSku, "_bel_k"); $("img", tGb[8]).src = yol(`img/model/${K[tSku].govde}_kumas_k.webp?v=4`);
 }
 tGb.forEach((b, i) => b.onclick = () => { tGor = i; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); tGoster(10, 90); });
 // fotoğrafa dokun: tam ekran büyüt (galeri düğmeleri hariç)
