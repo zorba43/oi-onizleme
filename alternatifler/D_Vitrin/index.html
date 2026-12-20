@@ -151,6 +151,9 @@ header nav a:hover,header nav button:hover{opacity:1}
 .gorunum{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
 .gorunum button{width:64px;height:64px;padding:4px;background:rgba(8,17,29,.55);border:1px solid rgba(237,232,223,.16);border-radius:4px}
 .gorunum button img{width:100%;height:100%;object-fit:contain}
+.gorunum button:nth-child(5){padding:0;overflow:hidden}.gorunum button:nth-child(5) img{object-fit:cover;object-position:50% 45%}
+.foto-sahne[data-gor="4"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:none}
+.foto-sahne[data-gor="4"]::after{display:none}
 .gorunum button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
 .etiket-yeni{position:absolute;top:16px;left:16px;z-index:2;background:var(--l);color:var(--k);font-family:AN;font-size:.85rem;padding:5px 10px;border-radius:2px}
 .beller2{display:flex;gap:8px;flex-wrap:wrap}
@@ -320,8 +323,9 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   .ray button img{display:block;position:absolute;right:-12px;top:50%;width:calc(var(--kh) * 1.35);height:auto;transform:translateY(-50%) rotate(-12deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none}
   .ray button[aria-current=true]{transform:translateX(-8px);box-shadow:inset 0 0 0 2px var(--p),0 8px 20px rgba(0,0,0,.4)}
   .panel .dev{display:none}
-  .panel .rulo-k{left:-2vw;top:70px;width:min(calc(100vw - 104px),calc(100svh - 420px),300px)}
-  .kart{display:block;right:10px;left:auto;bottom:auto;top:calc(62px + 8 * clamp(38px,calc((100svh - 300px) / 8),54px) + 50px);width:88px;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .panel .rulo-k{left:-3vw;top:66px;width:var(--rw);--rw:min(58vw,calc(100svh - 400px),250px)}
+  .panel{--rw:min(58vw,calc(100svh - 400px),250px)}
+  .kart{display:block;right:auto;left:calc(var(--rw) * .62);bottom:auto;top:calc(66px + var(--rw) * .6);width:min(28vw,110px);border-radius:6px;box-shadow:0 14px 28px rgba(0,0,0,.45);border:1px solid rgba(237,232,223,.25)}
   .kart span{display:none}.kart::after{display:none}
   .panel .yazi{left:18px;right:112px;bottom:22px}
   .alt-cubuk{display:none}
@@ -416,7 +420,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 
 <section class="bol" id="tekli">
   <div class="iki">
-    <div class="sticky"><div class="foto-sahne" id="t-sahne"><span class="etiket-yeni" id="t-yeni" hidden>Yeni öneri</span><img id="t-img" alt=""><div class="gorunum" role="group" aria-label="Görünüm"><button type="button" aria-pressed="true" aria-label="Ürün"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Rulo"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Fişek tüpte"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kapalı Fişek tüp"><img alt=""></button></div></div></div>
+    <div class="sticky"><div class="foto-sahne" id="t-sahne"><span class="etiket-yeni" id="t-yeni" hidden>Yeni öneri</span><img id="t-img" alt=""><div class="gorunum" role="group" aria-label="Görünüm"><button type="button" aria-pressed="true" aria-label="Ürün"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Rulo"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Fişek tüpte"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Kapalı Fişek tüp"><img alt=""></button><button type="button" aria-pressed="false" aria-label="Üzerinde"><img alt=""></button></div></div></div>
     <div>
       <div class="bol-bas" style="margin-bottom:0"><h2>Tekli</h2></div>
       <p class="not" id="t-ad" style="font-size:1.05rem;color:var(--k)"></p>
@@ -754,10 +758,10 @@ function ekle(tur, kontrol, yap, mesaj) {
 /* ---------- tekli ---------- */
 let tSku = secili.GCE, tGor = 0;
 const tImg = $("#t-img"), tSahne = $("#t-sahne"), tGb = $$(".gorunum button", tSahne);
-const tKaynak = (s, g) => g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp`) : g === 3 ? yol("img/fisek/fisek_kapali.webp") : yol(SF(K[s].img));
+const tKaynak = (s, g) => g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp`) : g === 3 ? yol("img/fisek/fisek_kapali.webp") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
 let tNo = 0;
 function tGoster(ox, oy) {
-  const src = tKaynak(tSku, tGor), no = ++tNo;
+  const src = tKaynak(tSku, tGor), no = ++tNo; tSahne.dataset.gor = tGor;
   if (tImg.getAttribute("src") === src) return;
   const pr = new Image(); pr.src = src;
   (pr.decode ? pr.decode() : Promise.resolve()).catch(() => {}).then(() => {
@@ -768,8 +772,8 @@ function tGoster(ox, oy) {
     tSahne.insertBefore(g, $(".gorunum", tSahne)); requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("on")));
     setTimeout(() => { tImg.src = src; g.remove(); }, 780);
   });
-  tImg.alt = tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : `KOVAN trunk, ${S.kombiAd(tSku)}`;
-  $("img", tGb[0]).src = yol(SF(K[tSku].img_k)); $("img", tGb[1]).src = tKaynak(tSku, 1); $("img", tGb[2]).src = tKaynak(tSku, 2); $("img", tGb[3]).src = yol("img/fisek/fisek_kapali_1x.webp");
+  tImg.alt = tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN trunk, ${S.kombiAd(tSku)}`;
+  $("img", tGb[0]).src = yol(SF(K[tSku].img_k)); $("img", tGb[1]).src = tKaynak(tSku, 1); $("img", tGb[2]).src = tKaynak(tSku, 2); $("img", tGb[3]).src = yol("img/fisek/fisek_kapali_1x.webp"); $("img", tGb[4]).src = yol(MK(K[tSku].img_k));
 }
 tGb.forEach((b, i) => b.onclick = () => { tGor = i; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); tGoster(10, 90); });
 const tupGoster = g => { tGor = g; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === g)); tGoster(50, 50); if (tSahne.getBoundingClientRect().top < 0 || tSahne.getBoundingClientRect().bottom > innerHeight) tSahne.scrollIntoView({ behavior: AZ ? "auto" : "smooth", block: "center" }); };
