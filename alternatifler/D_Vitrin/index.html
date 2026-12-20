@@ -57,7 +57,7 @@ header nav a:hover,header nav button:hover{opacity:1}
 .panel .zemin{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 64% 46%,var(--a) 0%,var(--g) 46%,var(--d) 100%)}
 .panel .isik{position:absolute;inset:0;background:radial-gradient(circle 32vw at var(--isik-x) var(--isik-y),rgba(255,255,255,.16),transparent 70%);mix-blend-mode:soft-light;pointer-events:none}
 .panel .dev{position:absolute;left:0;top:50%;white-space:nowrap;font-weight:900;font-stretch:62%;font-size:clamp(12rem,34vw,34rem);line-height:.78;letter-spacing:-.03em;color:var(--dev);transform:translate(calc(var(--d0,0) * 1px + 4vw),-52%);pointer-events:none;user-select:none}
-.panel .rulo-k{position:absolute;left:44%;top:12%;width:min(48vw,82vh);aspect-ratio:1;filter:drop-shadow(0 50px 40px rgba(0,0,0,.45)) drop-shadow(0 12px 12px rgba(0,0,0,.3));pointer-events:none}
+.panel .rulo-k{position:absolute;left:35.5%;top:13%;width:min(40vw,72vh);aspect-ratio:1;filter:drop-shadow(0 50px 40px rgba(0,0,0,.45)) drop-shadow(0 12px 12px rgba(0,0,0,.3));pointer-events:none}
 .panel .rulo-k img{width:100%;height:100%;object-fit:contain;transform:rotate(var(--rot,0deg));will-change:transform}
 .panel .yazi{position:absolute;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-46%);width:min(430px,40vw);opacity:var(--op,1)}
 .panel .seri-ad{font-family:AN;font-size:1.02rem;opacity:.8}
@@ -78,7 +78,7 @@ header nav a:hover,header nav button:hover{opacity:1}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .fiyat{font-weight:750;font-stretch:80%;font-size:1.6rem}
 /* bel kartı: seçilen ürün fotoğrafı */
-.kart{position:absolute;right:clamp(20px,5vw,80px);bottom:clamp(70px,11vh,120px);width:min(19vw,230px);aspect-ratio:4/5;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(255,255,255,.12),rgba(8,17,29,.35) 75%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(237,232,223,.2);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3);transform:perspective(800px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateY(var(--ky,0px));transition:transform .5s var(--e);cursor:pointer;border:0;padding:0;color:var(--l)}
+.kart{position:absolute;right:clamp(64px,6vw,110px);bottom:clamp(80px,12vh,130px);width:min(23vw,34vh,330px);aspect-ratio:4/5;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(255,255,255,.12),rgba(8,17,29,.35) 75%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(237,232,223,.2);border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3);transform:perspective(800px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) translateY(var(--ky,0px));transition:transform .5s var(--e);cursor:pointer;border:0;padding:0;color:var(--l)}
 .kart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--e)}
 .kart::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(8,17,29,.85));z-index:1;pointer-events:none}
 .kart span{z-index:2;color:var(--k)!important}
@@ -307,7 +307,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   .ray button{width:34px;height:30px}.ray button i{width:12px;height:12px}
   .panel .dev{display:none}
   .panel .rulo-k{left:1vw;top:92px;width:clamp(150px,calc(100svh - 470px),64vw)}
-  .kart{display:block;right:16px;left:auto;bottom:auto;top:104px;width:clamp(86px,27vw,120px);border-radius:5px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .kart{display:block;right:14px;left:auto;bottom:auto;top:96px;width:clamp(110px,34vw,150px);border-radius:5px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
   .kart span{display:none}.kart::after{display:none}
   .panel .yazi{left:18px;right:18px;bottom:78px}
   .panel .seri-ad{font-size:.85rem}
