@@ -136,7 +136,7 @@ header nav a:hover,header nav button:hover{opacity:1}
 .not{color:var(--s);font-size:.9rem;line-height:1.55;margin-top:14px}
 /* tekli sahnesi */
 .foto-sahne{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;transform:perspective(1200px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s var(--e);
-  background:radial-gradient(ellipse 75% 70% at 50% 40%,#F1EFEA,#E2DED6 60%,#CFCAC0 100%)}
+  background-color:var(--z,#DDD8CF);background-image:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,255,255,.32),transparent 70%),radial-gradient(ellipse 110% 100% at 50% 48%,transparent 50%,rgba(0,0,0,.2));transition:transform .6s var(--e),background-color .35s ease}
 .foto-sahne::after{content:"";position:absolute;left:24%;right:24%;bottom:13%;height:4%;border-radius:50%;background:rgba(40,32,22,.32);filter:blur(12px);z-index:0}
 .foto-sahne>img{position:absolute;inset:6% 6% 10%;width:88%;height:84%;object-fit:contain;z-index:1;filter:drop-shadow(0 18px 18px rgba(40,32,22,.22))}
 .tup{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;margin-top:26px;padding:16px;border:1px solid var(--c);border-radius:4px;background:linear-gradient(100deg,rgba(201,162,74,.07),transparent 60%)}
@@ -146,7 +146,7 @@ header nav a:hover,header nav button:hover{opacity:1}
 .tup b{display:block;font-weight:750;font-stretch:86%;font-size:1.15rem}
 .tup p{color:var(--s);font-size:.92rem;line-height:1.5;margin:6px 0 8px}
 .tup-l{background:none;border:0;padding:0;color:var(--p);font-family:AN;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
-.foto-sahne>img.gelen{clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+.foto-sahne>img.gelen{clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path .42s cubic-bezier(.5,0,.2,1)}
 .foto-sahne>img.gelen.on{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
 .gorunum{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
 .gorunum button{width:64px;height:64px;padding:4px;background:rgba(255,255,255,.55);border:1px solid rgba(14,26,43,.14);border-radius:4px}
@@ -161,7 +161,7 @@ header nav a:hover,header nav button:hover{opacity:1}
 .beller2 button i{width:30px;height:30px;border-radius:3px;background:linear-gradient(var(--b) 32%,var(--g) 32%);box-shadow:inset 0 0 0 1px rgba(237,232,223,.25)}
 .beller2 button[aria-pressed=true]{border-color:var(--p);background:rgba(201,162,74,.1)}
 /* tambur bölümleri */
-.tambur-sahne{position:relative;background:radial-gradient(ellipse 72% 72% at 50% 46%,#F1EFEA,#E0DCD3 62%,#CBC6BB 100%);border-radius:4px;padding:8%;aspect-ratio:1}
+.tambur-sahne{position:relative;background-color:var(--z,#DDD8CF);background-image:radial-gradient(ellipse 70% 65% at 50% 44%,rgba(255,255,255,.34),transparent 70%),radial-gradient(ellipse 110% 100% at 50% 50%,transparent 50%,rgba(0,0,0,.18));transition:background-color .35s ease;border-radius:4px;padding:8%;aspect-ratio:1}
 .tambur-sahne .oi-t{filter:drop-shadow(0 26px 26px rgba(40,32,22,.38)) drop-shadow(0 4px 6px rgba(40,32,22,.3))}
 .setler{display:grid;gap:8px}
 .setler button{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-align:left;background:none;border:1px solid var(--c);border-radius:4px;padding:14px 16px;transition:border-color .2s,background .2s}
@@ -701,10 +701,10 @@ function oynat() {
   cancelAnimationFrame(dongu);
   const adim = () => { const fark = hedef - p;
     if (Math.abs(fark) < .0015 || AZ) { p = hedef; vitrinKare(); return; }
-    p += fark * .14; vitrinKare(); dongu = requestAnimationFrame(adim); };
+    p += fark * .24; vitrinKare(); dongu = requestAnimationFrame(adim); };
   adim();
 }
-const git = i => { hedef = Math.max(0, Math.min(N - 1, i)); oynat(); };
+const git = i => { hedef = Math.max(0, Math.min(N - 1, i)); if (Math.abs(hedef - p) > 1.2 && !AZ) { p = hedef - Math.sign(hedef - p) * .85; } oynat(); };
 $("#onceki").onclick = () => git(hedef - 1); $("#sonraki").onclick = () => git(hedef + 1);
 rayB.forEach((b, i) => b.onclick = () => git(i));
 addEventListener("keydown", e => {
@@ -809,6 +809,10 @@ function ekle(tur, kontrol, yap, mesaj) {
 }
 
 /* ---------- tekli ---------- */
+// her gÃ¶vde rengi iÃ§in en iyi zemin: koyu Ã¼rÃ¼n aÃ§Ä±k ve tamamlayÄ±cÄ± tona, aÃ§Ä±k Ã¼rÃ¼n derin tona oturur
+const ZEMIN = { GCE: "#DDD2BF", BRT: "#D3CFC8", KRS: "#D6DCE2", DMN: "#1C2B41", KBL: "#E6DCC8", ATS: "#DAD3CA", KND: "#D3DEE3", FLD: "#3A2F26", KMK: "#3A2F26" };
+// tambur siyah kutu: zemin hep aÃ§Ä±k kalÄ±r, rengin tonunu taÅŸÄ±r
+const ZEMIN_T = { ...ZEMIN, DMN: "#D6DCE2", FLD: "#E4D9C6", KMK: "#E4D9C6" };
 let tSku = secili.GCE, tGor = 0;
 const tImg = $("#t-img"), tSahne = $("#t-sahne"), tGb = $$(".gorunum button", tSahne);
 const tKaynak = (s, g) => g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp`) : g === 3 ? yol("img/fisek/fisek_kapali.webp") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
@@ -823,7 +827,7 @@ function tGoster(ox, oy) {
     const g = document.createElement("img"); g.className = "gelen"; g.src = src; g.alt = "";
     g.style.setProperty("--cx", (ox ?? 50) + "%"); g.style.setProperty("--cy", (oy ?? 50) + "%");
     tSahne.insertBefore(g, $(".gorunum", tSahne)); requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("on")));
-    setTimeout(() => { tImg.src = src; g.remove(); }, 780);
+    setTimeout(() => { tImg.src = src; g.remove(); }, 450);
   });
   tImg.alt = tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN trunk, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN trunk, ${S.kombiAd(tSku)}`;
   $("img", tGb[0]).src = yol(SF(K[tSku].img_k)); $("img", tGb[1]).src = tKaynak(tSku, 1); $("img", tGb[2]).src = tKaynak(tSku, 2); $("img", tGb[3]).src = yol("img/fisek/fisek_kapali_1x.webp"); $("img", tGb[4]).src = yol(MK(K[tSku].img_k));
@@ -833,6 +837,9 @@ const tupGoster = g => { tGor = g; tGb.forEach((x, j) => x.setAttribute("aria-pr
 $("#tup-ac").onclick = () => tupGoster(3); $("#tup-ic").onclick = () => tupGoster(2);
 function tCiz(ox, oy) {
   const k = K[tSku];
+  tSahne.style.setProperty("--z", ZEMIN[k.govde] || "#DDD8CF");
+  // aynı gövdenin diğer bel seçenekleri önceden yüklensin (geçiş beklemesin)
+  KOMBILER.filter(c => c.govde === k.govde).forEach(c => { new Image().src = yol(SF(c.img)); });
   $("#t-ad").textContent = `KOVAN trunk. ${S.kombiAd(tSku)}.`;
   $("#t-g").textContent = R[k.govde].ad;
   $("#t-govde").innerHTML = GOVDE.map(g => `<button type="button" aria-pressed="${g === k.govde}" aria-label="${R[g].ad} gövde" title="${R[g].ad}" style="--r:${R[g].hex}"><i></i></button>`).join("");
@@ -857,6 +864,9 @@ $("#s-liste").innerHTML = V.setler.map(st => `<button type="button" data-id="${s
 let sDon = 0;
 function sCiz(anim) {
   const st = V.setler.find(x => x.id === sId);
+  // setin imza rengi: en canlı gövde (Kobalt, Ateş, Kahverengi, Fildişi), yoksa göbekteki
+  const imza = ["KBL", "ATS", "KND", "FLD"].find(g => st.hazneler.some(s => K[s].govde === g)) || K[st.hazneler[6]].govde;
+  $("#s-tambur").closest(".tambur-sahne").style.setProperty("--z", ZEMIN_T[imza]);
   $$("#s-liste button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === sId));
   if (anim && !AZ) { const el = $("#s-tambur .oi-don"); sDon += 360; el.style.transform = `rotate(${sDon}deg)`; setTimeout(() => sT.ciz(st.hazneler, null), 260); }
   else sT.ciz(st.hazneler, null);
@@ -881,6 +891,7 @@ function oBilgi(i, sku) { const e = $("#o-bilgi"); e.innerHTML = `<img src="${yo
 const KISA = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
 function oCiz() {
   oT.ciz(oSk, oSec);
+  $("#o-tambur").closest(".tambur-sahne").style.setProperty("--z", ZEMIN_T[oSk[oSec] ? K[oSk[oSec]].govde : oG]);
   $("#o-gun").innerHTML = T.GUN.map((g, i) => { const s = oSk[i]; return `<button type="button" data-i="${i}" class="${s ? "dolu" : ""}" aria-pressed="${i === oSec}" aria-label="${g}: ${s ? S.kombiAd(s) : "boş"}"><i style="${s ? `--g:${R[K[s].govde].hex}` : ""}"></i>${KISA[i]}</button>`; }).join("");
   if (oSk[oSec]) oG = K[oSk[oSec]].govde;
   oBelCiz();
@@ -890,7 +901,7 @@ function oCiz() {
 $("#o-gun").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { oSec = +b.dataset.i; oCiz(); $(`#o-gun button[data-i="${oSec}"]`).focus(); } });
 $("#o-gun").addEventListener("keydown", e => { if (!/Arrow(Left|Right)/.test(e.key)) return; e.preventDefault(); oSec = (oSec + (e.key === "ArrowRight" ? 1 : 6)) % 7; oCiz(); $(`#o-gun button[data-i="${oSec}"]`).focus(); });
 $("#o-sec").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.g) { oG = b.dataset.g; oBelCiz(); return; }
+  if (b.dataset.g) { oG = b.dataset.g; oBelCiz(); $("#o-tambur").closest(".tambur-sahne").style.setProperty("--z", ZEMIN_T[oG]); return; }
   oSk[oSec] = b.dataset.sku; oBilgi(oSec, b.dataset.sku);
   const n = oSk.findIndex((x, j) => !x && j > oSec), h = oSk.findIndex(x => !x); if (n >= 0) oSec = n; else if (h >= 0) oSec = h; oCiz(); $('[data-uyari="ozel"]').textContent = ""; });
 // yalnız boş hazneleri doldurur; seçtiklerin korunur (hepsi doluysa baştan karıştırır)
