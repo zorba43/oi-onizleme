@@ -284,6 +284,24 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 .buyut-f.urun img{object-fit:contain;padding:5%}
 .buyut-f.urun{height:auto;width:min(100%,calc(100svh - 170px))}
 #buyut-t[hidden]{display:none}
+/* tambur büyütme: kutu + içindeki yedi boxer, her biri kendi renk zemininde */
+.tb-ac{position:absolute;top:12px;right:12px;z-index:7;width:40px;height:40px;border-radius:50%;border:1px solid rgba(237,232,223,.25);display:grid;place-items:center;background:rgba(8,17,29,.75);color:var(--k);cursor:zoom-in}
+.tb-ac svg{width:18px;height:18px}
+.buyut.tb{display:block;overflow:auto;padding:64px 24px 32px}
+.buyut.tb[hidden]{display:none}
+.tb-ic{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.tb-tambur{position:sticky;top:0;border-radius:8px;padding:7%;background-color:var(--z,#DDD8CF);background-image:radial-gradient(ellipse 70% 65% at 50% 44%,rgba(255,255,255,.34),transparent 70%),radial-gradient(ellipse 110% 100% at 50% 50%,transparent 50%,rgba(0,0,0,.18))}
+.tb-tambur .oi-t{filter:drop-shadow(0 26px 26px rgba(40,32,22,.38))}
+.tb-sag h3{font-weight:850;font-stretch:70%;font-size:clamp(2rem,4vw,3rem);line-height:1;margin:0 0 6px}
+.tb-sag>p{color:var(--s);margin:0 0 18px}
+.tb-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tb-liste li{display:grid;gap:6px}
+.tb-liste i{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background-color:var(--z);background-image:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,255,255,.3),transparent 70%)}
+.tb-liste img{width:100%;height:100%;object-fit:contain;padding:8%}
+.tb-liste b{font-family:AN;font-size:.8rem;color:var(--p);font-weight:600}
+.tb-liste span{font-size:.92rem;line-height:1.3}
+.tb-liste li.bos i{background:none;border:1px dashed rgba(237,232,223,.3);display:grid;place-items:center;color:var(--s);font-family:AN}
+@media (max-width:760px){.buyut.tb{padding:60px 14px 24px}.tb-ic{grid-template-columns:1fr;gap:18px}.tb-tambur{position:relative;max-width:360px;width:100%;margin:0 auto}.tb-liste{grid-template-columns:1fr 1fr;gap:10px}}
 .buyut-ok{position:absolute;left:10px;top:50%;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(237,232,223,.3);background:rgba(8,17,29,.7);color:var(--k);display:grid;place-items:center;transform:translateY(-50%)}
 .buyut-ok.s{left:auto;right:10px}
 .buyut-ok[hidden]{display:none}
@@ -492,7 +510,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 
 <section class="bol" id="tamdolu" style="background:var(--l)">
   <div class="iki">
-    <div class="sticky"><div class="tambur-sahne"><div id="s-tambur"></div></div></div>
+    <div class="sticky"><div class="tambur-sahne"><div id="s-tambur"></div><button type="button" class="tb-ac" data-tb="set" aria-label="Büyüt: kutu ve içindeki yedi boxer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg></button></div></div>
     <div>
       <div class="bol-bas" style="margin-bottom:0"><h2>Tam Dolu<br>7'li</h2></div>
       <p class="not" style="font-size:1.02rem">Hazır dizilimler. Yedi boxer, tek beden, tambur kutuda yüklü gelir.</p>
@@ -506,7 +524,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 
 <section class="bol" id="ozel">
   <div class="iki">
-    <div class="sticky"><div class="tambur-sahne" style="position:relative"><div id="o-tambur"></div><div class="o-bilgi" id="o-bilgi" role="status" aria-live="polite"></div></div></div>
+    <div class="sticky"><div class="tambur-sahne" style="position:relative"><div id="o-tambur"></div><button type="button" class="tb-ac" data-tb="ozel" aria-label="Büyüt: kutu ve seçtiğin boxerlar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5"/></svg></button><div class="o-bilgi" id="o-bilgi" role="status" aria-live="polite"></div></div></div>
     <div>
       <div class="bol-bas" style="margin-bottom:0"><h2>Kendi<br>Tamburun</h2></div>
       <p class="not" style="font-size:1.02rem">Hazneyi seç, sonra boxer'ı. Tambur dönüp sıradaki boş hazneyi getirir.</p>
@@ -562,6 +580,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   <small>Oi® TÜRKPATENT 2024/121182 tescilli markadır. Önizleme, satış yapılmaz; fiyat, kumaş ve yeni renkler taslaktır.</small>
 </footer>
 
+<div class="buyut tb" id="tbuyut" role="dialog" aria-modal="true" aria-label="Tambur ve içindeki boxerlar" hidden><button type="button" class="kapat" id="tb-k" aria-label="Kapat">✕</button><div class="tb-ic"><div class="tb-tambur" id="tb-z"><div id="tb-t"></div></div><div class="tb-sag"><h3 id="tb-ad"></h3><p id="tb-alt"></p><ol class="tb-liste" id="tb-l"></ol></div></div></div>
 <div class="buyut" id="buyut" role="dialog" aria-modal="true" aria-label="Üzerinde, büyük görünüm" hidden><button type="button" class="kapat" id="buyut-k" aria-label="Kapat">✕</button><button type="button" class="buyut-ok" id="buyut-o" aria-label="Önceki görünüm" hidden><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="buyut-f" id="buyut-f"><img id="buyut-img" alt=""></div><button type="button" class="buyut-ok s" id="buyut-s" aria-label="Sonraki görünüm" hidden><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><div class="buyut-alt"><span id="buyut-ad"></span><button type="button" class="btn dolu" id="buyut-t">Tekli seç</button></div><p class="buyut-ip">İki kez dokun, yakınlaş.</p></div>
 <div class="perde" id="perde"></div>
 <aside class="cekmece" id="cekmece" role="dialog" aria-modal="true" aria-label="Sepet" aria-hidden="true"><button type="button" class="kapat" id="c-kapat" aria-label="Kapat">✕</button><div id="c-ic"></div></aside>
@@ -802,6 +821,27 @@ $("#buyut-o").onclick = () => buyutAdim(-1); $("#buyut-s").onclick = () => buyut
 // dokunmatik: büyük görünümde sağa sola kaydır, görünüm değişsin
 { let x0 = null; $("#buyut-f").addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
   $("#buyut-f").addEventListener("touchend", e => { if (x0 == null || !bTekli || $("#buyut-f").classList.contains("yakin")) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) buyutAdim(dx < 0 ? 1 : -1); }); }
+
+/* ---------- tambur büyütme: kutu + seçilen yedi boxer ---------- */
+let tbT = null;
+function tamburBuyut(tur) {
+  const set = tur === "set" ? V.setler.find(x => x.id === sId) : null, skus = set ? set.hazneler : oSk;
+  if (!tbT) tbT = T.kur($("#tb-t"), { ok: false });
+  tbT.ciz(skus, null);
+  $("#tb-z").style.setProperty("--z", (tur === "set" ? $("#s-tambur") : $("#o-tambur")).closest(".tambur-sahne").style.getPropertyValue("--z") || "#DDD8CF");
+  const dolu = skus.filter(Boolean).length;
+  $("#tb-ad").textContent = set ? set.ad : "Kendi Tamburun";
+  $("#tb-alt").textContent = set ? set.satir : `${dolu} / 7 hazne dolu.`;
+  $("#tb-l").innerHTML = skus.map((s, i) => s
+    ? `<li><i style="--z:${ZEMIN[K[s].govde]}"><img src="${yol(SF(K[s].img))}" alt="KOVAN, ${S.kombiAd(s)}" loading="lazy" decoding="async"></i><b>${T.GUN[i]}</b><span>${S.kombiAd(s)}</span></li>`
+    : `<li class="bos"><i>${i + 1}</i><b>${T.GUN[i]}</b><span>Boş hazne</span></li>`).join("");
+  const b = $("#tbuyut"); b.hidden = false; b.scrollTop = 0; requestAnimationFrame(() => b.classList.add("on")); document.body.classList.add("kilit"); $("#tb-k").focus();
+}
+function tamburKapat() { const b = $("#tbuyut"); b.classList.remove("on"); document.body.classList.remove("kilit"); setTimeout(() => b.hidden = true, AZ ? 0 : 300); }
+$$(".tb-ac").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); tamburBuyut(b.dataset.tb); }));
+$("#tb-k").onclick = tamburKapat;
+$("#tbuyut").addEventListener("click", e => { if (e.target.id === "tbuyut" || e.target.classList.contains("tb-ic")) tamburKapat(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#tbuyut").hidden) tamburKapat(); });
 
 /* ---------- sepet sayacı, bildirim, çekmece ---------- */
 const sayi = $("#sepet-sayi");
