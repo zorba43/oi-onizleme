@@ -22,9 +22,9 @@
 .oi-t .oi-hz{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:none;color:inherit}
 .oi-t button.oi-hz{cursor:pointer}
 .oi-t .oi-ic{position:absolute;inset:0;border-radius:50%}
-.oi-t .oi-ic img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.oi-t .oi-ic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;border-radius:50%;transition:transform .9s cubic-bezier(.2,0,0,1)}
 .oi-t .oi-ic img.yeni{animation:oiYerles .6s cubic-bezier(.2,.8,.2,1)}
-@keyframes oiYerles{0%{transform:translateY(-14%) scale(1.16);opacity:0;filter:brightness(1.25) drop-shadow(0 18px 14px rgba(0,0,0,.5))}55%{opacity:1}100%{transform:none;filter:none}}
+@keyframes oiYerles{0%{translate:0 -14%;scale:1.16;opacity:0;filter:brightness(1.25) drop-shadow(0 18px 14px rgba(0,0,0,.5))}55%{opacity:1}100%{translate:0 0;scale:1;filter:none}}
 .oi-t .oi-bos{position:absolute;inset:28%;border-radius:50%;border:1px dashed rgba(237,232,223,.3);display:grid;place-items:center;font:500 .85rem/1 system-ui;color:rgba(237,232,223,.55);transition:transform .9s cubic-bezier(.2,0,0,1)}
 .oi-t .oi-hz.sec::after{content:"";position:absolute;inset:-7%;border-radius:50%;border:2px solid #C9A24A;animation:oiNabiz 1.6s ease-in-out infinite}
 @keyframes oiNabiz{50%{inset:-10%;opacity:.55}}
@@ -51,6 +51,8 @@
           ic.innerHTML = s ? `<img class="${ilk ? "" : "yeni"}" src="${kesit(K[s].govde)}" alt="" draggable="false">` : `<span class="oi-bos" style="transform:rotate(${-aci}deg)">${i + 1}</span>`;
         }
         const b = ic.querySelector(".oi-bos"); if (b) b.style.transform = `rotate(${-aci}deg)`;
+        // rulolar tamburla döner ama logo hep dik okunur (ters dönmüş logo görünmesin)
+        const im = ic.querySelector("img"); if (im) im.style.transform = `rotate(${-aci}deg)`;
         h.classList.toggle("sec", i === secili);
         if (ops.duzenle) { h.setAttribute("aria-label", `${GUN[i]} haznesi: ${s ? S.kombiAd(s) : "boş"}`); h.setAttribute("aria-pressed", i === secili); }
       });
