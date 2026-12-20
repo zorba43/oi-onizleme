@@ -1,0 +1,125 @@
+<section class="oi-legal" id="oi-on-bilgilendirme">
+  <p class="oi-legal-draft">Taslak — avukat/mali müşavir onayı gerekir</p>
+  <h2>Ön Bilgilendirme Formu</h2>
+  <p>Bu form, 6502 sayılı Tüketicinin Korunması Hakkında Kanun md.48 ve Mesafeli Sözleşmeler Yönetmeliği md.5 ve md.6 uyarınca, siparişini onaylamadan ve ödeme yükümlülüğü altına girmeden önce seni bilgilendirmek için hazırlandı. Bu formdaki bilgiler mesafeli satış sözleşmesinin ayrılmaz parçasıdır; taraflar açıkça aksini kararlaştırmadıkça değiştirilemez (Yönetmelik md.5/2).</p>
+  <h3>1. Satıcı</h3>
+  <ul>
+    <li>Unvan: [YER TUTUCU: şirket unvanı]</li>
+    <li>MERSİS no: [YER TUTUCU: MERSİS no]</li>
+    <li>Vergi dairesi / vergi no: [YER TUTUCU: vergi dairesi] / [YER TUTUCU: vergi no]</li>
+    <li>Ticaret sicil no: [YER TUTUCU: ticaret sicil müdürlüğü ve sicil no]</li>
+    <li>ETBİS kayıt no: [YER TUTUCU: ETBİS kayıt no]</li>
+    <li>Açık adres: [YER TUTUCU: merkez adresi]</li>
+    <li>Telefon: [YER TUTUCU: müşteri hizmetleri telefonu] (olağan ücret tarifesiyle ücretlendirilir; özel tarifeli hat kullanılmaz)</li>
+    <li>E-posta: [YER TUTUCU: müşteri hizmetleri e-postası]</li>
+    <li>KEP adresi: [YER TUTUCU: KEP adresi]</li>
+    <li>İnternet sitesi: [YER TUTUCU: alan adı]</li>
+    <li>Bağlı olunan meslek odası: [YER TUTUCU: meslek odası ve davranış kurallarına erişim adresi, varsa]</li>
+  </ul>
+  <p>Satış, satıcının kendi internet sitesi üzerinden yapılır; aracı hizmet sağlayıcı (pazaryeri) yoktur. Satıcı adına hareket eden başka bir kişi yoktur.</p>
+  <p><strong>Şikâyet ve talepler için iletişim:</strong> Şikâyetlerini yukarıdaki telefon, e-posta veya KEP adresine ya da sitedeki "Siparişlerim" ekranına iletebilirsin. Şikâyetler için ayrı bir iletişim kanalı yoktur.</p>
+  <h3>2. Alıcı</h3>
+  <ul>
+    <li>Ad soyad: {{alici_ad_soyad}}</li>
+    <li>Teslimat adresi: {{teslimat_adresi}}</li>
+    <li>Fatura adresi: {{fatura_adresi}}</li>
+    <li>Telefon: {{alici_telefon}}</li>
+    <li>E-posta: {{alici_eposta}}</li>
+  </ul>
+  <h3>3. Sipariş özeti</h3>
+  <table>
+    <thead><tr><th>Ürün</th><th>Adet</th><th>Birim fiyat (KDV dahil)</th></tr></thead>
+    <tbody>
+      <tr><td>{{urun_adi}}</td><td>{{adet}}</td><td>{{birim_fiyat}}</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Kargo ücreti: {{kargo_ucreti}}</li>
+    <li><strong>Vergiler dahil toplam tutar: {{toplam}}</strong></li>
+    <li>Ödeme yöntemi: {{odeme_yontemi}}</li>
+    <li>Sipariş tarihi: {{siparis_tarihi}}</li>
+  </ul>
+  <p>Tüm fiyatlara KDV dahildir. Yukarıdaki toplam dışında ödeyeceğin bir ek masraf yoktur. Hediye paketi, hediye notu veya benzeri ücretli bir ek seçenek varsa ayrı satır olarak gösterilir ve yalnızca sen seçersen eklenir; hiçbir ücretli seçenek önceden işaretli gelmez (Yönetmelik md.19).</p>
+  <h3>4. Ürünün temel nitelikleri</h3>
+  <p>Oi erkek boxer (iç giyim) ürünleri iki biçimde satılır:</p>
+  <ul>
+    <li><strong>Tekli:</strong> Bir adet boxer, "Fişek" tüp kutuda.</li>
+    <li><strong>7'li:</strong> Yedi adet boxer, tambur kutuda. Hazır dizilimde tek beden seçilir; "7'li Custom" seçeneğinde her hazne için model, renk ve beden ayrı ayrı seçilir.</li>
+  </ul>
+  <p>Siparişindeki ürünün modeli, rengi, bedeni ve kumaş bileşimi ürün sayfasında ve sipariş özetinde yazar: {{urun_detay}}. Ürün görselleri gerçeğe en yakın biçimde hazırlanmıştır; ekran ayarına göre renk tonu az farklı görünebilir.</p>
+  <p>Satılan ürünler fiziksel maldır; dijital içerik satılmaz. Bu nedenle dijital içeriğe ilişkin teknik koruma önlemleri ve donanım/yazılım uyumluluğu bilgisi bu sipariş için geçerli değildir.</p>
+  <p><strong>Hijyen bilgisi:</strong> Her kutu bir hijyen mührü (bant) ile kapatılır. Bu mühür, ürünün hiç açılmadığını gösterir. Mührün işlevi ve cayma hakkına etkisi 8. maddede yazılıdır.</p>
+  <h3>5. Teslimat</h3>
+  <ul>
+    <li>Teslimat adresi: {{teslimat_adresi}}</li>
+    <li>Taşıyıcı: [YER TUTUCU: kargo firması]</li>
+    <li>Teslim süresi: Sipariş [YER TUTUCU: kargoya veriliş süresi, ör. en geç 2 iş günü] içinde kargoya verilir. Her durumda siparişin bize ulaştığı tarihten itibaren en geç 30 gün içinde teslim edilir (Kanun md.48/3, Yönetmelik md.16/1). [AVUKATA SORULACAK: 7'li Custom için bkz. 9. madde notu.]</li>
+    <li>Gönderim kısıtlaması: Yalnızca Türkiye içindeki adreslere gönderim yapılır. [YER TUTUCU: başka kısıtlama varsa, ör. KKTC / yurt dışı gönderimi yok]</li>
+    <li>Teslim, ürünün sana veya senin belirlediğin kişiye teslimiyle gerçekleşir. Ürünün kargo firmasına verilmesi sana teslim sayılmaz. Teslime kadar oluşan kayıp ve hasardan satıcı sorumludur (Yönetmelik md.17).</li>
+    <li>Sipariş 30 gün içinde teslim edilmezse sözleşmeyi feshedebilirsin. Bu durumda teslimat masrafı dahil ödediğin tüm tutar, fesih bildiriminin bize ulaşmasından itibaren 14 gün içinde kanuni faiziyle iade edilir (Yönetmelik md.16/2-3).</li>
+    <li>Ürünün teslimi imkânsızlaşırsa bunu öğrendiğimiz tarihten itibaren 3 gün içinde sana yazılı olarak bildirir, ödediğin tüm tutarı bildirimden itibaren en geç 14 gün içinde iade ederiz. Stokta olmaması imkânsızlık sayılmaz (Yönetmelik md.16/4).</li>
+  </ul>
+  <h3>6. Ödeme</h3>
+  <ul>
+    <li>Ödeme yöntemi: {{odeme_yontemi}}</li>
+    <li>Kabul edilen ödeme araçları: [YER TUTUCU: ör. kredi kartı, banka kartı; taksit seçenekleri] (karar bekliyor)</li>
+    <li>Kart bilgilerin satıcı tarafından görülmez ve saklanmaz; ödeme [YER TUTUCU: ödeme kuruluşu] üzerinden alınır.</li>
+    <li>Depozito veya başka bir mali teminat istenmez.</li>
+    <li>Sipariş için uzaktan iletişim aracının olağan ücreti dışında bir maliyet doğmaz.</li>
+    <li><strong>"Siparişi onayla" düğmesine bastığında ödeme yükümlülüğü altına girersin.</strong></li>
+  </ul>
+  <h3>7. Cayma hakkı</h3>
+  <ul>
+    <li><strong>Süre:</strong> Ürünü teslim aldığın günden itibaren 14 gün içinde hiçbir gerekçe göstermeden ve cezai şart ödemeden cayabilirsin (Kanun md.48/4, Yönetmelik md.9/1-2). Siparişin onaylanmasından teslimata kadar geçen sürede de cayabilirsin.</li>
+    <li>Tek siparişteki ürünler ayrı ayrı teslim edilirse süre, son ürünü teslim aldığın gün başlar (Yönetmelik md.9/3-a).</li>
+    <li><strong>Nasıl bildirilir:</strong> 14 gün dolmadan, yazılı olarak veya kalıcı veri saklayıcısıyla (e-posta, KEP, site üzerindeki form) bildirmen yeterlidir. Ekteki Cayma Formu'nu kullanabilir veya açık bir beyan yazabilirsin (Yönetmelik md.11).</li>
+    <li><strong>Cayma bildirimi adresi:</strong> [YER TUTUCU: müşteri hizmetleri e-postası] · [YER TUTUCU: KEP adresi] · [YER TUTUCU: merkez adresi]. Sitedeki form kullanılırsa bildirimin ulaştığı sana hemen teyit edilir.</li>
+    <li><strong>Ürünün geri gönderilmesi:</strong> Cayma bildiriminden itibaren 14 gün içinde ürünü geri gönderirsin (Yönetmelik md.13/1).</li>
+    <li><strong>İade için taşıyıcı:</strong> [YER TUTUCU: kargo firması]. Bu taşıyıcıyla, sana verilen iade koduyla gönderirsen iade kargo masrafını ödemezsin (Yönetmelik md.12/5). Taşıyıcının bulunduğun yerde şubesi yoksa ürünü ek ücret almadan senden teslim alırız. [AVUKATA SORULACAK: alıcı başka taşıyıcıyla gönderirse masrafın kime ait olacağı.]</li>
+    <li><strong>Geri ödeme:</strong> Ürün iade taşıyıcısına teslim edildiği tarihten itibaren 14 gün içinde, teslimat masrafı dahil ödediğin tüm tutar, ödeme yaptığın araca uygun biçimde, tek seferde ve masrafsız iade edilir. Başka bir taşıyıcı kullanırsan süre, ürünün bize ulaştığı tarihten başlar (Yönetmelik md.12/1, md.12/4).</li>
+    <li>Cayma süresi içinde ürünü olağan biçimde kullanman nedeniyle oluşan değişiklik ve bozulmalardan sorumlu değilsin (Kanun md.48/4, Yönetmelik md.13/2).</li>
+  </ul>
+  <h3>8. Cayma hakkının kullanılamadığı durumlar — İÇ GİYİM HİJYEN KURALI</h3>
+  <p>Oi ürünleri iç giyimdir. Mesafeli Sözleşmeler Yönetmeliği md.15/1-(ç) bendine göre, <strong>"tesliminden sonra ambalaj, bant, mühür, paket gibi koruyucu unsurları açılmış olan mallardan; iadesi sağlık ve hijyen açısından uygun olmayanların teslimine ilişkin sözleşmeler"</strong>de cayma hakkı kullanılamaz.</p>
+  <p>Bu nedenle:</p>
+  <ul>
+    <li><strong>Mührü açılmamış ürün:</strong> 14 günlük cayma hakkın tam olarak geçerlidir.</li>
+    <li><strong>Mührü veya bandı teslimden sonra açılmış ürün:</strong> Tekli kutunun ya da 7'li (veya 6'lı) tambur kutunun hijyen mührü veya bandı teslimden sonra açılmışsa, o kutu için cayma hakkı kullanılamaz.</li>
+    <li><strong>Mühür teslimde zaten açık veya hasarlı geldiyse:</strong> İstisna uygulanmaz. Bunu teslimden sonra en kısa sürede fotoğrafla bize bildir.</li>
+    <li><strong>Ayıplı (kusurlu) veya yanlış gönderilen ürün:</strong> Mühür açılmış olsa bile 6502 sayılı Kanun md.11'deki hakların aynen geçerlidir (bkz. 9. madde).</li>
+    <li>Dış kargo kolisinin açılması mührün açılması sayılmaz.</li>
+  </ul>
+  <p>[KARAR BEKLİYOR: kısmi iade seçeneği — bkz. İade ve Cayma Koşulları, Bölüm 6.]</p>
+  <p>[AVUKATA SORULACAK — 7'li Custom:] "7'li Custom" seçeneğinde her hazne için renk ve beden seçimi, Yönetmelik md.15/1-(b) "tüketicinin istekleri veya kişisel ihtiyaçları doğrultusunda hazırlanan mallar" istisnasına girer mi? Avukat kararına göre aşağıdaki iki alternatiften biri yayımlanacak:</p>
+  <ul>
+    <li><strong>Alternatif 1 (önerilen, düşük risk):</strong> "7'li Custom seçeneğinde hazneler stoktaki standart ürünlerle doldurulur; kişiye özel üretim yapılmaz. Bu nedenle 7'li Custom için de cayma hakkı, yukarıdaki hijyen kuralı saklı kalmak üzere geçerlidir."</li>
+    <li><strong>Alternatif 2:</strong> "7'li Custom seçeneği senin hazne hazne yaptığın renk ve beden seçimine göre hazırlanır. Yönetmelik md.15/1-(b) gereği bu siparişlerde cayma hakkı kullanılamaz. Ayıplı ürün hakların saklıdır."</li>
+  </ul>
+  <h3>9. Ayıplı ürün</h3>
+  <p>Ürün ayıplıysa (kusurlu, eksik veya siparişe uymayan) 6502 sayılı Kanun md.11 uyarınca şu haklardan birini seçebilirsin: sözleşmeden dönme, ayıp oranında bedel indirimi, ücretsiz onarım veya ayıpsız misliyle değişim. Onarım veya değişim talebi, sana ulaştığımız tarihten itibaren en geç 30 iş günü içinde yerine getirilir. Bütün masraflar satıcıya aittir. Teslimden itibaren 6 ay içinde ortaya çıkan ayıpların teslimde var olduğu kabul edilir (md.10). Ayıplı maldan sorumluluk teslimden itibaren 2 yıllık zamanaşımına tabidir (md.12). Hijyen istisnası bu hakları ortadan kaldırmaz.</p>
+  <h3>10. Şikâyet, itiraz ve uyuşmazlık</h3>
+  <ul>
+    <li>Önce bize ulaş: [YER TUTUCU: müşteri hizmetleri telefonu] · [YER TUTUCU: müşteri hizmetleri e-postası].</li>
+    <li><strong>Tüketici hakem heyeti:</strong> 2026 yılında değeri <strong>186.000 TL'nin altındaki</strong> uyuşmazlıklarda, yerleşim yerinin bulunduğu veya işlemi yaptığın yerdeki il veya ilçe tüketici hakem heyetine başvurulur (Kanun md.68; Ticaret Bakanlığı Tebliği, RG 23.12.2025/33116). Başvuru e-Devlet üzerinden de yapılabilir.</li>
+    <li><strong>Tüketici mahkemesi:</strong> Bu sınırın üzerindeki uyuşmazlıklarda, dava açmadan önce arabulucuya başvurulması şartıyla tüketici mahkemesine başvurulur (Kanun md.73, md.73/A). Dava, yerleşim yerindeki tüketici mahkemesinde de açılabilir.</li>
+    <li>Parasal sınır her yıl başında yeniden belirlenir; başvuru tarihindeki sınır geçerlidir.</li>
+  </ul>
+  <h3>11. Sipariş adımları, kayıt ve saklama</h3>
+  <p>Sözleşme şu adımlarla kurulur: ürün ve beden seçimi → sepet → teslimat ve fatura bilgileri → ödeme yöntemi → bu formun ve mesafeli satış sözleşmesinin onayı → "Siparişi onayla". Siparişin alındığı e-postayla hemen teyit edilir.</p>
+  <p>Bu form ve mesafeli satış sözleşmesi, sipariş onayıyla birlikte e-posta adresine kalıcı veri saklayıcısı olarak gönderilir ve "Siparişlerim" ekranında erişimine açık tutulur. Satıcı, sipariş, bilgilendirme, cayma ve teslimata ilişkin kayıtları 3 yıl saklar (Yönetmelik md.20). Siparişi onaylamadan önce bilgilerini "Sepete dön" ve "Adresi düzenle" adımlarıyla düzeltebilirsin (6563 sayılı Kanun md.4/2). Kişisel verilerin Aydınlatma Metni'ne göre işlenir.</p>
+  <section class="oi-legal-layer" id="oi-odeme-onay">
+    <h3>Ödeme adımı onayı</h3>
+    <p><label><input type="checkbox" name="onay_on_bilgi_mss" value="1"> Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, onaylıyorum.</label></p>
+  </section>
+  <h3>Dayanaklar</h3>
+  <p>Kontrol tarihi: 19.12.2026. Kaynak: mevzuat.gov.tr konsolide metinler, resmigazete.gov.tr, tuketici.ticaret.gov.tr.</p>
+  <ul>
+    <li>6502 sayılı Tüketicinin Korunması Hakkında Kanun (RG 28.11.2013/28835): md.8, 10, 11, 12, 48/2-4, 68/1-4, 73/1 ve /5, 73/A/1.</li>
+    <li>Mesafeli Sözleşmeler Yönetmeliği (RG 27.11.2014/29188; son değişiklik RG 24.05.2025/32909, yürürlük 01.01.2026): md.5/1 (a)–(k), md.5/2-3, md.6/1-2, md.7, md.8/1, md.9/1-4, md.11, md.12/1, /4, /5, md.13/1-2, md.15/1-(b) ve (ç), md.16/1-4, md.17, md.18, md.19, md.20. md.13/1'deki 14 günlük geri gönderme süresi (RG 23.08.2022/31932 ile eklenen "dört" ibaresi) Geçici md.1 uyarınca 01.01.2026'dan beri uygulanır.</li>
+    <li>6502 md.68 ve Tüketici Hakem Heyetleri Yönetmeliği md.6'daki Parasal Sınırların Artırılmasına İlişkin Tebliğ (RG 23.12.2025/33116), md.3/1: 2026 için 186.000 TL.</li>
+    <li>6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun (RG 05.11.2014/29166): md.3/1 (a)–(d), md.3/2, md.3/4, md.4/1-2.</li>
+    <li>[DOĞRULANMALI] Elektronik Ticarette Hizmet Sağlayıcı ve Aracı Hizmet Sağlayıcılar Hakkında Yönetmelik'teki tanıtıcı bilgi listesi (ticaret sicil, ETBİS, meslek odası) ve ETBİS kaydı yükümlülüğünün madde numarası okunamadı.</li>
+    <li>[DOĞRULANMALI] Alıcının belirlenen taşıyıcı dışında gönderdiği iadelerde masrafın kime ait olduğu Yönetmelikte açıkça düzenlenmemiştir.</li>
+    <li>[DOĞRULANMALI] 2027 parasal sınırı henüz ilan edilmedi; yayımlanınca 10. madde güncellenecek.</li>
+  </ul>
+</section>

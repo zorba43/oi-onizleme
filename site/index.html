@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oi · Erkek boxer</title>
+<meta name="description" content="Tekli Fişek tüpte ya da yedi hazneli tambur kutuda erkek boxer. Modelini, rengini ve bedenini seç.">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" href="img/logo/Oi_logo_pirinc.svg" type="image/svg+xml">
+<link rel="preload" href="font/Archivo-VF.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="atla-link" href="#ana">İçeriğe geç</a>
+
+<!-- INTRO -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-sahne">
+    <div class="intro-logo" id="intro-logo"></div>
+    <p class="intro-slogan" id="intro-slogan">Ateş eden erkekler için.</p>
+  </div>
+  <button class="intro-gec" id="intro-gec" type="button">Geç</button>
+</div>
+
+<div class="taslak-serit" role="note">Taslak site · gerçek sipariş ve ödeme alınmaz</div>
+
+<header class="ust" id="ust">
+  <a class="ust-logo" href="#/" aria-label="Oi ana sayfa"><img src="img/logo/Oi_logo_pirinc.svg" alt="Oi" width="58" height="48"></a>
+  <nav class="ust-nav" id="ust-nav" aria-label="Ana menü">
+    <a href="#/koleksiyon" data-nav="koleksiyon">Koleksiyon</a>
+    <a href="#/tamdolu" data-nav="tamdolu">Tam Dolu</a>
+    <a href="#/tambur" data-nav="tambur">Kendi Tamburun</a>
+    <a href="#/sayfa/beden" data-nav="beden">Beden</a>
+  </nav>
+  <div class="ust-sag">
+    <button class="menu-dugme" id="menu-dugme" type="button" aria-expanded="false" aria-controls="ust-nav">Menü</button>
+    <button class="ses-dugme" id="ses-dugme" type="button" aria-pressed="false" title="Ses">
+      <span class="ses-ikon" aria-hidden="true"></span><span class="gorunmez">Ses</span>
+    </button>
+    <a class="sepet-link" href="#/sepet" aria-label="Sepet"><span>Sepet</span> <b id="sepet-sayi">0</b></a>
+  </div>
+</header>
+
+<main id="ana" tabindex="-1"></main>
+
+<footer class="alt">
+  <div class="alt-ic">
+    <div class="alt-marka">
+      <img src="img/logo/Oi_logo_tas.svg" alt="Oi" width="72" height="59">
+      <p>Oi. Her sabah tam dolu.</p>
+    </div>
+    <nav class="alt-menu" aria-label="Alt menü">
+      <div>
+        <h3>Alışveriş</h3>
+        <a href="#/">Seçim</a><a href="#/koleksiyon">Koleksiyon</a><a href="#/tamdolu">Tam Dolu 7'li</a><a href="#/tambur">Kendi Tamburun</a>
+      </div>
+      <div>
+        <h3>Yardım</h3>
+        <a href="#/sayfa/beden">Beden rehberi</a><a href="#/sayfa/sss">Sık sorulanlar</a><a href="#/sayfa/bakim">Bakım</a><a href="#/sayfa/iade">İade ve cayma</a>
+      </div>
+      <div>
+        <h3>Yasal</h3>
+        <a href="#/sayfa/kvkk">KVKK</a><a href="#/sayfa/cerez">Çerez politikası</a><a href="#/sayfa/mesafeli-satis">Mesafeli satış</a><a href="#/sayfa/on-bilgilendirme">Ön bilgilendirme</a><a href="#/sayfa/kullanim">Kullanım koşulları</a>
+      </div>
+    </nav>
+    <form class="bulten" id="bulten" novalidate>
+      <label for="bulten-eposta">Yeni seri yüklenince haber verelim.</label>
+      <div class="bulten-satir">
+        <input id="bulten-eposta" type="email" placeholder="E-posta adresin" autocomplete="email">
+        <button type="submit">Kaydol</button>
+      </div>
+      <label class="bulten-onay"><input type="checkbox" id="bulten-onay"> Ticari elektronik ileti almayı kabul ediyorum. <a href="#/sayfa/kvkk">Aydınlatma Metni</a>'ni okudum.</label>
+      <p class="bulten-durum" id="bulten-durum" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="alt-taban">
+    <span>© <span id="yil"></span> Oi. Tüm hakları saklıdır.</span>
+    <a href="#/sayfa/marka">Oi®, TÜRKPATENT 2024/121182 sayılı tescilli markadır.</a>
+  </div>
+</footer>
+
+<div class="cerez" id="cerez" hidden>
+  <p>Siteyi çalıştırmak ve geliştirmek için çerez kullanıyoruz. Hangilerine izin vereceğine sen karar ver. <a href="#/sayfa/cerez">Çerez politikası</a></p>
+  <div><button type="button" data-cerez="red">Reddet</button><button type="button" data-cerez="kabul" class="dolu">Kabul et</button></div>
+</div>
+
+<div class="isik-kutu" id="isik-kutu" hidden>
+  <button type="button" class="isik-kapat" aria-label="Kapat">×</button>
+  <img alt="">
+</div>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+
+<script src="js/veri.js"></script>
+<script src="js/app.js"></script>
+<script>if (/[?&]qa=/.test(location.search)) document.write('<script src="_qa/qa.js"><\/script>');</script>
+</body>
+</html>
