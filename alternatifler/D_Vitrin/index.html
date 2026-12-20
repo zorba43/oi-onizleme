@@ -519,7 +519,7 @@ const S = OiSepet, V = S.V, R = V.renkler, K = S.KOMBI, T = OiTambur, yol = S.yo
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const AZ = T.AZ, Q = new URLSearchParams(location.search), B = V.bedenler;
 const KOMBILER = V.kombinasyonlar;
-const SF = p => p.replace("img/urun/", "img/urun/seffaf/"), MK = p => p.replace("img/urun/", "img/manken/"); // fonu kaldırılmış ürün
+const SF = p => p.replace("img/urun/", "img/urun/seffaf/"), MK = p => p.replace("img/urun/", "img/model/"); // fonu kaldırılmış ürün
 const SIRA = ["GCE","BRT","KRS","DMN","KBL","ATS","KND","FLD"].filter(g => KOMBILER.some(k => k.govde === g));
 const GOVDE = SIRA;
 const SATIR = { GCE:"Markanın kendi rengi. Gece mavisi, sessiz ve derin.", BRT:"Barut. Her şeyin altına giyilen siyah.", KRS:"Kurşun. Siyaha en yakın gri, daha yumuşak.", DMN:"Duman melanj. Hafif, açık, gündelik.", KBL:"Kobalt. Tamburun canlı yüzü.", ATS:"Ateş. Hafta sonu için bir kırmızı.", KND:"Kahverengi. Sıcak, toprak bir koyu ton.", FLD:"Fildişi. Işığı toplayan açık ton." };
