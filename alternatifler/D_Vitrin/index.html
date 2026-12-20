@@ -255,6 +255,18 @@ footer ul{list-style:none;margin:0;padding:0;columns:2;gap:30px}
 footer li a{display:inline-block;padding:7px 0;color:var(--s);text-decoration:none}
 footer li a:hover{color:var(--k)}
 footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid var(--c);padding-top:22px}
+/* büyük görünüm */
+.kart .bi{position:absolute;top:8px;right:8px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(8,17,29,.7);color:var(--k);backdrop-filter:blur(6px)}
+.kart .bi svg{width:16px;height:16px}
+.buyut{position:fixed;inset:0;z-index:150;background:rgba(5,9,15,.94);display:grid;grid-template-rows:1fr auto auto;place-items:center;padding:56px 14px 18px;opacity:0;transition:opacity .3s}
+.buyut.on{opacity:1}.buyut[hidden]{display:none}
+.buyut .kapat{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:1px solid var(--c);background:rgba(8,17,29,.6);color:var(--k)}
+.buyut-f{position:relative;height:100%;max-height:calc(100svh - 170px);aspect-ratio:4/5;max-width:100%;overflow:hidden;border-radius:6px;cursor:zoom-in;touch-action:pinch-zoom}
+.buyut-f img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--e);transform-origin:var(--ox,50%) var(--oy,50%)}
+.buyut-f.yakin{cursor:zoom-out}.buyut-f.yakin img{transform:scale(2.1)}
+.buyut-alt{display:flex;align-items:center;gap:16px;justify-content:space-between;width:min(100%,520px);margin-top:14px;font-family:AN}
+.buyut-alt .btn{min-height:48px}
+.buyut-ip{font-family:AN;font-size:.82rem;color:var(--s);margin-top:8px}
 /* bildirim */
 .bildirim{position:fixed;left:50%;bottom:26px;z-index:120;transform:translate(-50%,160%);background:var(--k);color:var(--l2);padding:10px 10px 10px 20px;display:flex;align-items:center;gap:16px;border-radius:40px;box-shadow:0 20px 50px rgba(0,0,0,.4);transition:transform .5s var(--z)}
 .bildirim.on{transform:translate(-50%,0)}
@@ -323,10 +335,12 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   .ray button img{display:block;position:absolute;right:-12px;top:50%;width:calc(var(--kh) * 1.35);height:auto;transform:translateY(-50%) rotate(-12deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none}
   .ray button[aria-current=true]{transform:translateX(-8px);box-shadow:inset 0 0 0 2px var(--p),0 8px 20px rgba(0,0,0,.4)}
   .panel .dev{display:none}
-  .panel .rulo-k{left:-3vw;top:66px;width:var(--rw);--rw:min(58vw,calc(100svh - 400px),250px)}
-  .panel{--rw:min(58vw,calc(100svh - 400px),250px)}
-  .kart{display:block;right:auto;left:calc(var(--rw) * .62);bottom:auto;top:calc(66px + var(--rw) * .6);width:min(28vw,110px);border-radius:6px;box-shadow:0 14px 28px rgba(0,0,0,.45);border:1px solid rgba(237,232,223,.25)}
+  /* mobil: model fotoğrafı ana görsel, rulo köşesinde vurgu */
+  .panel{--kw:min(calc(100vw - 140px),calc((100svh - 410px) * .8),250px)}
+  .panel .rulo-k{left:calc(18px + var(--kw) - 78px);top:40px;width:122px;z-index:3;filter:drop-shadow(0 16px 16px rgba(0,0,0,.45))}
+  .kart{display:block;right:auto;left:18px;bottom:auto;top:70px;width:var(--kw);border-radius:6px;box-shadow:0 14px 28px rgba(0,0,0,.45);border:1px solid rgba(237,232,223,.25)}
   .kart span{display:none}.kart::after{display:none}
+  .kart .bi{top:auto;bottom:8px;right:8px;width:34px;height:34px}
   .panel .yazi{left:18px;right:112px;bottom:22px}
   .alt-cubuk{display:none}
   .panel .seri-ad{font-size:.85rem}
@@ -510,6 +524,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   <small>Oi® TÜRKPATENT 2024/121182 tescilli markadır. Önizleme, satış yapılmaz; fiyat, kumaş ve yeni renkler taslaktır.</small>
 </footer>
 
+<div class="buyut" id="buyut" role="dialog" aria-modal="true" aria-label="Üzerinde, büyük görünüm" hidden><button type="button" class="kapat" id="buyut-k" aria-label="Kapat">✕</button><div class="buyut-f" id="buyut-f"><img id="buyut-img" alt=""></div><div class="buyut-alt"><span id="buyut-ad"></span><button type="button" class="btn dolu" id="buyut-t">Tekli seç</button></div><p class="buyut-ip">İki kez dokun, yakınlaş.</p></div>
 <div class="perde" id="perde"></div>
 <aside class="cekmece" id="cekmece" role="dialog" aria-modal="true" aria-label="Sepet" aria-hidden="true"><button type="button" class="kapat" id="c-kapat" aria-label="Kapat">✕</button><div id="c-ic"></div></aside>
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"><span id="b-metin"></span><button type="button" id="b-sepet">Sepeti gör</button></div>
@@ -602,7 +617,7 @@ $("#paneller").innerHTML = SIRA.map((g, i) => {
       <div class="beller" role="group" aria-label="${r.ad} gövde için bel">${KOMBILER.filter(k => k.govde === g).map(k => `<button type="button" data-sku="${k.sku}" aria-label="${R[k.bel].ad} bel" title="${S.kombiAd(k.sku)}${k.kosullu ? ", haslık testinden sonra" : ""}"><img src="${yol(SF(k.img_k))}" alt="" loading="lazy" decoding="async"><i style="--b:${R[k.bel].hex}"></i></button>`).join("")}</div>
       <div class="al"><button type="button" class="btn" data-tekli>Tekli seç</button><span class="fiyat">${fmt(V.fiyat.TEKLI)}</span></div><a class="set-l" href="#tamdolu">Yedisi bir arada: Tam Dolu 7'li</a>
     </div>
-    <button type="button" class="kart" data-tekli aria-label="Bu ürünü tekli seçimde aç"><img alt=""><img alt=""><span></span></button>
+    <button type="button" class="kart" data-kart aria-label="Üzerinde görünümünü büyüt"><img alt=""><img alt=""><span></span><i class="bi" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.6 12.6L17 17M8.5 6v5M6 8.5h5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></i></button>
   </article>`; }).join("");
 $("#ray").innerHTML = SIRA.map((g, i) => `<button type="button" data-i="${i}" aria-label="${R[g].ad}" title="${R[g].ad}" style="--c0:${R[g].hex};--t:${acikMi(g) ? "#0E1A2B" : "#EDE8DF"}"><i></i><img src="${yol(`img/rulo/${R[g].dosya}_yan_1x.webp`)}" alt="" loading="lazy"><span>${R[g].ad}</span></button>`).join("");
 const paneller = $$(".panel"), rayB = $$("#ray button"), vit = $("#vitrin");
@@ -621,7 +636,7 @@ function panelSec(i, sku, ilk) {
 paneller.forEach((p, i) => {
   panelSec(i, secili[SIRA[i]], true);
   $(".beller", p).addEventListener("click", e => { const b = e.target.closest("button"); if (b) panelSec(i, b.dataset.sku); });
-  p.addEventListener("click", e => { if (e.target.closest("[data-tekli]")) tekliAc(secili[SIRA[i]]); });
+  p.addEventListener("click", e => { if (e.target.closest("[data-kart]")) buyut(secili[SIRA[i]]); else if (e.target.closest("[data-tekli]")) tekliAc(secili[SIRA[i]]); });
   // imleci takip eden ışık + kart eğimi
   p.addEventListener("pointermove", e => { if (AZ || e.pointerType !== "mouse") return; const x = e.clientX / innerWidth, y = e.clientY / innerHeight;
     p.style.setProperty("--isik-x", x * 100 + "%"); p.style.setProperty("--isik-y", y * 100 + "%");
@@ -724,6 +739,16 @@ $("#b-tablo").addEventListener("click", e => { const t = e.target.closest("tr");
 function bedenIkon(n) { if (n < 0) n = 2; $$("#b-hazne circle").forEach((c, i) => { c.setAttribute("fill", i <= n ? "#C9A24A" : "#08111D"); c.style.transform = i === n ? "scale(1.12)" : ""; });
   $$("#b-tablo tr").forEach((t, i) => t.classList.toggle("sec", B[i] === beden)); }
 bedenIkon(beden ? B.indexOf(beden) : 2);
+
+/* ---------- üzerinde görünümü: tam ekran büyütme ---------- */
+let bSku = null;
+function buyut(sku) { bSku = sku; const b = $("#buyut"), im = $("#buyut-img"); im.src = yol(MK(K[sku].img)); im.alt = `KOVAN trunk, ${S.kombiAd(sku)}, üzerinde`; $("#buyut-ad").textContent = S.kombiAd(sku);
+  $("#buyut-f").classList.remove("yakin"); b.hidden = false; requestAnimationFrame(() => b.classList.add("on")); document.body.classList.add("kilit"); $("#buyut-k").focus(); }
+function buyutKapat() { const b = $("#buyut"); b.classList.remove("on"); document.body.classList.remove("kilit"); setTimeout(() => b.hidden = true, AZ ? 0 : 300); }
+$("#buyut-k").onclick = buyutKapat; $("#buyut").addEventListener("click", e => { if (e.target.id === "buyut") buyutKapat(); });
+$("#buyut-t").onclick = () => { buyutKapat(); tekliAc(bSku); };
+$("#buyut-f").addEventListener("dblclick", e => { const f = $("#buyut-f"), r = f.getBoundingClientRect(); f.style.setProperty("--ox", ((e.clientX - r.left) / r.width * 100) + "%"); f.style.setProperty("--oy", ((e.clientY - r.top) / r.height * 100) + "%"); f.classList.toggle("yakin"); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("#buyut").hidden) buyutKapat(); });
 
 /* ---------- sepet sayacı, bildirim, çekmece ---------- */
 const sayi = $("#sepet-sayi");
