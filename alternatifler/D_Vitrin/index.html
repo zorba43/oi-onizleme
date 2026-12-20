@@ -123,7 +123,7 @@ header nav a:hover,header nav button:hover{opacity:1}
 .grup>span button{background:none;border:0;color:var(--s);text-decoration:underline;text-underline-offset:3px;padding:0;font-family:AN}
 .renkler{display:flex;gap:10px;flex-wrap:wrap}
 .renkler button{width:48px;height:48px;border-radius:50%;border:2px solid transparent;padding:4px;background:none;transition:border-color .2s}
-.renkler button i{display:block;width:100%;height:100%;border-radius:50%;background:var(--r);box-shadow:inset 0 0 0 1px rgba(237,232,223,.3)}
+.renkler button i{display:block;width:100%;height:100%;border-radius:50%;background:var(--r);box-shadow:0 0 0 1px rgba(237,232,223,.42)}
 .renkler button[aria-pressed=true]{border-color:var(--p)}
 .bedenler{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .bedenler button{min-height:50px;border:1px solid var(--c);background:none;font-family:AN;font-size:1rem;border-radius:4px;transition:border-color .2s,background .2s}
@@ -136,9 +136,9 @@ header nav a:hover,header nav button:hover{opacity:1}
 .not{color:var(--s);font-size:.9rem;line-height:1.55;margin-top:14px}
 /* tekli sahnesi */
 .foto-sahne{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;transform:perspective(1200px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s var(--e);
-  background:radial-gradient(ellipse 60% 55% at 50% 42%,#26395a,#13233a 55%,#0b1626 100%)}
-.foto-sahne::after{content:"";position:absolute;left:22%;right:22%;bottom:14%;height:5%;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(14px);z-index:0}
-.foto-sahne>img{position:absolute;inset:6% 6% 10%;width:88%;height:84%;object-fit:contain;z-index:1;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35))}
+  background:radial-gradient(ellipse 75% 70% at 50% 40%,#F1EFEA,#E2DED6 60%,#CFCAC0 100%)}
+.foto-sahne::after{content:"";position:absolute;left:24%;right:24%;bottom:13%;height:4%;border-radius:50%;background:rgba(40,32,22,.32);filter:blur(12px);z-index:0}
+.foto-sahne>img{position:absolute;inset:6% 6% 10%;width:88%;height:84%;object-fit:contain;z-index:1;filter:drop-shadow(0 18px 18px rgba(40,32,22,.22))}
 .tup{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;margin-top:26px;padding:16px;border:1px solid var(--c);border-radius:4px;background:linear-gradient(100deg,rgba(201,162,74,.07),transparent 60%)}
 .tup-g{padding:0;border:0;background:radial-gradient(circle at 50% 45%,#22344d,transparent 70%);border-radius:4px;aspect-ratio:3/4}
 .tup-g img{width:100%;height:100%;object-fit:contain;transition:transform .5s var(--e)}
@@ -149,10 +149,10 @@ header nav a:hover,header nav button:hover{opacity:1}
 .foto-sahne>img.gelen{clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
 .foto-sahne>img.gelen.on{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}
 .gorunum{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
-.gorunum button{width:64px;height:64px;padding:4px;background:rgba(8,17,29,.55);border:1px solid rgba(237,232,223,.16);border-radius:4px}
+.gorunum button{width:64px;height:64px;padding:4px;background:rgba(255,255,255,.55);border:1px solid rgba(14,26,43,.14);border-radius:4px}
 .gorunum button img{width:100%;height:100%;object-fit:contain}
 .gorunum button:nth-child(5){padding:0;overflow:hidden}.gorunum button:nth-child(5) img{object-fit:cover;object-position:50% 45%}
-.foto-sahne[data-gor="4"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:none}
+.foto-sahne[data-gor="4"]>img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:none}
 .foto-sahne[data-gor="4"]::after{display:none}
 .gorunum button[aria-pressed=true]{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
 .etiket-yeni{position:absolute;top:16px;left:16px;z-index:2;background:var(--l);color:var(--k);font-family:AN;font-size:.85rem;padding:5px 10px;border-radius:2px}
@@ -161,7 +161,8 @@ header nav a:hover,header nav button:hover{opacity:1}
 .beller2 button i{width:30px;height:30px;border-radius:3px;background:linear-gradient(var(--b) 32%,var(--g) 32%);box-shadow:inset 0 0 0 1px rgba(237,232,223,.25)}
 .beller2 button[aria-pressed=true]{border-color:var(--p);background:rgba(201,162,74,.1)}
 /* tambur bölümleri */
-.tambur-sahne{position:relative;background:radial-gradient(ellipse 70% 70% at 50% 50%,#1a2c46,#08111D 78%);border-radius:4px;padding:8%;aspect-ratio:1}
+.tambur-sahne{position:relative;background:radial-gradient(ellipse 72% 72% at 50% 46%,#F1EFEA,#E0DCD3 62%,#CBC6BB 100%);border-radius:4px;padding:8%;aspect-ratio:1}
+.tambur-sahne .oi-t{filter:drop-shadow(0 26px 26px rgba(40,32,22,.38)) drop-shadow(0 4px 6px rgba(40,32,22,.3))}
 .setler{display:grid;gap:8px}
 .setler button{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-align:left;background:none;border:1px solid var(--c);border-radius:4px;padding:14px 16px;transition:border-color .2s,background .2s}
 .setler button:hover{border-color:var(--s)}
@@ -169,12 +170,12 @@ header nav a:hover,header nav button:hover{opacity:1}
 .setler b{display:block;font-weight:750;font-stretch:84%;font-size:1.25rem}
 .setler small{color:var(--s);font-size:.88rem}
 .setler .noktalar{display:flex;gap:3px}
-.setler .noktalar i{width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 1px rgba(237,232,223,.25)}
+.setler .noktalar i{width:13px;height:13px;border-radius:50%;background:var(--g);box-shadow:0 0 0 1px rgba(237,232,223,.45)}
 .setler em{font-style:normal;font-family:AN;font-size:.78rem;color:var(--l);background:var(--k);padding:2px 7px;border-radius:2px}
 .gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .gunler button{background:none;border:1px solid var(--c);border-radius:4px;padding:10px 2px 8px;min-height:66px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:AN;font-size:.8rem;color:var(--s)}
 .gunler button i{width:24px;height:24px;border-radius:50%;background:var(--g,transparent);border:1px dashed rgba(237,232,223,.3)}
-.gunler button.dolu i{border:1px solid rgba(237,232,223,.3)}
+.gunler button.dolu i{border:1px solid rgba(237,232,223,.55)}
 .gunler button[aria-pressed=true]{border-color:var(--p);color:var(--k)}
 .secici{display:grid;gap:8px}
 .secici .sira{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px}
@@ -188,11 +189,27 @@ header nav a:hover,header nav button:hover{opacity:1}
 .o-bilgi img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#13233a}
 .o-bilgi b{color:var(--p);font-weight:600}
 .secici button:hover{transform:translateY(-2px);border-color:var(--k)}
+/* kendi tamburun: gövde → bel */
+.secici{gap:18px}
+.o-adim>span{display:flex;align-items:baseline;gap:10px;font-family:AN;font-size:.95rem;color:var(--s);margin-bottom:10px}
+.o-adim>span small{font-size:.82rem;opacity:.75}
+.secici .renkler button{width:44px;height:44px;border:2px solid transparent;border-radius:50%;background:none;padding:4px;overflow:visible}
+.secici .renkler button:hover{transform:none}
+.secici .renkler button[aria-pressed=true]{border-color:var(--p)}
+.o-beller{display:flex;gap:10px;flex-wrap:wrap}
+.secici .o-beller button{width:92px;height:auto;display:grid;gap:6px;padding:0;border:0;background:none;overflow:visible;font-family:AN;font-size:.84rem;color:var(--s);text-align:center}
+.o-beller i{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse 75% 70% at 50% 42%,#F1EFEA,#DCD8CF 75%,#CFCAC0);box-shadow:inset 0 0 0 1px rgba(14,26,43,.1);transition:box-shadow .2s}
+.secici .o-beller img{width:100%;height:100%;object-fit:contain;transform:none;padding:8%}
+.o-beller button:hover i{box-shadow:inset 0 0 0 2px var(--s)}
+.secici .o-beller button.yuk{border:0;box-shadow:none}
+.o-beller button.yuk i{box-shadow:inset 0 0 0 2px var(--p),0 0 0 2px rgba(201,162,74,.3)}
+.o-beller button.yuk span{color:var(--k)}
 .araclar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .araclar button{background:none;border:1px solid var(--c);border-radius:40px;padding:10px 18px;min-height:44px;font-family:AN;font-size:.95rem}
 .araclar button:hover{border-color:var(--k)}
 /* koleksiyon: tek ekran, solda seri adları, sağda yüzen ürün rafı */
 #koleksiyon{min-height:min(100svh,900px);display:flex;flex-direction:column;justify-content:center}
+main>section[hidden]{display:none!important}
 .kol{display:grid;grid-template-columns:minmax(240px,.75fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:center}
 .kol-ust{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:clamp(16px,2.5vw,34px)}
 .kol-ust h2{font-weight:850;font-stretch:72%;font-size:clamp(2.6rem,5vw,4.4rem);line-height:.9;letter-spacing:-.01em}
@@ -212,13 +229,13 @@ header nav a:hover,header nav button:hover{opacity:1}
 .raf.surukle{cursor:grabbing;scroll-snap-type:none}
 .raf img{-webkit-user-drag:none;user-select:none}
 .urun{scroll-snap-align:start;text-align:left;background:none;border:0;padding:0 0 4px;position:relative}
-.urun .f{aspect-ratio:1;position:relative;display:grid;place-items:center}
-.urun .f::after{content:"";position:absolute;left:20%;right:20%;bottom:9%;height:6%;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(10px)}
-.urun .f img{position:relative;z-index:1;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 16px 16px rgba(0,0,0,.3));transition:transform .6s var(--e)}
+.urun .f{aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:6px;background:radial-gradient(ellipse 75% 70% at 50% 42%,#F1EFEA,#DCD8CF 75%,#CFCAC0)}
+.urun .f::after{content:"";position:absolute;left:22%;right:22%;bottom:10%;height:5%;border-radius:50%;background:rgba(40,32,22,.3);filter:blur(10px)}
+.urun .f img{position:relative;z-index:1;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(40,32,22,.2));transition:transform .6s var(--e)}
 .urun:hover .f img{transform:translateY(-6px) scale(1.03)}
 .urun b{display:block;margin-top:4px;font-weight:650}
 .urun small{display:flex;align-items:center;gap:7px;color:var(--s);font-family:AN;font-size:.9rem;margin-top:2px}
-.urun small i{width:16px;height:6px;border-radius:2px;background:var(--b);box-shadow:inset 0 0 0 1px rgba(237,232,223,.25)}
+.urun small i{width:16px;height:6px;border-radius:2px;background:var(--b);box-shadow:0 0 0 1px rgba(237,232,223,.4)}
 .urun.gir{animation:urunGir .65s var(--e) backwards}
 @keyframes urunGir{from{opacity:0;transform:translateX(70px)}}
 .raf-alt{display:flex;align-items:center;gap:16px;margin-top:12px;font-family:AN;color:var(--s)}
@@ -227,6 +244,7 @@ header nav a:hover,header nav button:hover{opacity:1}
 .raf-alt button{width:48px;height:48px;border-radius:50%;border:1px solid var(--c);background:none;display:grid;place-items:center;transition:border-color .2s,opacity .2s}
 .raf-alt button:hover:not(:disabled){border-color:var(--k)}
 .raf-alt button:disabled{opacity:.35;cursor:default}
+.raf-ip{display:none}
 @media (max-width:860px){.kol{grid-template-columns:1fr}.seri-l{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:22px;scrollbar-width:none}.seri-l button span{display:none}.kol-ust p{display:none}.raf{grid-auto-columns:64vw}}
 /* kutu */
 .kutu-gal{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
@@ -384,9 +402,19 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   /* koleksiyon */
   #koleksiyon{min-height:0}
   .kol-ust{margin-bottom:10px}
-  .seri-l{margin:0 -18px;padding:0 18px}
-  .seri-l button b{font-size:2rem}
-  .raf{grid-auto-columns:70vw;margin:0 -18px;padding:10px 18px 6px;scroll-padding:0 18px}
+  /* mobil koleksiyon: seriler sarılan sekmeler, raf kaydırılabilir olduğunu söyler */
+  .seri-l{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;overflow:visible}
+  .seri-l button{display:flex;align-items:baseline;gap:7px;padding:8px 14px;border:1px solid var(--c);border-radius:40px}
+  .seri-l button b,.seri-l button[aria-pressed=true] b{font-size:1.1rem;font-stretch:78%}
+  .seri-l button small{font-size:.78rem}
+  .seri-l button[aria-pressed=true]{border-color:var(--p);background:rgba(201,162,74,.12)}
+  .raf{grid-auto-columns:68vw;margin:0 -18px;padding:10px 18px 6px;scroll-padding:0 18px}
+  .raf-k::after{content:"";position:absolute;top:0;right:-18px;bottom:64px;width:64px;background:linear-gradient(90deg,transparent,var(--l) 85%);pointer-events:none;transition:opacity .3s}
+  .raf-k.son::after{opacity:0}
+  .raf-ip{display:flex;position:absolute;right:4px;top:calc(34vw - 18px);z-index:2;align-items:center;gap:6px;padding:8px 12px 8px 14px;border-radius:30px;background:rgba(8,17,29,.82);border:1px solid rgba(201,162,74,.6);color:var(--k);font-family:AN;font-size:.88rem;pointer-events:none;transition:opacity .4s}
+  .raf-ip svg{animation:ipOk 1.3s ease-in-out infinite}
+  .raf-k.kaydi .raf-ip{opacity:0}
+  @keyframes ipOk{50%{transform:translateX(5px)}}
   .raf-alt button{width:44px;height:44px}
   /* kutu ve beden */
   .kucukler{gap:6px}
@@ -475,7 +503,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
       <div class="gunler" id="o-gun" role="group" aria-label="Hazneler" style="margin-top:24px"></div>
       <div class="grup"><span><b id="o-baslik"></b><em id="o-ad" style="font-style:normal"></em></span><div class="secici" id="o-sec"></div>
         <p class="not">Her kare bir boxer. Dokun, seçili hazneye yüklensin. Kemik bel seçenekleri haslık testinden sonra eklenecek.</p></div>
-      <div class="araclar"><button type="button" id="o-rast">Rastgele doldur</button><button type="button" id="o-bos">Boşalt</button></div>
+      <div class="araclar"><button type="button" id="o-rast">Boşları rastgele doldur</button><button type="button" id="o-bos">Boşalt</button></div>
       <div class="grup" data-beden></div>
       <div class="ek"><span class="fiyat-k"><span class="fiyat" data-fiyat="CUSTOM7"></span><small data-tane="CUSTOM7"></small></span><button type="button" class="btn dolu" data-ekle="ozel">Sepete ekle</button></div>
       <p class="uyari" role="alert" data-uyari="ozel"></p>
@@ -488,7 +516,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   <div class="kol">
     <div class="seri-l" id="seri-l" role="group" aria-label="Seriler"></div>
     <div class="raf-k">
-      <div class="raf" id="raf"></div>
+      <div class="raf" id="raf"></div><span class="raf-ip" aria-hidden="true">Kaydır<svg width="14" height="14" viewBox="0 0 18 18"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
       <div class="raf-alt"><span id="raf-say" aria-live="polite"></span><span class="cizgi"><i id="raf-c"></i></span><button type="button" id="raf-g" aria-label="Önceki ürünler"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><button type="button" id="raf-i" aria-label="Sonraki ürünler"><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
     </div>
   </div>
@@ -841,22 +869,32 @@ sCiz();
 const satilir = KOMBILER.filter(c => !c.kosullu);
 let oSk = Array(7).fill(null), oSec = 0;
 const oT = T.kur($("#o-tambur"), { duzenle: true, secince: i => { oSec = i; oCiz(); } });
-$("#o-sec").innerHTML = GOVDE.map(g => `<div class="sira"><span>${R[g].ad}</span><div>${satilir.filter(c => c.govde === g).map(c => `<button type="button" data-sku="${c.sku}" title="${S.kombiAd(c.sku)}" aria-label="${S.kombiAd(c.sku)}" style="--g:${R[c.govde].hex};--b:${R[c.bel].hex}"><img src="${yol(SF(c.img_k))}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div>`).join("");
+// seçici, Tekli ile aynı mantık: önce gövde rengi, sonra bel (dokununca hazneye yüklenir)
+let oG = GOVDE[0];
+$("#o-sec").innerHTML = `<div class="o-adim"><span>Gövde</span><div class="renkler" id="o-govde">${GOVDE.map(g => `<button type="button" data-g="${g}" aria-label="${R[g].ad} gövde" title="${R[g].ad}"><i style="--r:${R[g].hex}"></i></button>`).join("")}</div></div><div class="o-adim"><span>Bel <small>Dokun, hazneye yüklensin.</small></span><div class="o-beller" id="o-bel"></div></div>`;
+function oBelCiz() {
+  $$("#o-govde button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === oG));
+  $("#o-bel").innerHTML = satilir.filter(c => c.govde === oG).map(c => `<button type="button" data-sku="${c.sku}" class="${c.sku === oSk[oSec] ? "yuk" : ""}" aria-label="${S.kombiAd(c.sku)}"><i><img src="${yol(SF(c.img_k))}" alt="" loading="lazy" decoding="async"></i><span>${R[c.bel].ad} bel</span></button>`).join("");
+}
 let oBt;
 function oBilgi(i, sku) { const e = $("#o-bilgi"); e.innerHTML = `<img src="${yol(SF(K[sku].img_k))}" alt=""><span><b>${T.GUN[i]}</b> · ${S.kombiAd(sku)}</span>`; e.classList.add("on"); clearTimeout(oBt); oBt = setTimeout(() => e.classList.remove("on"), 2600); }
 const KISA = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
 function oCiz() {
   oT.ciz(oSk, oSec);
   $("#o-gun").innerHTML = T.GUN.map((g, i) => { const s = oSk[i]; return `<button type="button" data-i="${i}" class="${s ? "dolu" : ""}" aria-pressed="${i === oSec}" aria-label="${g}: ${s ? S.kombiAd(s) : "boş"}"><i style="${s ? `--g:${R[K[s].govde].hex}` : ""}"></i>${KISA[i]}</button>`; }).join("");
-  $$("#o-sec button").forEach(b => b.classList.toggle("yuk", b.dataset.sku === oSk[oSec]));
+  if (oSk[oSec]) oG = K[oSk[oSec]].govde;
+  oBelCiz();
   $("#o-baslik").textContent = `${T.GUN[oSec]} haznesi`; $("#o-ad").textContent = oSk[oSec] ? S.kombiAd(oSk[oSec]) : "Boş";
   const bos = oSk.filter(x => !x).length; $('[data-ekle="ozel"]').textContent = bos ? `${bos} hazne boş` : "Sepete ekle";
 }
 $("#o-gun").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { oSec = +b.dataset.i; oCiz(); $(`#o-gun button[data-i="${oSec}"]`).focus(); } });
 $("#o-gun").addEventListener("keydown", e => { if (!/Arrow(Left|Right)/.test(e.key)) return; e.preventDefault(); oSec = (oSec + (e.key === "ArrowRight" ? 1 : 6)) % 7; oCiz(); $(`#o-gun button[data-i="${oSec}"]`).focus(); });
-$("#o-sec").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; oSk[oSec] = b.dataset.sku; oBilgi(oSec, b.dataset.sku);
+$("#o-sec").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.g) { oG = b.dataset.g; oBelCiz(); return; }
+  oSk[oSec] = b.dataset.sku; oBilgi(oSec, b.dataset.sku);
   const n = oSk.findIndex((x, j) => !x && j > oSec), h = oSk.findIndex(x => !x); if (n >= 0) oSec = n; else if (h >= 0) oSec = h; oCiz(); $('[data-uyari="ozel"]').textContent = ""; });
-$("#o-rast").onclick = () => { oSk = oSk.map(() => satilir[Math.floor(Math.random() * satilir.length)].sku); oCiz(); };
+// yalnız boş hazneleri doldurur; seçtiklerin korunur (hepsi doluysa baştan karıştırır)
+$("#o-rast").onclick = () => { const rs = () => satilir[Math.floor(Math.random() * satilir.length)].sku, bos = oSk.some(x => !x); oSk = oSk.map(x => bos ? (x || rs()) : rs()); oCiz(); };
 $("#o-bos").onclick = () => { oSk = Array(7).fill(null); oSec = 0; oCiz(); };
 ekle("ozel", () => { const b = oSk.filter(x => !x).length; return b ? `${b} hazne boş. Yedisi de dolunca tambur kapanır.` : !beden ? "Önce bedenini seç." : null; }, () => S.ozel([...oSk], beden), () => `Kendi Tamburun, ${beden}, sepette.`);
 oCiz();
@@ -870,7 +908,15 @@ function rafCubuk() {
   const m = raf.scrollWidth - raf.clientWidth, w = Math.min(100, raf.clientWidth / Math.max(1, raf.scrollWidth) * 100), c = $("#raf-c");
   c.style.setProperty("--w", w + "%"); c.style.setProperty("--x", (m > 0 ? raf.scrollLeft / m * (100 / w - 1) * 100 : 0) + "%");
   $("#raf-g").disabled = raf.scrollLeft < 4; $("#raf-i").disabled = raf.scrollLeft > m - 4;
+  // konum sayacı ve kaydırma ipucu: kaç üründen kaçıncıdasın, sonda solma kalkar
+  const k = raf.firstElementChild, n = raf.children.length, s = SERI.find(x => x.id === kolId);
+  if (k) { const i = Math.min(n, Math.round(raf.scrollLeft / (k.offsetWidth + 6)) + 1); $("#raf-say").textContent = `${s.ad} · ${i} / ${n}`; }
+  raf.parentElement.classList.toggle("son", raf.scrollLeft > m - 4);
+  if (raf.scrollLeft > 20) raf.parentElement.classList.add("kaydi");
 }
+// mobil: bölüm ilk göründüğünde raf hafifçe kayıp geri döner (kaydırılabildiğini gösterir)
+if (!AZ && matchMedia("(max-width:760px)").matches) new IntersectionObserver((g, o) => { if (!g[0].isIntersecting) return; o.disconnect();
+  setTimeout(() => { raf.scrollTo({ left: 90, behavior: "smooth" }); setTimeout(() => { raf.scrollTo({ left: 0, behavior: "smooth" }); setTimeout(() => raf.parentElement.classList.remove("kaydi"), 500); }, 650); }, 400); }, { threshold: .5 }).observe(raf);
 function rafCiz(anim) {
   const s = SERI.find(x => x.id === kolId);
   $$("#seri-l button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === kolId));
