@@ -164,7 +164,7 @@ function sayfaSecim() {
       <p>KOVAN trunk, altı gövde rengi ve beş bel rengiyle. Tek ton, sessiz kontrast ya da Ateş ve Kobalt vurgusu. Logo belde, düz baskı.</p>
       <a class="metin-link" href="#/koleksiyon">Koleksiyonu gör →</a>
     </div>
-    <img src="img/urun/OI-02-GCE-BRT.webp" alt="Gece gövde, Barut bel KOVAN boxer" loading="lazy" style="background:#f4f1ec">
+    <img src="img/urun/OI-02-GCE-DVT.webp" alt="Gece gövde, Devetüyü bel KOVAN boxer" loading="lazy" style="background:#f4f1ec">
   </section>
   <section class="serit">
     <div class="serit-metin">
@@ -207,7 +207,7 @@ function sayfaTekli(skuParam) {
     <div class="panel">
       <div><span class="etiket">OI-02 · Trunk</span><h1>KOVAN</h1><p class="panel-alt">${V.model.satir} Tek boxer, pirinç kapaklı Fişek tüpte gelir. Tüp sonra çorap ya da kol düğmesi kutusu olur.</p></div>
       <div class="grup"><h3>Gövde <span id="t-govde"></span></h3><div class="renkler" id="t-govdeler"></div></div>
-      <div class="grup"><h3>Bel <span id="t-bel"></span></h3><div class="renkler" id="t-beller"></div><p class="yakinda" id="t-yakinda" hidden>Kemik bel: haslık testi sonrası</p></div>
+      <div class="grup"><h3>Bel <span id="t-bel"></span></h3><div class="renkler" id="t-beller"></div><p class="yakinda" id="t-yakinda" hidden>Testten sonra</p></div>
       <div class="grup"><h3>Beden <a href="#/sayfa/beden" style="color:var(--sis);font-size:.8rem;letter-spacing:.08em;text-transform:none">Beden rehberi</a></h3><div class="secenekler" id="t-bedenler">${bedenDugmeleri(null)}</div></div>
       <button class="kucuk-foto" id="t-foto" type="button"><img alt=""><span><b id="t-sku"></b>Ürünü yakından gör</span></button>
       <div class="fiyat-satir"><span class="fiyat">${TL(V.fiyat.TEKLI)}</span><span class="fiyat-not">KDV dahil · taslak fiyat</span></div>
@@ -432,7 +432,7 @@ function sayfaKoleksiyon() {
       <div class="izgara">${ler.map(k => `<a class="urun-kart" href="#/tekli/${k.sku}">${k.kosullu ? '<span class="rozet">Yakında</span>' : ""}<img src="${k.img_k}" alt="KOVAN ${kombiAd(k)}" loading="lazy"><div><span>${kombiAd(k)}</span><small>${k.kosullu ? "Yakında" : TL(V.fiyat.TEKLI)}</small></div></a>`).join("")}</div></div>`;
     }).join("")}
   </section>`;
-  $(".bolum", ana).addEventListener("click", e => { const a = e.target.closest(".urun-kart"); if (a && KOMBI[a.hash.split("/")[2]]?.kosullu) { e.preventDefault(); bildir("Kemik bel haslık testinden sonra satışa açılacak."); } });
+  $(".bolum", ana).addEventListener("click", e => { const a = e.target.closest(".urun-kart"); if (a && KOMBI[a.hash.split("/")[2]]?.kosullu) { e.preventDefault(); bildir("Bu bel rengi testten sonra satışa açılacak."); } });
 }
 
 /* ---------- SAYFA: SEPET ---------- */

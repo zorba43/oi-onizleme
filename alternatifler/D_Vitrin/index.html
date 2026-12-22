@@ -623,7 +623,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
       <div class="o-ust"><span class="adim-no">1</span>Hazne</div>
       <div class="gunler" id="o-gun" role="group" aria-label="Hazneler"></div>
       <div class="grup"><div class="secici" id="o-sec"></div>
-        <p class="onz">Kemik bel, renk haslığı testinden sonra eklenecek.</p></div>
+        <p class="onz">Devetüyü ve Bordo bel yeni renklerdir, numune onayı bekliyor.</p></div>
       <div class="araclar"><button type="button" id="o-geri" disabled>Geri al</button><button type="button" id="o-ayni" disabled>Kalanları bununla doldur</button><button type="button" id="o-rast">Boşları rastgele doldur</button><button type="button" id="o-bos">Boşalt</button></div>
       <div class="duzen-not" id="o-duzen" hidden><span>Sepetteki şarjörü düzenliyorsun. Kaydedince aynı satır güncellenir.</span><button type="button" id="o-duzen-b">Düzenlemeyi bırak</button></div>
       <div class="grup" data-beden></div>
@@ -685,8 +685,8 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 <aside class="cekmece" id="cekmece" role="dialog" aria-modal="true" aria-label="Sepet" aria-hidden="true"><button type="button" class="kapat" id="c-kapat" aria-label="Kapat">✕</button><div id="c-ic"></div></aside>
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"><span id="b-metin"></span><button type="button" id="b-sepet">Sepeti gör</button></div>
 
-<script src="../../site/js/veri.js"></script>
-<script src="../_ortak/sepet.js?v=20261222c"></script>
+<script src="../../site/js/veri.js?v=20261222d"></script>
+<script src="../_ortak/sepet.js?v=20261222d"></script>
 <script src="../_ortak/tambur.js?v=20261222c"></script>
 <script>
 {
@@ -1104,9 +1104,9 @@ const bedenYon = tur => () => bedeneGit($(`[data-ekle="${tur}"]`).closest(".iki"
 
 /* ---------- tekli ---------- */
 // her gövde rengi için en iyi zemin: koyu ürün açık ve tamamlayıcı tona, açık ürün derin tona oturur
-const ZEMIN = { GCE: "#DDD2BF", BRT: "#D3CFC8", KRS: "#D6DCE2", DMN: "#1C2B41", KBL: "#E6DCC8", ATS: "#DAD3CA", KND: "#D3DEE3", FLD: "#3A2F26", KMK: "#3A2F26" };
+const ZEMIN = { GCE: "#DDD2BF", BRT: "#D3CFC8", KRS: "#D6DCE2", DMN: "#1C2B41", KBL: "#E6DCC8", ATS: "#DAD3CA", KND: "#D3DEE3", FLD: "#3A2F26" };
 // şarjör siyah kutu: zemin hep açık kalır, rengin tonunu taşır
-const ZEMIN_T = { ...ZEMIN, DMN: "#D6DCE2", FLD: "#E4D9C6", KMK: "#E4D9C6" };
+const ZEMIN_T = { ...ZEMIN, DMN: "#D6DCE2", FLD: "#E4D9C6" };
 var tSku = secili.GCE, tYakin = false; let tGor = 0; // tYakin: galeri görselleri bölüm yaklaşınca yüklenir
 const tImg = $("#t-img"), tSahne = $("#t-sahne"), tGb = $$(".gorunum button", tSahne);
 const MV = (s, ek) => yol(MK(K[s].img).replace(".webp", ek + ".webp"));
@@ -1149,7 +1149,7 @@ function tCiz(ox, oy) {
   $("#t-g").textContent = R[k.govde].ad; $("#t-b").textContent = R[k.bel].ad; $("#t-ozet").textContent = S.kombiAd(tSku);
   $("#t-govde").innerHTML = GOVDE.map(g => `<button type="button" aria-pressed="${g === k.govde}" aria-label="${R[g].ad} gövde" title="${R[g].ad}" style="--r:${R[g].hex};--t:${TIK(g)}"><i></i></button>`).join("");
   $("#t-bel").innerHTML = belSira(KOMBILER.filter(c => c.govde === k.govde), tSku);
-  const n = $("#t-not"); n.hidden = !(k.kosullu || k.oneri); n.textContent = k.kosullu ? "Kemik bel, renk haslığı testi onaylanınca satışa çıkar." : k.oneri ? "Yeni öneri: numune ve renk onayı bekliyor. Önizlemede sepete eklenebilir." : "";
+  const n = $("#t-not"); n.hidden = !(k.kosullu || k.oneri); n.textContent = k.kosullu ? "Bu bel rengi testten sonra satışa çıkar." : k.oneri ? "Yeni öneri: numune ve renk onayı bekliyor. Önizlemede sepete eklenebilir." : "";
   $("#t-yeni").hidden = !k.oneri;
   EKLE.tekli && EKLE.tekli();
   tGoster(ox, oy);
@@ -1329,12 +1329,13 @@ if (oz) {
   })();
   if (oz === "tekli") { tSku = "OI-02-KND-FLD"; tCiz(); kay("#tekli"); }
   if (oz === "set") { sId = "SICAK"; sCiz(); kay("#tamdolu"); }
-  if (oz === "ozel") { oSk = ["OI-02-BRT-BRT","OI-02-KND-FLD","OI-02-DMN-BRT","OI-02-FLD-KND",null,null,null]; oSec = 4; oCiz(); kay("#ozel"); }
+  if (oz === "ozel") { oSk = ["OI-02-BRT-BRT","OI-02-KND-FLD","OI-02-DMN-BRD","OI-02-FLD-KND",null,null,null]; oSec = 4; oCiz(); kay("#ozel"); }
   if (oz === "ozeldolu") { oSk = ["OI-02-BRT-BRT","OI-02-KND-KND","OI-02-DMN-DMN","OI-02-GCE-GCE","OI-02-KRS-KRS","OI-02-KBL-KBL","OI-02-FLD-FLD"]; oSec = 6; oCiz(); kay("#ozel"); }
   if (oz === "kol") kay("#koleksiyon");
   if (oz === "kutu") kay("#kutu");
   if (oz === "sepet") { S.tekli("OI-02-KND-FLD", "L"); sepetAc(); }
 }
+if (V.sepettenKalkan) setTimeout(() => bildir(`Sepetindeki ${V.sepettenKalkan} ürün artık koleksiyonda yok, çıkarıldı.`, true), 1500);
 }
 </script>
 </body>

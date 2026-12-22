@@ -1,5 +1,5 @@
 window.OI_VERI = {
- "surum": "site-v1.1 · 2026-12-19",
+ "surum": "site-v2.0 · 2026-12-22",
  "model": {
   "id": "OI-02",
   "ad": "KOVAN",
@@ -38,11 +38,6 @@ window.OI_VERI = {
    "hex": "#9B1C24",
    "dosya": "ates"
   },
-  "KMK": {
-   "ad": "Kemik",
-   "hex": "#E4DCCD",
-   "dosya": "kemik"
-  },
   "KND": {
    "ad": "Kahverengi",
    "hex": "#5A3626",
@@ -52,6 +47,16 @@ window.OI_VERI = {
    "ad": "Fildişi",
    "hex": "#F4EBD7",
    "dosya": "fildisi"
+  },
+  "DVT": {
+   "ad": "Devetüyü",
+   "hex": "#B0845A",
+   "dosya": null
+  },
+  "BRD": {
+   "ad": "Bordo",
+   "hex": "#67202A",
+   "dosya": null
   }
  },
  "bedenler": [
@@ -69,19 +74,19 @@ window.OI_VERI = {
   },
   "K-B": {
    "ad": "KİLİT",
-   "satir": "Koyu gövde, sessiz bel. Gündelik ve kapalı."
+   "satir": "Duman ya da Gece bel. Gündelik ve kapalı."
   },
   "K-C": {
    "ad": "DEVİR",
-   "satir": "Ateş ya da Kobalt çiftin bir yanında. Şarjörün canlı yüzü."
+   "satir": "Bordo belde ya da canlı renk gövdede. Şarjörün canlı yüzü."
   },
   "K-D": {
    "ad": "HALKA",
-   "satir": "Her gövdede aynı açık bel. Belin çevresinde bir imza."
+   "satir": "Fildişi bel. Belin çevresinde bir imza."
   },
   "K-E": {
    "ad": "SICAK EKSEN",
-   "satir": "Fildişi ve kahverengi, belde ters renk."
+   "satir": "Devetüyü, kahverengi, fildişi. Belde sıcak ton."
   }
  },
  "kombinasyonlar": [
@@ -108,47 +113,14 @@ window.OI_VERI = {
    "oneri": false
   },
   {
-   "sku": "OI-02-BRT-GCE",
+   "sku": "OI-02-BRT-DVT",
    "govde": "BRT",
-   "bel": "GCE",
+   "bel": "DVT",
    "tur": "DUO",
    "kosullu": false,
-   "kol": "K-B",
-   "img": "img/urun/OI-02-BRT-GCE.webp",
-   "img_k": "img/urun/OI-02-BRT-GCE_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-BRT-ATS",
-   "govde": "BRT",
-   "bel": "ATS",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-BRT-ATS.webp",
-   "img_k": "img/urun/OI-02-BRT-ATS_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-BRT-KMK",
-   "govde": "BRT",
-   "bel": "KMK",
-   "tur": "DUO",
-   "kosullu": true,
-   "kol": "K-D",
-   "img": "img/urun/OI-02-BRT-KMK.webp",
-   "img_k": "img/urun/OI-02-BRT-KMK_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-KRS-BRT",
-   "govde": "KRS",
-   "bel": "BRT",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-B",
-   "img": "img/urun/OI-02-KRS-BRT.webp",
-   "img_k": "img/urun/OI-02-KRS-BRT_k.webp",
+   "kol": "K-E",
+   "img": "img/urun/OI-02-BRT-DVT.webp",
+   "img_k": "img/urun/OI-02-BRT-DVT_k.webp",
    "oneri": false
   },
   {
@@ -163,69 +135,25 @@ window.OI_VERI = {
    "oneri": false
   },
   {
-   "sku": "OI-02-KRS-GCE",
+   "sku": "OI-02-KRS-DMN",
    "govde": "KRS",
-   "bel": "GCE",
+   "bel": "DMN",
    "tur": "DUO",
    "kosullu": false,
    "kol": "K-B",
-   "img": "img/urun/OI-02-KRS-GCE.webp",
-   "img_k": "img/urun/OI-02-KRS-GCE_k.webp",
+   "img": "img/urun/OI-02-KRS-DMN.webp",
+   "img_k": "img/urun/OI-02-KRS-DMN_k.webp",
    "oneri": false
   },
   {
-   "sku": "OI-02-KRS-KBL",
+   "sku": "OI-02-KRS-BRD",
    "govde": "KRS",
-   "bel": "KBL",
+   "bel": "BRD",
    "tur": "DUO",
    "kosullu": false,
    "kol": "K-C",
-   "img": "img/urun/OI-02-KRS-KBL.webp",
-   "img_k": "img/urun/OI-02-KRS-KBL_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-KRS-ATS",
-   "govde": "KRS",
-   "bel": "ATS",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-KRS-ATS.webp",
-   "img_k": "img/urun/OI-02-KRS-ATS_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-KRS-KMK",
-   "govde": "KRS",
-   "bel": "KMK",
-   "tur": "DUO",
-   "kosullu": true,
-   "kol": "K-D",
-   "img": "img/urun/OI-02-KRS-KMK.webp",
-   "img_k": "img/urun/OI-02-KRS-KMK_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-DMN-BRT",
-   "govde": "DMN",
-   "bel": "BRT",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-B",
-   "img": "img/urun/OI-02-DMN-BRT.webp",
-   "img_k": "img/urun/OI-02-DMN-BRT_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-DMN-KRS",
-   "govde": "DMN",
-   "bel": "KRS",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-B",
-   "img": "img/urun/OI-02-DMN-KRS.webp",
-   "img_k": "img/urun/OI-02-DMN-KRS_k.webp",
+   "img": "img/urun/OI-02-KRS-BRD.webp",
+   "img_k": "img/urun/OI-02-KRS-BRD_k.webp",
    "oneri": false
   },
   {
@@ -240,36 +168,25 @@ window.OI_VERI = {
    "oneri": false
   },
   {
-   "sku": "OI-02-DMN-KMK",
+   "sku": "OI-02-DMN-GCE",
    "govde": "DMN",
-   "bel": "KMK",
-   "tur": "DUO",
-   "kosullu": true,
-   "kol": "K-D",
-   "img": "img/urun/OI-02-DMN-KMK.webp",
-   "img_k": "img/urun/OI-02-DMN-KMK_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-GCE-BRT",
-   "govde": "GCE",
-   "bel": "BRT",
+   "bel": "GCE",
    "tur": "DUO",
    "kosullu": false,
    "kol": "K-B",
-   "img": "img/urun/OI-02-GCE-BRT.webp",
-   "img_k": "img/urun/OI-02-GCE-BRT_k.webp",
+   "img": "img/urun/OI-02-DMN-GCE.webp",
+   "img_k": "img/urun/OI-02-DMN-GCE_k.webp",
    "oneri": false
   },
   {
-   "sku": "OI-02-GCE-DMN",
-   "govde": "GCE",
-   "bel": "DMN",
+   "sku": "OI-02-DMN-BRD",
+   "govde": "DMN",
+   "bel": "BRD",
    "tur": "DUO",
    "kosullu": false,
-   "kol": "K-B",
-   "img": "img/urun/OI-02-GCE-DMN.webp",
-   "img_k": "img/urun/OI-02-GCE-DMN_k.webp",
+   "kol": "K-C",
+   "img": "img/urun/OI-02-DMN-BRD.webp",
+   "img_k": "img/urun/OI-02-DMN-BRD_k.webp",
    "oneri": false
   },
   {
@@ -284,47 +201,25 @@ window.OI_VERI = {
    "oneri": false
   },
   {
-   "sku": "OI-02-GCE-KMK",
+   "sku": "OI-02-GCE-FLD",
    "govde": "GCE",
-   "bel": "KMK",
+   "bel": "FLD",
    "tur": "DUO",
-   "kosullu": true,
+   "kosullu": false,
    "kol": "K-D",
-   "img": "img/urun/OI-02-GCE-KMK.webp",
-   "img_k": "img/urun/OI-02-GCE-KMK_k.webp",
+   "img": "img/urun/OI-02-GCE-FLD.webp",
+   "img_k": "img/urun/OI-02-GCE-FLD_k.webp",
    "oneri": false
   },
   {
-   "sku": "OI-02-KBL-KRS",
-   "govde": "KBL",
-   "bel": "KRS",
+   "sku": "OI-02-GCE-DVT",
+   "govde": "GCE",
+   "bel": "DVT",
    "tur": "DUO",
    "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-KBL-KRS.webp",
-   "img_k": "img/urun/OI-02-KBL-KRS_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-KBL-DMN",
-   "govde": "KBL",
-   "bel": "DMN",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-KBL-DMN.webp",
-   "img_k": "img/urun/OI-02-KBL-DMN_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-KBL-GCE",
-   "govde": "KBL",
-   "bel": "GCE",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-KBL-GCE.webp",
-   "img_k": "img/urun/OI-02-KBL-GCE_k.webp",
+   "kol": "K-E",
+   "img": "img/urun/OI-02-GCE-DVT.webp",
+   "img_k": "img/urun/OI-02-GCE-DVT_k.webp",
    "oneri": false
   },
   {
@@ -339,58 +234,25 @@ window.OI_VERI = {
    "oneri": false
   },
   {
-   "sku": "OI-02-KBL-KMK",
+   "sku": "OI-02-KBL-GCE",
    "govde": "KBL",
-   "bel": "KMK",
-   "tur": "DUO",
-   "kosullu": true,
-   "kol": "K-D",
-   "img": "img/urun/OI-02-KBL-KMK.webp",
-   "img_k": "img/urun/OI-02-KBL-KMK_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-ATS-BRT",
-   "govde": "ATS",
-   "bel": "BRT",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-ATS-BRT.webp",
-   "img_k": "img/urun/OI-02-ATS-BRT_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-ATS-KRS",
-   "govde": "ATS",
-   "bel": "KRS",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-ATS-KRS.webp",
-   "img_k": "img/urun/OI-02-ATS-KRS_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-ATS-DMN",
-   "govde": "ATS",
-   "bel": "DMN",
-   "tur": "DUO",
-   "kosullu": false,
-   "kol": "K-C",
-   "img": "img/urun/OI-02-ATS-DMN.webp",
-   "img_k": "img/urun/OI-02-ATS-DMN_k.webp",
-   "oneri": false
-  },
-  {
-   "sku": "OI-02-ATS-GCE",
-   "govde": "ATS",
    "bel": "GCE",
    "tur": "DUO",
    "kosullu": false,
    "kol": "K-C",
-   "img": "img/urun/OI-02-ATS-GCE.webp",
-   "img_k": "img/urun/OI-02-ATS-GCE_k.webp",
+   "img": "img/urun/OI-02-KBL-GCE.webp",
+   "img_k": "img/urun/OI-02-KBL-GCE_k.webp",
+   "oneri": false
+  },
+  {
+   "sku": "OI-02-KBL-FLD",
+   "govde": "KBL",
+   "bel": "FLD",
+   "tur": "DUO",
+   "kosullu": false,
+   "kol": "K-D",
+   "img": "img/urun/OI-02-KBL-FLD.webp",
+   "img_k": "img/urun/OI-02-KBL-FLD_k.webp",
    "oneri": false
   },
   {
@@ -405,14 +267,58 @@ window.OI_VERI = {
    "oneri": false
   },
   {
-   "sku": "OI-02-ATS-KMK",
+   "sku": "OI-02-ATS-GCE",
    "govde": "ATS",
-   "bel": "KMK",
+   "bel": "GCE",
    "tur": "DUO",
-   "kosullu": true,
+   "kosullu": false,
+   "kol": "K-C",
+   "img": "img/urun/OI-02-ATS-GCE.webp",
+   "img_k": "img/urun/OI-02-ATS-GCE_k.webp",
+   "oneri": false
+  },
+  {
+   "sku": "OI-02-ATS-FLD",
+   "govde": "ATS",
+   "bel": "FLD",
+   "tur": "DUO",
+   "kosullu": false,
    "kol": "K-D",
-   "img": "img/urun/OI-02-ATS-KMK.webp",
-   "img_k": "img/urun/OI-02-ATS-KMK_k.webp",
+   "img": "img/urun/OI-02-ATS-FLD.webp",
+   "img_k": "img/urun/OI-02-ATS-FLD_k.webp",
+   "oneri": false
+  },
+  {
+   "sku": "OI-02-KND-KND",
+   "govde": "KND",
+   "bel": "KND",
+   "tur": "MONO",
+   "kosullu": false,
+   "kol": "K-A",
+   "img": "img/urun/OI-02-KND-KND.webp",
+   "img_k": "img/urun/OI-02-KND-KND_k.webp",
+   "oneri": false
+  },
+  {
+   "sku": "OI-02-KND-FLD",
+   "govde": "KND",
+   "bel": "FLD",
+   "tur": "DUO",
+   "kosullu": false,
+   "kol": "K-E",
+   "img": "img/urun/OI-02-KND-FLD.webp",
+   "img_k": "img/urun/OI-02-KND-FLD_k.webp",
+   "oneri": false
+  },
+  {
+   "sku": "OI-02-KND-DVT",
+   "govde": "KND",
+   "bel": "DVT",
+   "tur": "DUO",
+   "kosullu": false,
+   "kol": "K-E",
+   "img": "img/urun/OI-02-KND-DVT.webp",
+   "img_k": "img/urun/OI-02-KND-DVT_k.webp",
    "oneri": false
   },
   {
@@ -421,10 +327,10 @@ window.OI_VERI = {
    "bel": "FLD",
    "tur": "MONO",
    "kosullu": false,
-   "oneri": false,
-   "kol": "K-E",
+   "kol": "K-A",
    "img": "img/urun/OI-02-FLD-FLD.webp",
-   "img_k": "img/urun/OI-02-FLD-FLD_k.webp"
+   "img_k": "img/urun/OI-02-FLD-FLD_k.webp",
+   "oneri": false
   },
   {
    "sku": "OI-02-FLD-KND",
@@ -432,82 +338,49 @@ window.OI_VERI = {
    "bel": "KND",
    "tur": "DUO",
    "kosullu": false,
-   "oneri": false,
    "kol": "K-E",
    "img": "img/urun/OI-02-FLD-KND.webp",
-   "img_k": "img/urun/OI-02-FLD-KND_k.webp"
+   "img_k": "img/urun/OI-02-FLD-KND_k.webp",
+   "oneri": false
   },
   {
-   "sku": "OI-02-KND-KND",
-   "govde": "KND",
-   "bel": "KND",
-   "tur": "MONO",
-   "kosullu": false,
-   "oneri": false,
-   "kol": "K-E",
-   "img": "img/urun/OI-02-KND-KND.webp",
-   "img_k": "img/urun/OI-02-KND-KND_k.webp"
-  },
-  {
-   "sku": "OI-02-KND-FLD",
-   "govde": "KND",
-   "bel": "FLD",
+   "sku": "OI-02-FLD-GCE",
+   "govde": "FLD",
+   "bel": "GCE",
    "tur": "DUO",
    "kosullu": false,
-   "oneri": false,
-   "kol": "K-E",
-   "img": "img/urun/OI-02-KND-FLD.webp",
-   "img_k": "img/urun/OI-02-KND-FLD_k.webp"
-  },
-  {
-   "sku": "OI-02-BRT-FLD",
-   "govde": "BRT",
-   "bel": "FLD",
-   "tur": "DUO",
-   "kosullu": false,
-   "oneri": false,
-   "kol": "K-E",
-   "img": "img/urun/OI-02-BRT-FLD.webp",
-   "img_k": "img/urun/OI-02-BRT-FLD_k.webp"
-  },
-  {
-   "sku": "OI-02-GCE-KND",
-   "govde": "GCE",
-   "bel": "KND",
-   "tur": "DUO",
-   "kosullu": false,
-   "oneri": false,
-   "kol": "K-E",
-   "img": "img/urun/OI-02-GCE-KND.webp",
-   "img_k": "img/urun/OI-02-GCE-KND_k.webp"
+   "kol": "K-B",
+   "img": "img/urun/OI-02-FLD-GCE.webp",
+   "img_k": "img/urun/OI-02-FLD-GCE_k.webp",
+   "oneri": false
   }
  ],
  "setler": [
   {
    "id": "CEKIRDEK",
    "ad": "Çekirdek",
-   "satir": "Dört koyu ton, yedi gün. Düşünmeden giy.",
+   "satir": "Siyah, lacivert, gri. Düşünmeden giy.",
    "hazneler": [
     "OI-02-BRT-BRT",
     "OI-02-GCE-GCE",
     "OI-02-KRS-KRS",
-    "OI-02-BRT-GCE",
-    "OI-02-GCE-BRT",
-    "OI-02-KRS-BRT",
+    "OI-02-BRT-DMN",
+    "OI-02-DMN-GCE",
+    "OI-02-KRS-DMN",
     "OI-02-DMN-DMN"
    ]
   },
   {
    "id": "MESAI",
    "ad": "Mesai",
-   "satir": "Beş gün ciddi, göbekte bir Kobalt.",
+   "satir": "Altı gün ciddi, göbekte bir Kobalt.",
    "hazneler": [
     "OI-02-GCE-GCE",
     "OI-02-KRS-KRS",
     "OI-02-BRT-BRT",
-    "OI-02-GCE-DMN",
-    "OI-02-KRS-GCE",
-    "OI-02-DMN-BRT",
+    "OI-02-GCE-FLD",
+    "OI-02-KRS-DMN",
+    "OI-02-DMN-GCE",
     "OI-02-KBL-KBL"
    ]
   },
@@ -528,15 +401,15 @@ window.OI_VERI = {
   {
    "id": "KONTRAST",
    "ad": "Kontrast",
-   "satir": "Koyu gövde, açık bel. İki aksan.",
+   "satir": "Bel, gövdenin tersi. İkisi Bordo.",
    "hazneler": [
     "OI-02-BRT-DMN",
-    "OI-02-GCE-DMN",
-    "OI-02-DMN-BRT",
-    "OI-02-DMN-KRS",
-    "OI-02-BRT-ATS",
-    "OI-02-KRS-KBL",
-    "OI-02-KBL-GCE"
+    "OI-02-GCE-FLD",
+    "OI-02-KRS-BRD",
+    "OI-02-DMN-BRD",
+    "OI-02-KBL-FLD",
+    "OI-02-ATS-FLD",
+    "OI-02-FLD-GCE"
    ]
   },
   {
@@ -544,13 +417,13 @@ window.OI_VERI = {
    "ad": "Kıyı",
    "satir": "Açık tonlar ve Kobalt. Yaz için.",
    "hazneler": [
+    "OI-02-FLD-FLD",
     "OI-02-DMN-DMN",
-    "OI-02-DMN-BRT",
-    "OI-02-KBL-DMN",
-    "OI-02-DMN-KRS",
+    "OI-02-KBL-FLD",
+    "OI-02-FLD-GCE",
     "OI-02-KBL-KBL",
-    "OI-02-KBL-KRS",
-    "OI-02-GCE-GCE"
+    "OI-02-DMN-GCE",
+    "OI-02-GCE-FLD"
    ]
   },
   {
@@ -559,26 +432,26 @@ window.OI_VERI = {
    "satir": "Altı koyu ton, göbekte bir Ateş.",
    "hazneler": [
     "OI-02-BRT-BRT",
+    "OI-02-GCE-DVT",
     "OI-02-KRS-KRS",
+    "OI-02-BRT-DVT",
     "OI-02-GCE-GCE",
-    "OI-02-BRT-GCE",
-    "OI-02-KRS-BRT",
-    "OI-02-GCE-BRT",
+    "OI-02-KRS-BRD",
     "OI-02-ATS-ATS"
    ]
   },
   {
    "id": "SICAK",
    "ad": "Sıcak Eksen",
-   "satir": "Fildişi ve kahverengi, koyu iki tonla.",
+   "satir": "Fildişi, kahverengi ve devetüyü.",
    "hazneler": [
     "OI-02-KND-KND",
     "OI-02-FLD-FLD",
     "OI-02-KND-FLD",
     "OI-02-FLD-KND",
-    "OI-02-GCE-KND",
-    "OI-02-BRT-FLD",
-    "OI-02-BRT-BRT"
+    "OI-02-GCE-DVT",
+    "OI-02-BRT-DVT",
+    "OI-02-KND-DVT"
    ]
   }
  ],
@@ -685,3 +558,14 @@ window.OI_VERI = {
   }
  }
 };
+
+// Koleksiyon değişince eski sepetler: kalkan ürünü içeren satır çıkarılır, hazır setin renkleri güncellenir (sayfa çökmesin).
+(function (V) {
+  try {
+    const s = JSON.parse(localStorage.getItem("oi_sepet") || "[]"), var_ = new Set(V.kombinasyonlar.map(k => k.sku)); if (!s.length) return;
+    const y = s.filter(x => { const p = String(x.anahtar || "").split("|");
+      if (p[0] === "S") { const st = V.setler.find(z => z.id === p[1]); if (st) x.hazneler = st.hazneler; return !!st; }
+      return p[0] === "T" ? var_.has(p[1]) : p[0] === "C" ? p.slice(1, -1).every(z => var_.has(z)) : true; });
+    V.sepettenKalkan = s.length - y.length; localStorage.setItem("oi_sepet", JSON.stringify(y));
+  } catch (e) {}
+})(window.OI_VERI);
