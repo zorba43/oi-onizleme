@@ -26,7 +26,8 @@
 .oi-t .oi-ic.yukl::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%) 0 0/250% 100%;animation:oiYuk 1.1s linear infinite}
 @keyframes oiYuk{to{background-position:-250% 0}}
 .oi-t .oi-ic img.yeni{animation:oiYerles .6s cubic-bezier(.2,.8,.2,1)}
-@keyframes oiYerles{0%{translate:0 -14%;scale:1.16;opacity:0;filter:brightness(1.25) drop-shadow(0 18px 14px rgba(0,0,0,.5))}55%{opacity:1}100%{translate:0 0;scale:1;filter:none}}
+.oi-t .oi-ic img.acik{filter:sepia(.18) brightness(.86)}
+@keyframes oiYerles{0%{translate:0 -14%;scale:1.16;opacity:0;filter:brightness(1.25) drop-shadow(0 18px 14px rgba(0,0,0,.5))}55%{opacity:1}100%{translate:0 0;scale:1}}
 .oi-t .oi-bos{position:absolute;inset:28%;border-radius:50%;border:1px dashed rgba(237,232,223,.3);display:grid;place-items:center;font:500 .85rem/1 system-ui;color:rgba(237,232,223,.55);transition:transform .9s cubic-bezier(.2,0,0,1)}
 .oi-t .oi-hz.sec::after{content:"";position:absolute;inset:-7%;border-radius:50%;border:2px solid #C9A24A;animation:oiNabiz 1.6s ease-in-out infinite}
 @keyframes oiNabiz{50%{inset:-10%;opacity:.55}}
@@ -38,7 +39,7 @@
   function kur(kok, ops = {}) {
     const tag = ops.duzenle ? "button" : "span";
     kok.classList.add("oi-t");
-    kok.innerHTML = `${ops.ok === false ? "" : '<span class="oi-ok" aria-hidden="true"></span>'}<div class="oi-don"><img src="${S.yol("img/tambur/foto_bos_1x.webp")}" srcset="${S.yol("img/tambur/foto_bos_1x.webp")} 800w, ${S.yol("img/tambur/foto_bos.webp")} 1400w" sizes="(max-width:700px) 90vw, 46vw" alt="" draggable="false">${FOTO.hz.map((h, i) => `<${tag} ${tag === "button" ? 'type="button"' : ""} class="oi-hz" data-i="${i}" style="left:${h.x * 100}%;top:${h.y * 100}%;width:${h.r * 200}%"><span class="oi-ic"></span></${tag}>`).join("")}</div>`;
+    kok.innerHTML = `${ops.ok === false ? "" : '<span class="oi-ok" aria-hidden="true"></span>'}<div class="oi-don"><img src="${S.yol("img/tambur/foto_bos_1x.webp")}" srcset="${S.yol("img/tambur/foto_bos_1x.webp")} 800w, ${S.yol("img/tambur/foto_bos.webp")} 1400w" sizes="(max-width:700px) 90vw, 46vw" alt="" loading="lazy" draggable="false">${FOTO.hz.map((h, i) => `<${tag} ${tag === "button" ? 'type="button"' : ""} class="oi-hz" data-i="${i}" style="left:${h.x * 100}%;top:${h.y * 100}%;width:${h.r * 200}%"><span class="oi-ic"></span></${tag}>`).join("")}</div>`;
     const don = kok.querySelector(".oi-don"), hz = [...kok.querySelectorAll(".oi-hz")];
     let aci = 0;
     if (ops.duzenle) kok.addEventListener("click", e => { const h = e.target.closest(".oi-hz"); if (h && ops.secince) ops.secince(+h.dataset.i); });
@@ -50,7 +51,7 @@
         if (h._s !== s) {
           const ilk = h._s === undefined; h._s = s;
           // kesitler gerçek kutudaki ışık yönünü taşır; tamburla birlikte döner
-          ic.innerHTML = s ? `<img class="${ilk ? "" : "yeni"}" src="${kesit(K[s].govde)}" alt="" draggable="false">` : `<span class="oi-bos" style="transform:rotate(${-aci}deg)">${i + 1}</span>`;
+          ic.innerHTML = s ? `<img class="${ilk ? "" : "yeni"}${K[s].govde === "FLD" ? " acik" : ""}" src="${kesit(K[s].govde)}" alt="" loading="lazy" draggable="false">` : `<span class="oi-bos" style="transform:rotate(${-aci}deg)">${i + 1}</span>`;
           // O06: görsel gelene kadar hazne rengiyle dolu ve parlayarak yüklenir (boş hazneden ayrı); gelmezse renk kalır
           ic.style.background = s ? R[K[s].govde].hex : ""; ic.classList.remove("yukl");
           const yi = ic.querySelector("img");

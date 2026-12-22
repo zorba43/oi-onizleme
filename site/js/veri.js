@@ -73,7 +73,7 @@ window.OI_VERI = {
   },
   "K-C": {
    "ad": "DEVİR",
-   "satir": "Ateş ya da Kobalt çiftin bir yanında. Tamburun canlı yüzü."
+   "satir": "Ateş ya da Kobalt çiftin bir yanında. Şarjörün canlı yüzü."
   },
   "K-D": {
    "ad": "HALKA",

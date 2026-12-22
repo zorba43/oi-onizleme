@@ -124,15 +124,15 @@ async function intro() {
 /* ---------- SAYFA: SEÇİM ---------- */
 const SECIM = [
   { yol: "#/tekli", ad: "Tekli", satir: "Bir boxer. Bir fişek.", fiyat: V.fiyat.TEKLI, img: "hero_tekli", alt: "Siyah gövdeli, pirinç kapaklı tekli Fişek tüp" },
-  { yol: "#/tamdolu", ad: "Tam Dolu 7'li", satir: "Yedi hazne. Hazır dizilim.", fiyat: V.fiyat.SET7, img: "hero_7li", alt: "Lacivert tambur kutu, kapağında pirinç kabartma logo" },
-  { yol: "#/tambur", ad: "Kendi Tamburun", satir: "Her hazne senin kararın.", fiyat: V.fiyat.CUSTOM7, img: "hero_7li_custom", alt: "Açık tambur kutu, rulolar haznelerde" },
+  { yol: "#/tamdolu", ad: "Tam Dolu 7'li", satir: "Yedi hazne. Hazır dizilim.", fiyat: V.fiyat.SET7, img: "hero_7li", alt: "Lacivert şarjör kutu, kapağında pirinç kabartma logo" },
+  { yol: "#/tambur", ad: "Kendi Şarjörün", satir: "Her hazne senin kararın.", fiyat: V.fiyat.CUSTOM7, img: "hero_7li_custom", alt: "Açık şarjör kutu, rulolar haznelerde" },
 ];
 function sayfaSecim() {
   ana.innerHTML = `
   <section class="secim sayfa">
     <div class="secim-bas">
       <div><span class="etiket">Oi · Seçimini yap</span><h1>Nasıl<br>yükleyelim?</h1></div>
-      <p class="secim-alt">Tek bir boxer ya da yedi hazneli bir tambur. Seçim senin.</p>
+      <p class="secim-alt">Tek bir boxer ya da yedi hazneli bir şarjör. Seçim senin.</p>
     </div>
     <div class="kartlar" id="kartlar">
       ${SECIM.map((k, i) => `
@@ -152,10 +152,10 @@ function sayfaSecim() {
     <div class="serit-metin">
       <span class="etiket">Kutu</span>
       <h2>Kutu atılmaz.<br>Çekmecede kalır.</h2>
-      <p>Lacivert tambur kutu yedi hazneyle gelir. Boxer'lar rulo hâlinde haznelerine oturur; kutu boşaldığında çekmecenin düzenleyicisi olur. Kapakta pirinç kabartma logo, açılışta mühür.</p>
-      <a class="metin-link" href="#/tambur">Tamburunu kur →</a>
+      <p>Lacivert şarjör kutu yedi hazneyle gelir. Boxer'lar rulo hâlinde haznelerine oturur; kutu boşaldığında çekmecenin düzenleyicisi olur. Kapakta pirinç kabartma logo, açılışta mühür.</p>
+      <a class="metin-link" href="#/tambur">Şarjörünü kur →</a>
     </div>
-    <img src="img/tambur/dolu_ust_1x.webp" alt="Üstten açık tambur kutu, yedi haznede rulo boxer" loading="lazy">
+    <img src="img/tambur/dolu_ust_1x.webp" alt="Üstten açık şarjör kutu, yedi haznede rulo boxer" loading="lazy">
   </section>
   <section class="serit ters">
     <div class="serit-metin">
@@ -248,12 +248,12 @@ function sayfaTekli(skuParam) {
   ciz();
 }
 
-/* ---------- tambur sahnesi (Tam Dolu ve Kendi Tamburun ortak) ---------- */
+/* ---------- şarjör sahnesi (Tam Dolu ve Kendi Şarjörün ortak) ---------- */
 function tamburHTML() {
   return `<div class="tambur-sahne" id="tambur">
     <span class="yukleme-noktasi" aria-hidden="true"></span>
     <div class="tambur-don" id="tambur-don">
-      <img class="kutu" src="img/tambur/bos_ust_1x.webp" srcset="img/tambur/bos_ust_1x.webp 1024w, img/tambur/bos_ust.webp 2048w" sizes="620px" alt="Üstten açık lacivert tambur kutu, yedi hazne">
+      <img class="kutu" src="img/tambur/bos_ust_1x.webp" srcset="img/tambur/bos_ust_1x.webp 1024w, img/tambur/bos_ust.webp 2048w" sizes="620px" alt="Üstten açık lacivert şarjör kutu, yedi hazne">
       ${V.hazneler.map(h => `<button class="hazne" type="button" data-no="${h.no}" style="left:${h.x * 100}%;top:${h.y * 100}%;--r:${h.r}" aria-label="Hazne ${h.no}${h.no === GOBEK ? " (göbek)" : ""}, boş"></button>`).join("")}
     </div>
     <div class="kapak" id="kapak"><img src="img/tambur/kapali_ust_1x.webp" alt=""><span class="parilti"></span></div>
@@ -274,9 +274,9 @@ function sayfaTamDolu() {
   const d = { set: V.setler[0], beden: null };
   ana.innerHTML = `
   <section class="urun sayfa">
-    <div class="sahne"><div class="sahne-ust"><span>Tam Dolu 7'li</span><span id="d-ad"></span></div>${tamburHTML()}<span class="sahne-not">Ø247 × 104 mm · lacivert tambur kutu</span></div>
+    <div class="sahne"><div class="sahne-ust"><span>Tam Dolu 7'li</span><span id="d-ad"></span></div>${tamburHTML()}<span class="sahne-not">Ø247 × 104 mm · lacivert şarjör kutu</span></div>
     <div class="panel">
-      <div><span class="etiket">Yedi hazne · hazır dizilim</span><h1>Tam Dolu 7'li</h1><p class="panel-alt">Dizilimi ve bedenini seç. Yedi KOVAN, lacivert tambur kutuda yüklü gelir. Kutu çekmecede düzenleyici olarak kalır.</p></div>
+      <div><span class="etiket">Yedi hazne · hazır dizilim</span><h1>Tam Dolu 7'li</h1><p class="panel-alt">Dizilimi ve bedenini seç. Yedi KOVAN, lacivert şarjör kutuda yüklü gelir. Kutu çekmecede düzenleyici olarak kalır.</p></div>
       <div class="grup"><h3>Dizilim <span>Kararsızsan Çekirdek.</span></h3><div class="dizilimler" id="d-liste">
         ${V.setler.map(s => `<button class="dizilim" type="button" data-set="${s.id}" aria-pressed="false">${miniTambur(hazneSkuDizisi(setHazneleri(s)))}<span><b>${s.ad}</b><span>${s.satir}</span></span></button>`).join("")}
       </div></div>
@@ -300,19 +300,19 @@ function sayfaTamDolu() {
     if (bd) { d.beden = bd.dataset.beden; $$("#d-bedenler [data-beden]").forEach(x => x.setAttribute("aria-pressed", x === bd)); dugme(); tik(250); }
   });
   $("#tambur-don").addEventListener("click", e => { const h = e.target.closest(".hazne"); if (!h) return; const k = KOMBI[setHazneleri(d.set)[+h.dataset.no]]; if (k) isik(k.img, kombiAd(k)); });
-  $("#d-ekle").addEventListener("click", () => sepeteEkle({ anahtar: `S|${d.set.id}|${d.beden}`, tip: "SET7", ad: `Tam Dolu 7'li · ${d.set.ad}`, detay: `7 × KOVAN · ${d.beden} · tambur kutu`, sku: `OI7S-${d.set.id}-${d.beden}`, fiyat: V.fiyat.SET7, img: "img/tambur/dolu_ust_1x.webp", hazneler: d.set.hazneler }));
+  $("#d-ekle").addEventListener("click", () => sepeteEkle({ anahtar: `S|${d.set.id}|${d.beden}`, tip: "SET7", ad: `Tam Dolu 7'li · ${d.set.ad}`, detay: `7 × KOVAN · ${d.beden} · şarjör kutu`, sku: `OI7S-${d.set.id}-${d.beden}`, fiyat: V.fiyat.SET7, img: "img/tambur/dolu_ust_1x.webp", hazneler: d.set.hazneler }));
   goster(); dugme();
 }
 
 /* ---------- SAYFA: KENDİ TAMBURUN ---------- */
-const DURUM = ["Tambur boş.", "İlk hazne dolu.", "İki gün hazır.", "Üç gün hazır.", "Haftanın yarısı geride.", "Hafta içi tamam.", "Bir hazne kaldı.", "Tam Dolu."];
+const DURUM = ["Şarjör boş.", "İlk hazne dolu.", "İki gün hazır.", "Üç gün hazır.", "Haftanın yarısı geride.", "Hafta içi tamam.", "Bir hazne kaldı.", "Tam Dolu."];
 function sayfaTambur() {
   const d = { m: {}, govde: "GCE", bel: "GCE", beden: null, aci: 0, kapali: false, mesgul: false };
   ana.innerHTML = `
   <section class="urun sayfa">
-    <div class="sahne"><div class="sahne-ust"><span>Kendi Tamburun</span><span class="sayac" id="k-sayac"></span></div>${tamburHTML()}<span class="sahne-not">Hazneye tıkla: çıkar ya da değiştir</span></div>
+    <div class="sahne"><div class="sahne-ust"><span>Kendi Şarjörün</span><span class="sayac" id="k-sayac"></span></div>${tamburHTML()}<span class="sahne-not">Hazneye tıkla: çıkar ya da değiştir</span></div>
     <div class="panel">
-      <div><span class="etiket">Yedi hazne · yedi karar</span><h1>Tamburu yükle.</h1><p class="durum" id="k-durum" aria-live="polite"></p></div>
+      <div><span class="etiket">Yedi hazne · yedi karar</span><h1>Şarjörü yükle.</h1><p class="durum" id="k-durum" aria-live="polite"></p></div>
       <div class="grup"><h3>Şarjör · gövde <span id="k-govde"></span></h3><div class="sarjor" id="k-sarjor">
         ${GOVDELER.map(g => `<button type="button" data-g="${g}" aria-pressed="false"><img src="${ruloImg(g, "yan")}" alt="">${R(g).ad}</button>`).join("")}
       </div></div>
@@ -416,8 +416,8 @@ function sayfaTambur() {
     await bekle(1100); tik(900);
     const skus = SIRA.map(n => d.m[n]);
     const kod = "OI7C-" + d.beden + "-" + skus.map(s => s.slice(6).replace("-", "")).join("").slice(0, 10);
-    sepeteEkle({ anahtar: "C|" + skus.join("|") + "|" + d.beden, tip: "CUSTOM7", ad: "Kendi Tamburun", detay: `7 × KOVAN · ${d.beden} · ${skus.map(s => kombiAd(KOMBI[s])).join(", ")}`, sku: kod, fiyat: V.fiyat.CUSTOM7, img: "img/tambur/kapali_ust_1x.webp", hazneler: skus });
-    $("#k-durum").textContent = "Tambur kapandı. Sepette seni bekliyor.";
+    sepeteEkle({ anahtar: "C|" + skus.join("|") + "|" + d.beden, tip: "CUSTOM7", ad: "Kendi Şarjörün", detay: `7 × KOVAN · ${d.beden} · ${skus.map(s => kombiAd(KOMBI[s])).join(", ")}`, sku: kod, fiyat: V.fiyat.CUSTOM7, img: "img/tambur/kapali_ust_1x.webp", hazneler: skus });
+    $("#k-durum").textContent = "Şarjör kapandı. Sepette seni bekliyor.";
   });
   dondur(); ciz();
 }
@@ -425,7 +425,7 @@ function sayfaTambur() {
 /* ---------- SAYFA: KOLEKSİYON ---------- */
 function sayfaKoleksiyon() {
   ana.innerHTML = `<section class="bolum sayfa">
-    <div class="bolum-bas"><div><span class="etiket">Koleksiyon 2027 · OI-02 KOVAN</span><h1>Otuz bel.<br>Dört seri.</h1></div><p class="secim-alt">Altı gövde rengi, beş bel rengi. Her ürün tekli Fişek tüpte ya da tambur kutunun bir haznesinde.</p></div>
+    <div class="bolum-bas"><div><span class="etiket">Koleksiyon 2027 · OI-02 KOVAN</span><h1>Otuz bel.<br>Dört seri.</h1></div><p class="secim-alt">Altı gövde rengi, beş bel rengi. Her ürün tekli Fişek tüpte ya da şarjör kutunun bir haznesinde.</p></div>
     ${Object.entries(V.koleksiyonlar).map(([kod, kol]) => {
       const ler = V.kombinasyonlar.filter(k => k.kol === kod);
       return `<div class="kol"><div class="kol-bas"><span class="etiket">${kod}</span><h2>${kol.ad}</h2><p>${kol.satir}</p><span class="etiket" style="color:var(--sis)">${ler.length} ürün</span></div>
@@ -438,7 +438,7 @@ function sayfaKoleksiyon() {
 /* ---------- SAYFA: SEPET ---------- */
 function sayfaSepet() {
   if (!sepet.length) {
-    ana.innerHTML = `<section class="dar-sayfa sayfa bos"><span class="etiket">Sepet</span><h1>Sepet boş.</h1><p>Henüz hiçbir hazne yüklenmedi. Tek bir fişekle ya da yedi hazneli tamburla başla.</p><a class="dugme" href="#/">Seçime dön</a></section>`; return;
+    ana.innerHTML = `<section class="dar-sayfa sayfa bos"><span class="etiket">Sepet</span><h1>Sepet boş.</h1><p>Henüz hiçbir hazne yüklenmedi. Tek bir fişekle ya da yedi hazneli şarjörle başla.</p><a class="dugme" href="#/">Seçime dön</a></section>`; return;
   }
   const ara = sepet.reduce((a, s) => a + s.fiyat * s.adet, 0);
   const ek = JSON.parse(localStorage.getItem("oi_ek") || "{}");
@@ -536,7 +536,7 @@ async function sayfaIcerik(id) {
   catch (e) { $("#ic").innerHTML = `<p>Bu sayfa yerel sunucu gerektirir. <code>Oi_Site_Baslat.cmd</code> ile açın.</p>`; }
 }
 function sayfa404() {
-  ana.innerHTML = `<section class="dar-sayfa sayfa bos"><span class="etiket">404</span><h1>Bu hazne boş.</h1><p>Aradığın sayfa burada değil. Ana sayfaya dön, tamburu baştan yükle.</p><a class="dugme" href="#/">Ana sayfa</a></section>`;
+  ana.innerHTML = `<section class="dar-sayfa sayfa bos"><span class="etiket">404</span><h1>Bu hazne boş.</h1><p>Aradığın sayfa burada değil. Ana sayfaya dön, şarjörü baştan yükle.</p><a class="dugme" href="#/">Ana sayfa</a></section>`;
 }
 
 /* ---------- yönlendirici ---------- */
@@ -548,7 +548,7 @@ function yonlendir() {
   $("#ust-nav").classList.remove("acik"); $("#menu-dugme").setAttribute("aria-expanded", "false");
   ({ "": sayfaSecim, tekli: () => sayfaTekli(p[1]), tamdolu: sayfaTamDolu, tambur: sayfaTambur, koleksiyon: sayfaKoleksiyon, sepet: sayfaSepet, odeme: sayfaOdeme, onay: () => sayfaOnay(p[1]), sayfa: () => sayfaIcerik(p[1]) }[p[0]] || sayfa404)();
   $$(".ust-nav a").forEach(a => a.classList.toggle("aktif", a.dataset.nav === p[0] || (p[0] === "sayfa" && a.dataset.nav === p[1])));
-  const baslik = { "": "Oi · Erkek boxer", tekli: "Tekli · Oi", tamdolu: "Tam Dolu 7'li · Oi", tambur: "Kendi Tamburun · Oi", koleksiyon: "Koleksiyon · Oi", sepet: "Sepet · Oi", odeme: "Ödeme · Oi" }[p[0]];
+  const baslik = { "": "Oi · Erkek boxer", tekli: "Tekli · Oi", tamdolu: "Tam Dolu 7'li · Oi", tambur: "Kendi Şarjörün · Oi", koleksiyon: "Koleksiyon · Oi", sepet: "Sepet · Oi", odeme: "Ödeme · Oi" }[p[0]];
   document.title = baslik || (V.icerik[p[1]] ? V.icerik[p[1]].baslik + " · Oi" : "Oi");
   scrollTo(0, 0);
 }
