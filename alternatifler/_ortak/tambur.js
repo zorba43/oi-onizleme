@@ -7,13 +7,13 @@
 (function () {
   const S = window.OiSepet, V = S.V, R = V.renkler, K = S.KOMBI;
   const AZ = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // taban: gerçek dolu kutu fotoğrafı, hazneler boşaltılmış (02_Gorseller/_kutu_foto_tambur.py). Geometri o scriptin çıktısı.
-  const FOTO = { dis: 48.75, hz: [{ x: .5042, y: .1948, r: .1484 }, { x: .7594, y: .3385, r: .1495 }, { x: .7604, y: .6438, r: .1548 }, { x: .4969, y: .8021, r: .1495 }, { x: .2385, y: .6396, r: .1495 }, { x: .2427, y: .3354, r: .1473 }, { x: .499, y: .4896, r: .1548 }] };
+  // taban: tepeden boş kutu fotoğrafı (02_Gorseller/v4/ozel.py bos). Geometri o fotoğraftan ölçüldü.
+  const FOTO = { dis: 49.2, hz: [{ x: 0.5, y: 0.1868, r: .1495 }, { x: 0.7752, y: 0.343, r: .1495 }, { x: 0.7752, y: 0.6571, r: .1495 }, { x: 0.5, y: 0.8122, r: .1495 }, { x: 0.2248, y: 0.6571, r: .1495 }, { x: 0.2248, y: 0.343, r: .1495 }, { x: 0.5, y: 0.499, r: .1495 }] };
   const SIRA = [2, 3, 4, 5, 6, 7, 1];
   const GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
   const rulo = g => S.yol(`img/rulo/${R[g].dosya}_ust_1x.webp`);
   // hazne içi görünüm: aynı kutu fotoğrafından kesilmiş katlı rulo, bel bandında düz baskı Oi logosu
-  const kesit = g => S.yol(`img/rulo/${R[g].dosya}_kutu.webp`);
+  const kesit = g => S.yol(`img/rulo/${R[g].dosya}_kutu.webp?v=8`);
 
   const css = `
 .oi-t{position:relative;aspect-ratio:1;width:100%;user-select:none}
@@ -26,7 +26,6 @@
 .oi-t .oi-ic.yukl::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%) 0 0/250% 100%;animation:oiYuk 1.1s linear infinite}
 @keyframes oiYuk{to{background-position:-250% 0}}
 .oi-t .oi-ic img.yeni{animation:oiYerles .6s cubic-bezier(.2,.8,.2,1)}
-.oi-t .oi-ic img.acik{filter:sepia(.18) brightness(.86)}
 @keyframes oiYerles{0%{translate:0 -14%;scale:1.16;opacity:0;filter:brightness(1.25) drop-shadow(0 18px 14px rgba(0,0,0,.5))}55%{opacity:1}100%{translate:0 0;scale:1}}
 .oi-t .oi-bos{position:absolute;inset:28%;border-radius:50%;border:1px dashed rgba(237,232,223,.3);display:grid;place-items:center;font:500 .85rem/1 system-ui;color:rgba(237,232,223,.55);transition:transform .9s cubic-bezier(.2,0,0,1)}
 .oi-t .oi-hz.sec::after{content:"";position:absolute;inset:-7%;border-radius:50%;border:2px solid #C9A24A;animation:oiNabiz 1.6s ease-in-out infinite}
@@ -39,7 +38,7 @@
   function kur(kok, ops = {}) {
     const tag = ops.duzenle ? "button" : "span";
     kok.classList.add("oi-t");
-    kok.innerHTML = `${ops.ok === false ? "" : '<span class="oi-ok" aria-hidden="true"></span>'}<div class="oi-don"><img src="${S.yol("img/tambur/foto_bos_1x.webp")}" srcset="${S.yol("img/tambur/foto_bos_1x.webp")} 800w, ${S.yol("img/tambur/foto_bos.webp")} 1400w" sizes="(max-width:700px) 90vw, 46vw" alt="" loading="lazy" draggable="false">${FOTO.hz.map((h, i) => `<${tag} ${tag === "button" ? 'type="button"' : ""} class="oi-hz" data-i="${i}" style="left:${h.x * 100}%;top:${h.y * 100}%;width:${h.r * 200}%"><span class="oi-ic"></span></${tag}>`).join("")}</div>`;
+    kok.innerHTML = `${ops.ok === false ? "" : '<span class="oi-ok" aria-hidden="true"></span>'}<div class="oi-don"><img src="${S.yol("img/tambur/foto_bos_1x.webp?v=8")}" srcset="${S.yol("img/tambur/foto_bos_1x.webp?v=8")} 800w, ${S.yol("img/tambur/foto_bos.webp?v=8")} 1400w" sizes="(max-width:700px) 90vw, 46vw" alt="" loading="lazy" draggable="false">${FOTO.hz.map((h, i) => `<${tag} ${tag === "button" ? 'type="button"' : ""} class="oi-hz" data-i="${i}" style="left:${h.x * 100}%;top:${h.y * 100}%;width:${h.r * 200}%"><span class="oi-ic"></span></${tag}>`).join("")}</div>`;
     const don = kok.querySelector(".oi-don"), hz = [...kok.querySelectorAll(".oi-hz")];
     let aci = 0;
     if (ops.duzenle) kok.addEventListener("click", e => { const h = e.target.closest(".oi-hz"); if (h && ops.secince) ops.secince(+h.dataset.i); });
@@ -51,11 +50,12 @@
         if (h._s !== s) {
           const ilk = h._s === undefined; h._s = s;
           // kesitler gerçek kutudaki ışık yönünü taşır; tamburla birlikte döner
-          ic.innerHTML = s ? `<img class="${ilk ? "" : "yeni"}${K[s].govde === "FLD" ? " acik" : ""}" src="${kesit(K[s].govde)}" alt="" loading="lazy" draggable="false">` : `<span class="oi-bos" style="transform:rotate(${-aci}deg)">${i + 1}</span>`;
+          ic.innerHTML = s ? `<img class="${ilk ? "" : "yeni"}" src="${kesit(K[s].govde)}" alt="" loading="lazy" draggable="false">` : `<span class="oi-bos" style="transform:rotate(${-aci}deg)">${i + 1}</span>`;
           // O06: görsel gelene kadar hazne rengiyle dolu ve parlayarak yüklenir (boş hazneden ayrı); gelmezse renk kalır
           ic.style.background = s ? R[K[s].govde].hex : ""; ic.classList.remove("yukl");
           const yi = ic.querySelector("img");
-          if (yi && !(yi.complete && yi.naturalWidth)) { ic.classList.add("yukl"); yi.onload = () => ic.classList.remove("yukl"); yi.onerror = () => { ic.classList.remove("yukl"); yi.remove(); }; }
+          if (yi && yi.complete && yi.naturalWidth) ic.style.background = "";
+          else if (yi) { ic.classList.add("yukl"); yi.onload = () => { ic.classList.remove("yukl"); ic.style.background = ""; }; yi.onerror = () => { ic.classList.remove("yukl"); yi.remove(); }; }
         }
         const b = ic.querySelector(".oi-bos"); if (b) b.style.transform = `rotate(${-aci}deg)`;
         // rulolar tamburla döner ama logo hep dik okunur (ters dönmüş logo görünmesin)
