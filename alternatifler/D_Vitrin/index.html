@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oi · D · Vitrin (önizleme)</title>
-<link rel="preload" as="image" href="../../site/img/model/OI-02-GCE-GCE.webp?v=6" fetchpriority="high">
+<link rel="preload" as="image" href="../../site/img/model/OI-02-GCE-GCE.webp?v=7" fetchpriority="high">
 <link rel="icon" href="../../site/img/logo/Oi_logo_pirinc.svg">
 <style>
 @font-face{font-family:A;src:url(../../site/font/Archivo-VF.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -585,7 +585,7 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
       <div class="ek"><span class="fiyat-k"><span class="fiyat" data-fiyat="TEKLI"></span><small id="t-ozet"></small></span><button type="button" class="btn dolu" data-ekle="tekli">Sepete ekle</button></div>
       <p class="uyari" role="alert" data-uyari="tekli"></p>
       <div class="tup">
-        <button type="button" class="tup-g" id="tup-ac" aria-label="Kapalı Fişek tüpü büyük göster"><img src="../../site/img/fisek/fisek_kapali_1x.webp?v=6" alt="" loading="lazy"></button>
+        <button type="button" class="tup-g" id="tup-ac" aria-label="Kapalı Fişek tüpü büyük göster"><img src="../../site/img/fisek/fisek_kapali_1x.webp?v=7" alt="" loading="lazy"></button>
         <div><b>Her tekli, kendi Fişek tüpünde.</b><p>Siyah tüp, fırçalanmış pirinç kapak, kapakta kabartma logo. İçinde lacivert karton şeritli rulo. Boşalınca çorap ya da kol düğmesi kutusu olur.</p><button type="button" class="tup-l" id="tup-ic">Tüpün içini gör</button></div>
       </div>
     </div>
@@ -681,7 +681,7 @@ const S = OiSepet, V = S.V, R = V.renkler, K = S.KOMBI, T = OiTambur, yol = S.yo
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const AZ = T.AZ, Q = new URLSearchParams(location.search), B = V.bedenler;
 const KOMBILER = V.kombinasyonlar;
-const SF = p => p.replace("img/urun/", "img/urun/seffaf/") + "?v=6", MK = p => p.replace("img/urun/", "img/model/") + "?v=6"; // v3: Codex model fotoğrafları (eski önbellek görünmesin) // fonu kaldırılmış ürün
+const SF = p => p.replace("img/urun/", "img/urun/seffaf/") + "?v=7", MK = p => p.replace("img/urun/", "img/model/") + "?v=7"; // v3: Codex model fotoğrafları (eski önbellek görünmesin) // fonu kaldırılmış ürün
 const SIRA = ["GCE","BRT","KRS","DMN","KBL","ATS","KND","FLD"].filter(g => KOMBILER.some(k => k.govde === g));
 const GOVDE = SIRA;
 const SATIR = { GCE:"Markanın kendi rengi. Gece mavisi, sessiz ve derin.", BRT:"Barut. Her şeyin altına giyilen siyah.", KRS:"Kurşun. Siyaha en yakın gri, daha yumuşak.", DMN:"Duman melanj. Hafif, açık, gündelik.", KBL:"Kobalt. Şarjörün canlı yüzü.", ATS:"Ateş. Hafta sonu için bir kırmızı.", KND:"Kahverengi. Sıcak, toprak bir koyu ton.", FLD:"Fildişi. Işığı toplayan açık ton." };
@@ -695,7 +695,7 @@ $$("[data-tane]").forEach(x => { const k = x.dataset.tane, f = tekliFark(k); x.t
     ["tekli", "kutu/06_tekli_acik_k", "Tekli", "Gövdeyi ve bel lastiğini seç. Fişek tüpte.", "TEKLI", "tek boxer", "", "Tekli seç"],
     ["tamdolu", "kutu/03_7li_ustten_k", "Tam Dolu 7'li", "Yedi boxer. Renkleri biz seçtik.", "SET7", taneYaz("SET7"), f > 0 ? `Yedi tekliden ${fmt(f)} az` : "", "Setlere bak"],
     ["ozel", "tambur/foto_bos_1x", "Kendi Şarjörün", "Yedi boxer. Her rengini sen seç.", "CUSTOM7", taneYaz("CUSTOM7"), oz > 0 ? `${fmt(oz)} farkla renkler senin` : "", "Tasarlamaya başla"]
-  ].map(([id, g, ad, ac, k, bir, fark, git]) => `<a class="yol" href="#${id}"><img src="${yol(`img/${g}.webp?v=6`)}" alt="" width="400" height="400" loading="lazy" decoding="async"><span><span class="y-ad">${ad}</span><span class="y-ac">${ac}</span><span class="y-f"><span class="fiyat">${fmt(FY[k])}</span><small>${bir}</small></span>${fark ? `<span class="y-fark">${fark}</span>` : ""}<span class="y-git">${git}</span></span></a>`).join(""); }
+  ].map(([id, g, ad, ac, k, bir, fark, git]) => `<a class="yol" href="#${id}"><img src="${yol(`img/${g}.webp?v=7`)}" alt="" width="400" height="400" loading="lazy" decoding="async"><span><span class="y-ad">${ad}</span><span class="y-ac">${ac}</span><span class="y-f"><span class="fiyat">${fmt(FY[k])}</span><small>${bir}</small></span>${fark ? `<span class="y-fark">${fark}</span>` : ""}<span class="y-git">${git}</span></span></a>`).join(""); }
 // O01: ürün bilgisi tek kaynaktan (veri.js model.kumas); "taslak" notu orada kesinleşince kendiliğinden kalkar
 const [KUMAS, KUMAS_NOT] = V.model.kumas.replace(/\)$/, "").split(" ("), TS = V.teslimat || {};
 const BILGI = { tekli: "1 KOVAN boxer, siyah Fişek tüp, pirinç kapak. Boxer lacivert karton şeride sarılı gelir.", tamdolu: "7 KOVAN boxer, lacivert şarjör kutu. Yedi hazne, her günde bir rulo.", ozel: "Seçtiğin 7 KOVAN boxer, lacivert şarjör kutu. Her boxer kendi gününün haznesinde." };
@@ -1096,7 +1096,7 @@ const ZEMIN_T = { ...ZEMIN, DMN: "#D6DCE2", FLD: "#E4D9C6", KMK: "#E4D9C6" };
 var tSku = secili.GCE, tYakin = false; let tGor = 0; // tYakin: galeri görselleri bölüm yaklaşınca yüklenir
 const tImg = $("#t-img"), tSahne = $("#t-sahne"), tGb = $$(".gorunum button", tSahne);
 const MV = (s, ek) => yol(MK(K[s].img).replace(".webp", ek + ".webp"));
-const tKaynak = (s, g) => g === 5 ? MV(s, "_yan") : g === 6 ? MV(s, "_arka") : g === 7 ? MV(s, "_bel") : g === 8 ? yol(`img/model/${K[s].govde}_kumas.webp?v=6`) : g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp?v=6`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp?v=6`) : g === 3 ? yol("img/fisek/fisek_kapali.webp?v=6") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
+const tKaynak = (s, g) => g === 5 ? MV(s, "_yan") : g === 6 ? MV(s, "_arka") : g === 7 ? MV(s, "_bel") : g === 8 ? yol(`img/model/${K[s].govde}_kumas.webp?v=7`) : g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp?v=7`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp?v=7`) : g === 3 ? yol("img/fisek/fisek_kapali.webp?v=7") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
 let tNo = 0;
 function tGoster(ox, oy) {
   if (!tYakin) return;
@@ -1116,7 +1116,7 @@ function tGoster(ox, oy) {
   }
   tImg.alt = tGor === 5 ? `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}, yandan` : tGor === 6 ? `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}, arkadan` : tGor === 7 ? `${S.kombiAd(tSku)}, bel lastiği yakın çekim` : tGor === 8 ? `${R[K[tSku].govde].ad} kumaş yakın çekim` : tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}`;
   const kk = (n, a) => { const m = $("img", tGb[n]); if (m.getAttribute("src") !== a) m.src = a; }; // aynı adresi yeniden atamak yüklemeyi yarıda kesiyordu
-  kk(0, yol(SF(K[tSku].img_k))); kk(1, tKaynak(tSku, 1)); kk(2, tKaynak(tSku, 2)); kk(3, yol("img/fisek/fisek_kapali_1x.webp?v=6")); kk(4, yol(MK(K[tSku].img_k))); kk(5, MV(tSku, "_yan_k")); kk(6, MV(tSku, "_arka_k")); kk(7, MV(tSku, "_bel_k")); kk(8, yol(`img/model/${K[tSku].govde}_kumas_k.webp?v=6`));
+  kk(0, yol(SF(K[tSku].img_k))); kk(1, tKaynak(tSku, 1)); kk(2, tKaynak(tSku, 2)); kk(3, yol("img/fisek/fisek_kapali_1x.webp?v=7")); kk(4, yol(MK(K[tSku].img_k))); kk(5, MV(tSku, "_yan_k")); kk(6, MV(tSku, "_arka_k")); kk(7, MV(tSku, "_bel_k")); kk(8, yol(`img/model/${K[tSku].govde}_kumas_k.webp?v=7`));
 }
 tGb.forEach((b, i) => b.onclick = () => { tGor = i; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); tGoster(10, 90); });
 // fotoğrafa dokun: tam ekran büyüt (galeri düğmeleri hariç)
@@ -1278,8 +1278,8 @@ rafCiz(false);
 
 /* ---------- kutu ---------- */
 const KUTU = [["02_7li_acik","Açık şarjör kutu, yedi rulo. Kapağın içinde slogan."],["07_aile","Şarjör kutu ve tekli Fişek tüp yan yana."],["01_7li_kapali","Kapalı şarjör. Kapakta pirinç kabartma Oi logosu."],["03_7li_ustten","Üstten: yedi hazne, her gün için bir rulo."],["04_7li_yandan","Yandan: lacivert şarjör gövdesi."],["06_tekli_acik","Açık Fişek tüp: rulo lacivert karton şeritte."],["05_tekli_kapali","Kapalı Fişek tüp, fırçalanmış pirinç kapak."]];
-$("#k-buyuk").innerHTML = KUTU.map((k, i) => `<img ${i ? "data-" : ""}src="${yol(`img/kutu/${k[0]}.webp?v=6`)}" alt="${k[1]}" loading="lazy" decoding="async" class="${i ? "" : "on"}">`).join("");
-$("#k-kucuk").innerHTML = KUTU.map((k, i) => `<button type="button" aria-pressed="${!i}" aria-label="${k[1]}"><img src="${yol(`img/kutu/${k[0]}_k.webp?v=6`)}" alt="" loading="lazy"></button>`).join("");
+$("#k-buyuk").innerHTML = KUTU.map((k, i) => `<img ${i ? "data-" : ""}src="${yol(`img/kutu/${k[0]}.webp?v=7`)}" alt="${k[1]}" loading="lazy" decoding="async" class="${i ? "" : "on"}">`).join("");
+$("#k-kucuk").innerHTML = KUTU.map((k, i) => `<button type="button" aria-pressed="${!i}" aria-label="${k[1]}"><img src="${yol(`img/kutu/${k[0]}_k.webp?v=7`)}" alt="" loading="lazy"></button>`).join("");
 $("#k-kucuk").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const n = $$("#k-kucuk button").indexOf(b);
   $$("#k-kucuk button").forEach((x, j) => x.setAttribute("aria-pressed", j === n)); $$("#k-buyuk img").forEach((x, j) => { if (j === n && x.dataset.src) { x.src = x.dataset.src; delete x.dataset.src; } x.classList.toggle("on", j === n); }); $("#k-alt").textContent = KUTU[n][1]; });
 $("#k-alt").textContent = KUTU[0][1];
