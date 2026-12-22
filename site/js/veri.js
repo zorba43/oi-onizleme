@@ -514,14 +514,14 @@ window.OI_VERI = {
   {
    "id": "YEDIGUN",
    "ad": "Yedi Gün",
-   "satir": "Paletin tamamı. Her gün başka renk.",
+   "satir": "Yedi ayrı renk. Her gün başka.",
    "hazneler": [
     "OI-02-BRT-BRT",
     "OI-02-KRS-KRS",
     "OI-02-DMN-DMN",
     "OI-02-GCE-GCE",
     "OI-02-ATS-ATS",
-    "OI-02-KRS-KBL",
+    "OI-02-KND-KND",
     "OI-02-KBL-KBL"
    ]
   },
