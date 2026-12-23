@@ -33,22 +33,23 @@
     const g = V.renkler[k.govde].ad, b = V.renkler[k.bel].ad;
     return k.govde === k.bel ? g : `${g} gövde, ${b} bel`;
   }
+  const isim = sku => { const k = KOMBI[sku]; return k ? V.renkler[k.govde].isim : sku; }; // ürün adı: her gövde renginin kendi adı var
   const fmt = n => n.toLocaleString("tr-TR") + " TL";
 
   window.OiSepet = {
-    V, KOMBI, kombiAd, fmt, sayi, toplam, oku, adet, sil, geriKoy, SINIR,
+    V, KOMBI, kombiAd, isim, fmt, sayi, toplam, oku, adet, sil, geriKoy, SINIR,
     beden: oge => String(oge.anahtar || "").split("|").pop(),
     yol: p => KOK + p,
     dinle: f => { dinleyiciler.push(f); f(sayi()); },
     sepeteGit: () => { location.href = KOK + "index.html#/sepet"; },
     sayfaUrl: id => KOK + "index.html#/sayfa/" + id,
     tekli(sku, beden) {
-      return ekle({ anahtar: `T|${sku}|${beden}`, tip: "TEKLI", ad: "Tekli · KOVAN", detay: `${kombiAd(sku)} · ${beden} · Fişek tüp`,
+      return ekle({ anahtar: `T|${sku}|${beden}`, tip: "TEKLI", ad: `Tekli · ${isim(sku)}`, detay: `${kombiAd(sku)} · ${beden} · Fişek tüp`,
         sku: `${sku}-${beden}`, fiyat: V.fiyat.TEKLI, img: KOMBI[sku].img_k });
     },
     set(setId, beden) {
       const st = V.setler.find(x => x.id === setId);
-      return ekle({ anahtar: `S|${st.id}|${beden}`, tip: "SET7", ad: `Tam Dolu 7'li · ${st.ad}`, detay: `7 × KOVAN · ${beden} · şarjör kutu`,
+      return ekle({ anahtar: `S|${st.id}|${beden}`, tip: "SET7", ad: `Tam Dolu 7'li · ${st.ad}`, detay: `7 boxer · ${beden} · şarjör kutu`,
         sku: `OI7S-${st.id}-${beden}`, fiyat: V.fiyat.SET7, img: "img/kutu/03_7li_ustten.webp", hazneler: st.hazneler });
     },
     ozel(skus, beden, eskiAnahtar) {
@@ -63,7 +64,7 @@
   };
   function ozelOge(skus, beden) {
       const kod = "OI7C-" + beden + "-" + skus.map(s => s.slice(6).replace("-", "")).join("").slice(0, 10); // ana siteyle aynı kod
-      return { anahtar: "C|" + skus.join("|") + "|" + beden, tip: "CUSTOM7", ad: "Kendi Şarjörün", detay: `7 × KOVAN · ${beden} · ${skus.map(kombiAd).join(", ")}`,
+      return { anahtar: "C|" + skus.join("|") + "|" + beden, tip: "CUSTOM7", ad: "Kendi Şarjörün", detay: `7 boxer · ${beden} · ${skus.map(kombiAd).join(", ")}`,
         sku: kod, fiyat: V.fiyat.CUSTOM7, img: "img/tambur/kapali_ust_1x.webp", hazneler: skus };
   }
   addEventListener("storage", e => { if (e.key === ANAHTAR || e.key === null) dinleyiciler.forEach(f => f(sayi())); });

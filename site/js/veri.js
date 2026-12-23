@@ -11,42 +11,50 @@ window.OI_VERI = {
   "BRT": {
    "ad": "Barut",
    "hex": "#151515",
-   "dosya": "barut"
+   "dosya": "barut",
+   "isim": "GÖLGE"
   },
   "KRS": {
    "ad": "Kurşun",
    "hex": "#3B3E44",
-   "dosya": "kursun"
+   "dosya": "kursun",
+   "isim": "ZIRH"
   },
   "DMN": {
    "ad": "Duman",
    "hex": "#9DA1A6",
-   "dosya": "duman"
+   "dosya": "duman",
+   "isim": "SİS"
   },
   "GCE": {
    "ad": "Gece",
    "hex": "#0E1A2B",
-   "dosya": "gece"
+   "dosya": "gece",
+   "isim": "NÖBET"
   },
   "KBL": {
    "ad": "Kobalt",
    "hex": "#2B50B0",
-   "dosya": "kobalt"
+   "dosya": "kobalt",
+   "isim": "ÇELİK"
   },
   "ATS": {
    "ad": "Ateş",
    "hex": "#9B1C24",
-   "dosya": "ates"
+   "dosya": "ates",
+   "isim": "KOR"
   },
   "KND": {
    "ad": "Kahverengi",
    "hex": "#5A3626",
-   "dosya": "kahverengi"
+   "dosya": "kahverengi",
+   "isim": "MEŞE"
   },
   "FLD": {
    "ad": "Fildişi",
    "hex": "#F4EBD7",
-   "dosya": "fildisi"
+   "dosya": "fildisi",
+   "isim": "ŞAFAK"
   },
   "DVT": {
    "ad": "Devetüyü",
@@ -566,6 +574,8 @@ window.OI_VERI = {
     const y = s.filter(x => { const p = String(x.anahtar || "").split("|");
       if (p[0] === "S") { const st = V.setler.find(z => z.id === p[1]); if (st) x.hazneler = st.hazneler; return !!st; }
       return p[0] === "T" ? var_.has(p[1]) : p[0] === "C" ? p.slice(1, -1).every(z => var_.has(z)) : true; });
+    y.forEach(x => { const p = String(x.anahtar || "").split("|"); // eski satırlardaki KOVAN yazısı renk adına döner
+      if (p[0] === "T") x.ad = "Tekli · " + V.renkler[p[1].slice(6, 9)].isim; else if (x.detay) x.detay = x.detay.replace("7 × KOVAN", "7 boxer"); });
     V.sepettenKalkan = s.length - y.length; localStorage.setItem("oi_sepet", JSON.stringify(y));
   } catch (e) {}
 })(window.OI_VERI);

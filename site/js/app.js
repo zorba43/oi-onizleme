@@ -160,11 +160,11 @@ function sayfaSecim() {
   <section class="serit ters">
     <div class="serit-metin">
       <span class="etiket">Koleksiyon 2027</span>
-      <h2>Bir model.<br>Otuz bel.</h2>
-      <p>KOVAN trunk, altı gövde rengi ve beş bel rengiyle. Tek ton, sessiz kontrast ya da Ateş ve Kobalt vurgusu. Logo belde, düz baskı.</p>
+      <h2>Sekiz renk.<br>Sekiz isim.</h2>
+      <p>Sekiz gövde rengi, her birinin kendi adı ve üç bel lastiği var. Tek ton, sessiz kontrast ya da Ateş ve Kobalt vurgusu. Logo belde, düz baskı.</p>
       <a class="metin-link" href="#/koleksiyon">Koleksiyonu gör →</a>
     </div>
-    <img src="img/urun/OI-02-GCE-DVT.webp" alt="Gece gövde, Devetüyü bel KOVAN boxer" loading="lazy" style="background:#f4f1ec">
+    <img src="img/urun/OI-02-GCE-DVT.webp" alt="Gece gövde, Devetüyü bel NÖBET boxer" loading="lazy" style="background:#f4f1ec">
   </section>
   <section class="serit">
     <div class="serit-metin">
@@ -205,7 +205,7 @@ function sayfaTekli(skuParam) {
       <span class="sahne-not">Ø79,6 × 102 mm · pirinç kapak</span>
     </div>
     <div class="panel">
-      <div><span class="etiket">OI-02 · Trunk</span><h1>KOVAN</h1><p class="panel-alt">${V.model.satir} Tek boxer, pirinç kapaklı Fişek tüpte gelir. Tüp sonra çorap ya da kol düğmesi kutusu olur.</p></div>
+      <div><span class="etiket">OI-02 · Trunk</span><h1 id="t-isim"></h1><p class="panel-alt">${V.model.satir} Tek boxer, pirinç kapaklı Fişek tüpte gelir. Tüp sonra çorap ya da kol düğmesi kutusu olur.</p></div>
       <div class="grup"><h3>Gövde <span id="t-govde"></span></h3><div class="renkler" id="t-govdeler"></div></div>
       <div class="grup"><h3>Bel <span id="t-bel"></span></h3><div class="renkler" id="t-beller"></div><p class="yakinda" id="t-yakinda" hidden>Testten sonra</p></div>
       <div class="grup"><h3>Beden <a href="#/sayfa/beden" style="color:var(--sis);font-size:.8rem;letter-spacing:.08em;text-transform:none">Beden rehberi</a></h3><div class="secenekler" id="t-bedenler">${bedenDugmeleri(null)}</div></div>
@@ -223,7 +223,7 @@ function sayfaTekli(skuParam) {
     const beller = V.kombinasyonlar.filter(x => x.govde === d.govde);
     $("#t-beller").innerHTML = beller.map(x => `<button class="renk bel" style="background:${R(x.bel).hex}" data-b="${x.bel}" aria-pressed="${x.bel === d.bel}" ${x.kosullu ? "disabled" : ""} aria-label="Bel ${R(x.bel).ad}${x.kosullu ? ", yakında" : ""}" title="${R(x.bel).ad}${x.kosullu ? " · yakında" : ""}"></button>`).join("");
     $("#t-yakinda").hidden = !beller.some(x => x.kosullu);
-    $("#t-govde").textContent = R(d.govde).ad; $("#t-bel").textContent = R(d.bel).ad;
+    $("#t-isim").textContent = R(d.govde).isim; $("#t-govde").textContent = R(d.govde).ad; $("#t-bel").textContent = R(d.bel).ad;
     $("#t-renk").textContent = kombiAd(k);
     $("#t-sku").textContent = `${k.sku} · ${kombiAd(k)}`;
     $("#t-foto img").src = k.img_k;
@@ -243,7 +243,7 @@ function sayfaTekli(skuParam) {
   $("#t-foto").addEventListener("click", () => { const k = KOMBI[`OI-02-${d.govde}-${d.bel}`]; isik(k.img, kombiAd(k)); });
   $("#t-ekle").addEventListener("click", () => {
     const k = KOMBI[`OI-02-${d.govde}-${d.bel}`];
-    sepeteEkle({ anahtar: `T|${k.sku}|${d.beden}`, tip: "TEKLI", ad: "Tekli · KOVAN", detay: `${kombiAd(k)} · ${d.beden} · Fişek tüp`, sku: `${k.sku}-${d.beden}`, fiyat: V.fiyat.TEKLI, img: k.img_k });
+    sepeteEkle({ anahtar: `T|${k.sku}|${d.beden}`, tip: "TEKLI", ad: `Tekli · ${V.renkler[k.govde].isim}`, detay: `${kombiAd(k)} · ${d.beden} · Fişek tüp`, sku: `${k.sku}-${d.beden}`, fiyat: V.fiyat.TEKLI, img: k.img_k });
   });
   ciz();
 }
@@ -276,7 +276,7 @@ function sayfaTamDolu() {
   <section class="urun sayfa">
     <div class="sahne"><div class="sahne-ust"><span>Tam Dolu 7'li</span><span id="d-ad"></span></div>${tamburHTML()}<span class="sahne-not">Ø247 × 104 mm · lacivert şarjör kutu</span></div>
     <div class="panel">
-      <div><span class="etiket">Yedi hazne · hazır dizilim</span><h1>Tam Dolu 7'li</h1><p class="panel-alt">Dizilimi ve bedenini seç. Yedi KOVAN, lacivert şarjör kutuda yüklü gelir. Kutu çekmecede düzenleyici olarak kalır.</p></div>
+      <div><span class="etiket">Yedi hazne · hazır dizilim</span><h1>Tam Dolu 7'li</h1><p class="panel-alt">Dizilimi ve bedenini seç. Yedi boxer, lacivert şarjör kutuda yüklü gelir. Kutu çekmecede düzenleyici olarak kalır.</p></div>
       <div class="grup"><h3>Dizilim <span>Kararsızsan Çekirdek.</span></h3><div class="dizilimler" id="d-liste">
         ${V.setler.map(s => `<button class="dizilim" type="button" data-set="${s.id}" aria-pressed="false">${miniTambur(hazneSkuDizisi(setHazneleri(s)))}<span><b>${s.ad}</b><span>${s.satir}</span></span></button>`).join("")}
       </div></div>
@@ -300,7 +300,7 @@ function sayfaTamDolu() {
     if (bd) { d.beden = bd.dataset.beden; $$("#d-bedenler [data-beden]").forEach(x => x.setAttribute("aria-pressed", x === bd)); dugme(); tik(250); }
   });
   $("#tambur-don").addEventListener("click", e => { const h = e.target.closest(".hazne"); if (!h) return; const k = KOMBI[setHazneleri(d.set)[+h.dataset.no]]; if (k) isik(k.img, kombiAd(k)); });
-  $("#d-ekle").addEventListener("click", () => sepeteEkle({ anahtar: `S|${d.set.id}|${d.beden}`, tip: "SET7", ad: `Tam Dolu 7'li · ${d.set.ad}`, detay: `7 × KOVAN · ${d.beden} · şarjör kutu`, sku: `OI7S-${d.set.id}-${d.beden}`, fiyat: V.fiyat.SET7, img: "img/tambur/dolu_ust_1x.webp", hazneler: d.set.hazneler }));
+  $("#d-ekle").addEventListener("click", () => sepeteEkle({ anahtar: `S|${d.set.id}|${d.beden}`, tip: "SET7", ad: `Tam Dolu 7'li · ${d.set.ad}`, detay: `7 boxer · ${d.beden} · şarjör kutu`, sku: `OI7S-${d.set.id}-${d.beden}`, fiyat: V.fiyat.SET7, img: "img/tambur/dolu_ust_1x.webp", hazneler: d.set.hazneler }));
   goster(); dugme();
 }
 
@@ -416,7 +416,7 @@ function sayfaTambur() {
     await bekle(1100); tik(900);
     const skus = SIRA.map(n => d.m[n]);
     const kod = "OI7C-" + d.beden + "-" + skus.map(s => s.slice(6).replace("-", "")).join("").slice(0, 10);
-    sepeteEkle({ anahtar: "C|" + skus.join("|") + "|" + d.beden, tip: "CUSTOM7", ad: "Kendi Şarjörün", detay: `7 × KOVAN · ${d.beden} · ${skus.map(s => kombiAd(KOMBI[s])).join(", ")}`, sku: kod, fiyat: V.fiyat.CUSTOM7, img: "img/tambur/kapali_ust_1x.webp", hazneler: skus });
+    sepeteEkle({ anahtar: "C|" + skus.join("|") + "|" + d.beden, tip: "CUSTOM7", ad: "Kendi Şarjörün", detay: `7 boxer · ${d.beden} · ${skus.map(s => kombiAd(KOMBI[s])).join(", ")}`, sku: kod, fiyat: V.fiyat.CUSTOM7, img: "img/tambur/kapali_ust_1x.webp", hazneler: skus });
     $("#k-durum").textContent = "Şarjör kapandı. Sepette seni bekliyor.";
   });
   dondur(); ciz();
@@ -425,11 +425,11 @@ function sayfaTambur() {
 /* ---------- SAYFA: KOLEKSİYON ---------- */
 function sayfaKoleksiyon() {
   ana.innerHTML = `<section class="bolum sayfa">
-    <div class="bolum-bas"><div><span class="etiket">Koleksiyon 2027 · OI-02 KOVAN</span><h1>Otuz bel.<br>Dört seri.</h1></div><p class="secim-alt">Altı gövde rengi, beş bel rengi. Her ürün tekli Fişek tüpte ya da şarjör kutunun bir haznesinde.</p></div>
+    <div class="bolum-bas"><div><span class="etiket">Koleksiyon 2027</span><h1>Sekiz renk.<br>Beş seri.</h1></div><p class="secim-alt">Sekiz gövde rengi, her renkte üç bel lastiği. Her ürün tekli Fişek tüpte ya da şarjör kutunun bir haznesinde.</p></div>
     ${Object.entries(V.koleksiyonlar).map(([kod, kol]) => {
       const ler = V.kombinasyonlar.filter(k => k.kol === kod);
       return `<div class="kol"><div class="kol-bas"><span class="etiket">${kod}</span><h2>${kol.ad}</h2><p>${kol.satir}</p><span class="etiket" style="color:var(--sis)">${ler.length} ürün</span></div>
-      <div class="izgara">${ler.map(k => `<a class="urun-kart" href="#/tekli/${k.sku}">${k.kosullu ? '<span class="rozet">Yakında</span>' : ""}<img src="${k.img_k}" alt="KOVAN ${kombiAd(k)}" loading="lazy"><div><span>${kombiAd(k)}</span><small>${k.kosullu ? "Yakında" : TL(V.fiyat.TEKLI)}</small></div></a>`).join("")}</div></div>`;
+      <div class="izgara">${ler.map(k => `<a class="urun-kart" href="#/tekli/${k.sku}">${k.kosullu ? '<span class="rozet">Yakında</span>' : ""}<img src="${k.img_k}" alt="${V.renkler[k.govde].isim} ${kombiAd(k)}" loading="lazy"><div><span>${V.renkler[k.govde].isim} · ${kombiAd(k)}</span><small>${k.kosullu ? "Yakında" : TL(V.fiyat.TEKLI)}</small></div></a>`).join("")}</div></div>`;
     }).join("")}
   </section>`;
   $(".bolum", ana).addEventListener("click", e => { const a = e.target.closest(".urun-kart"); if (a && KOMBI[a.hash.split("/")[2]]?.kosullu) { e.preventDefault(); bildir("Bu bel rengi testten sonra satışa açılacak."); } });

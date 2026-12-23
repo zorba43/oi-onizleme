@@ -635,12 +635,12 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 </section>
 
 <div class="marka" id="marka">
-  <picture><source media="(max-width:760px)" srcset="../../site/img/marka/adam_dik.webp?v=8"><img src="../../site/img/marka/adam_genis.webp?v=8" width="1536" height="1024" alt="Gece renk KOVAN boxer giyen erkek" loading="lazy" decoding="async"></picture>
-  <div class="marka-y"><p>Ateş eden<br>erkekler için.</p><a href="#tekli" id="marka-git">Üzerindeki: KOVAN, Gece</a></div>
+  <picture><source media="(max-width:760px)" srcset="../../site/img/marka/adam_dik.webp?v=8"><img src="../../site/img/marka/adam_genis.webp?v=8" width="1536" height="1024" alt="Gece renk NÖBET boxer giyen erkek" loading="lazy" decoding="async"></picture>
+  <div class="marka-y"><p>Ateş eden<br>erkekler için.</p><a href="#tekli" id="marka-git">Üzerindeki: NÖBET, Gece</a></div>
 </div>
 
 <section class="bol" id="koleksiyon" style="background:var(--l)">
-  <div class="kol-ust"><h2>Koleksiyon</h2><p>KOVAN kısa paçalı boxer, beş seri. Bir ürüne tıkla, tekli seçimde açılsın.</p></div>
+  <div class="kol-ust"><h2>Koleksiyon</h2><p>Sekiz renk, sekiz isim, beş seri. Bir ürüne tıkla, tekli seçimde açılsın.</p></div>
   <div class="kol">
     <div class="seri-l" id="seri-l" role="group" aria-label="Seriler"></div>
     <div class="raf-k">
@@ -686,8 +686,8 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
 <aside class="cekmece" id="cekmece" role="dialog" aria-modal="true" aria-label="Sepet" aria-hidden="true"><button type="button" class="kapat" id="c-kapat" aria-label="Kapat">✕</button><div id="c-ic"></div></aside>
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"><span id="b-metin"></span><button type="button" id="b-sepet">Sepeti gör</button></div>
 
-<script src="../../site/js/veri.js?v=20261222d"></script>
-<script src="../_ortak/sepet.js?v=20261222d"></script>
+<script src="../../site/js/veri.js?v=20261223a"></script>
+<script src="../_ortak/sepet.js?v=20261223a"></script>
 <script src="../_ortak/tambur.js?v=20261222c"></script>
 <script>
 {
@@ -712,8 +712,8 @@ $$("[data-tane]").forEach(x => { const k = x.dataset.tane, f = tekliFark(k); x.t
   ].map(([id, g, ad, ac, k, bir, fark, git]) => `<a class="yol" href="#${id}"><img src="${yol(`img/${g}.webp?v=8`)}" alt="" width="400" height="400" loading="lazy" decoding="async"><span><span class="y-ad">${ad}</span><span class="y-ac">${ac}</span><span class="y-f"><span class="fiyat">${fmt(FY[k])}</span><small>${bir}</small></span>${fark ? `<span class="y-fark">${fark}</span>` : ""}<span class="y-git">${git}</span></span></a>`).join(""); }
 // O01: ürün bilgisi tek kaynaktan (veri.js model.kumas); "taslak" notu orada kesinleşince kendiliğinden kalkar
 const [KUMAS, KUMAS_NOT] = V.model.kumas.replace(/\)$/, "").split(" ("), TS = V.teslimat || {};
-const BILGI = { tekli: "1 KOVAN boxer, siyah Fişek tüp, pirinç kapak. Boxer lacivert karton şeride sarılı gelir.", tamdolu: "7 KOVAN boxer, lacivert şarjör kutu. Yedi hazne, her günde bir rulo.", ozel: "Seçtiğin 7 KOVAN boxer, lacivert şarjör kutu. Her boxer kendi gününün haznesinde." };
-Object.entries(BILGI).forEach(([id, kutu]) => $(`#${id} .sec [data-beden]`).insertAdjacentHTML("afterend", `<details class="bilgi"><summary>Kalıp, kumaş ve bakım</summary><dl><dt>Kalıp</dt><dd>KOVAN, kısa paçalı boxer. ${V.model.satir}</dd><dt>Kumaş</dt><dd>${KUMAS}</dd><dt>Bakım</dt><dd>30 °C hassas programda, ters çevirerek yıka. Ağartıcı ve yumuşatıcı kullanma, kurutma makinesine atma. <a href="${yol("index.html#/sayfa/bakim")}">Bakım talimatı</a></dd><dt>Kutuda</dt><dd>${kutu}</dd></dl>${KUMAS_NOT ? `<p class="onz">Önizleme notu: kumaş ve bakım bilgisi ${KUMAS_NOT}.</p>` : ""}</details>`));
+const BILGI = { tekli: "1 kısa paçalı boxer, siyah Fişek tüp, pirinç kapak. Boxer lacivert karton şeride sarılı gelir.", tamdolu: "7 kısa paçalı boxer, lacivert şarjör kutu. Yedi hazne, her günde bir rulo.", ozel: "Seçtiğin 7 boxer, lacivert şarjör kutu. Her boxer kendi gününün haznesinde." };
+Object.entries(BILGI).forEach(([id, kutu]) => $(`#${id} .sec [data-beden]`).insertAdjacentHTML("afterend", `<details class="bilgi"><summary>Kalıp, kumaş ve bakım</summary><dl><dt>Kalıp</dt><dd>Kısa paçalı boxer. ${V.model.satir}</dd><dt>Kumaş</dt><dd>${KUMAS}</dd><dt>Bakım</dt><dd>30 °C hassas programda, ters çevirerek yıka. Ağartıcı ve yumuşatıcı kullanma, kurutma makinesine atma. <a href="${yol("index.html#/sayfa/bakim")}">Bakım talimatı</a></dd><dt>Kutuda</dt><dd>${kutu}</dd></dl>${KUMAS_NOT ? `<p class="onz">Önizleme notu: kumaş ve bakım bilgisi ${KUMAS_NOT}.</p>` : ""}</details>`));
 $$(".ek").forEach(e => e.insertAdjacentHTML("afterend", `<p class="onz">${TS.onayli ? "" : "Önizleme notu, taslak koşul: "}mührü açılmamış ürün için iade süresi ${TS.iadeGun || 14} gün. <a href="${yol("index.html#/sayfa/iade")}">İade koşulları</a></p>`));
 const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const acikMi = g => lum(R[g].hex) > .28;
@@ -780,7 +780,7 @@ $("#paneller").innerHTML = SIRA.map((g, i) => {
     <div class="zemin"></div>
     <div class="yazi">
       <p class="imza">Yedi gün. Yedi seçim. Tek imza.</p>
-      <div class="urun-u"><h2>KOVAN<small>Kısa paçalı boxer</small></h2><span class="fiyat">${fmt(FY.TEKLI)}</span></div><p class="satir">${SATIR[g] || ""}</p>
+      <div class="urun-u"><h2>${r.isim}<small>Kısa paçalı boxer</small></h2><span class="fiyat">${fmt(FY.TEKLI)}</span></div><p class="satir">${SATIR[g] || ""}</p>
       <div class="bel-l ray-ad">Gövde rengi: <b>${r.ad}</b></div><div class="ray-yer"></div>
       <div class="bel-l">Bel lastiği: <b data-bel-ad></b></div>
       <div class="beller" role="group" aria-label="${r.ad} gövde için bel lastiği">${KOMBILER.filter(k => k.govde === g).map(k => `<span class="bk"><button type="button" data-sku="${k.sku}" aria-label="${R[k.bel].ad} bel lastiği${k.kosullu ? ", testten sonra" : ""}" title="${S.kombiAd(k.sku)}${k.kosullu ? ", haslık testinden sonra" : ""}"><img data-src="${yol(SF(k.img_k))}" alt="" decoding="async"><i style="--b:${R[k.bel].hex}"></i></button><span aria-hidden="true">${R[k.bel].ad}</span></span>`).join("")}</div>
@@ -798,7 +798,7 @@ function kartCiz(i) {
   if (kart.dataset.src === src) return; kart.dataset.src = src;
   const im = $$("img", kart), on = im.find(x => x.classList.contains("on")), yeni = on === im[0] ? im[1] : im[0], pr = new Image();
   kart.classList.remove("gorsel-yok"); if (!on) kart.classList.add("bekler");
-  pr.onload = () => { if (kart.dataset.src !== src) return; yeni.src = src; yeni.alt = `KOVAN, ${S.kombiAd(sku)}`; yeni.classList.add("on"); on && on.classList.remove("on"); kart.classList.remove("bekler"); };
+  pr.onload = () => { if (kart.dataset.src !== src) return; yeni.src = src; yeni.alt = `${S.isim(sku)}, ${S.kombiAd(sku)}`; yeni.classList.add("on"); on && on.classList.remove("on"); kart.classList.remove("bekler"); };
   pr.onerror = () => { if (kart.dataset.src !== src) return; delete kart.dataset.src; on && on.classList.remove("on"); kart.classList.remove("bekler"); kart.classList.add("gorsel-yok"); };
   pr.src = src;
 }
@@ -810,7 +810,7 @@ function panelSec(i, sku, ilk) {
   $("[data-bel-ad]", p).textContent = R[K[sku].bel].ad + (K[sku].kosullu ? " (testten sonra)" : "");
   const kart = $(".kart", p);
   if (!ilk) kartCiz(i); // ilk çizimde yalnız görünen renk yüklenir (vitrinKare)
-  $("span", kart).textContent = S.kombiAd(sku);
+  $("span", kart).textContent = `${S.isim(sku)} · ${S.kombiAd(sku)}`;
   if (!ilk) { kart.style.setProperty("--ky", "-8px"); setTimeout(() => kart.style.setProperty("--ky", "0px"), 220); }
 }
 paneller.forEach((p, i) => {
@@ -934,20 +934,20 @@ const MODEL_G = g => g >= 4; // model ve yakın çekim fotoğrafları kareyi dol
 // Tekli galerisinden açıldıysa o anki görünüm; ürün görünümleri renge göre zeminde, tam sığar
 function bGor() {
   const im = $("#buyut-img"), f = $("#buyut-f"); im.src = tKaynak(tSku, tGor); f.classList.toggle("urun", !MODEL_G(tGor)); f.dataset.gor = tGor; f.style.setProperty("--z", ZEMIN[K[tSku].govde]);
-  im.alt = tImg.alt; $("#buyut-ad").textContent = `${S.kombiAd(tSku)} · ${GOR_AD[tGor]} (${tGor + 1}/${GN})`; f.classList.remove("yakin"); }
+  im.alt = tImg.alt; $("#buyut-ad").textContent = `${S.isim(tSku)} · ${S.kombiAd(tSku)} · ${GOR_AD[tGor]} (${tGor + 1}/${GN})`; f.classList.remove("yakin"); }
 function buyutTekli() { bTekli = true; bSecim = false; bSku = tSku; bGor(); $("#buyut-t").hidden = true; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
 // Kendi Tamburun: ürünü büyük gör, oklarla tüm seçeneklerde gez, hazneye yükle
 let bSecim = false, bI = 0;
 function bSecGor() {
   const s = satilir[bI].sku, im = $("#buyut-img"), f = $("#buyut-f"); bSku = s; delete f.dataset.gor;
-  im.src = yol(SF(K[s].img)); im.alt = `KOVAN, ${S.kombiAd(s)}`; f.classList.add("urun"); f.classList.remove("yakin"); f.style.setProperty("--z", ZEMIN[K[s].govde]);
+  im.src = yol(SF(K[s].img)); im.alt = `${S.isim(s)}, ${S.kombiAd(s)}`; f.classList.add("urun"); f.classList.remove("yakin"); f.style.setProperty("--z", ZEMIN[K[s].govde]);
   $("#buyut-ad").textContent = `${S.kombiAd(s)} (${bI + 1}/${satilir.length})`;
   $("#buyut-t").textContent = oSk[oSec] === s ? `${T.GUN[oSec]} haznesinde` : `${T.GUN[oSec]} haznesine yükle`; }
 function buyutSecim(sku) { bTekli = true; bSecim = true; bI = Math.max(0, satilir.findIndex(c => c.sku === sku)); bSecGor();
   $("#buyut-t").hidden = false; $("#buyut-o").hidden = $("#buyut-s").hidden = false; buyutAc(); }
 function buyutAdim(d) { if (bSecim) { bI = (bI + d + satilir.length) % satilir.length; bSecGor(); return; }
   tGor = (tGor + d + GN) % GN; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === tGor)); tGoster(50, 50); bGor(); }
-function buyut(sku) { bTekli = false; bSecim = false; bSku = sku; delete $("#buyut-f").dataset.gor; const im = $("#buyut-img"); im.src = yol(MK(K[sku].img)); im.alt = `KOVAN kısa paçalı boxer, ${S.kombiAd(sku)}, üzerinde`; $("#buyut-ad").textContent = S.kombiAd(sku);
+function buyut(sku) { bTekli = false; bSecim = false; bSku = sku; delete $("#buyut-f").dataset.gor; const im = $("#buyut-img"); im.src = yol(MK(K[sku].img)); im.alt = `${S.isim(sku)} kısa paçalı boxer, ${S.kombiAd(sku)}, üzerinde`; $("#buyut-ad").textContent = `${S.isim(sku)} · ${S.kombiAd(sku)}`;
   $("#buyut-f").classList.remove("urun"); $("#buyut-t").hidden = false; $("#buyut-o").hidden = $("#buyut-s").hidden = true; buyutAc(); }
 // açık panel varken arka plan ne kayar ne odaklanır; kapanınca konum aynı kalır
 let kilitY = 0;
@@ -983,7 +983,7 @@ function tamburBuyut(tur) {
   $("#tb-ad").textContent = set ? set.ad : "Kendi Şarjörün";
   $("#tb-alt").textContent = set ? set.satir : `${dolu} / 7 hazne dolu.`;
   $("#tb-l").innerHTML = skus.map((s, i) => s
-    ? `<li><i style="--z:${ZEMIN[K[s].govde]}"><img src="${yol(SF(K[s].img))}" alt="KOVAN, ${S.kombiAd(s)}" loading="lazy" decoding="async"></i><b>${T.GUN[i]}</b><span>${S.kombiAd(s)}</span></li>`
+    ? `<li><i style="--z:${ZEMIN[K[s].govde]}"><img src="${yol(SF(K[s].img))}" alt="${S.isim(s)}, ${S.kombiAd(s)}" loading="lazy" decoding="async"></i><b>${T.GUN[i]}</b><span>${S.kombiAd(s)}</span></li>`
     : `<li class="bos"><i>${i + 1}</i><b>${T.GUN[i]}</b><span>Boş hazne</span></li>`).join("");
   const b = $("#tbuyut"); tbDonus = acan(); b.hidden = false; b.scrollTop = 0; requestAnimationFrame(() => b.classList.add("on")); kilitle(true); $("#tb-k").focus();
 }
@@ -1053,7 +1053,7 @@ function sepetCiz(sonuc) {
   const s = S.oku(), acik = new Set($$(".s-renk[open]").map(x => x.closest(".s-oge").dataset.a));
   const gun7 = h => `<div class="gun7" aria-hidden="true">${h.map((k, i) => `<span><i style="--g:${R[K[k].govde].hex};--b:${R[K[k].bel].hex}"></i>${KISA[i]}</span>`).join("")}</div>`;
   const satir = s.map(x => { const bd = S.beden(x), n = x.adet || 1, a = x.anahtar.replace(/"/g, "&quot;");
-    const alt = x.hazneler ? `7 × KOVAN · Beden ${bd}` : x.detay;
+    const alt = x.hazneler ? `7 boxer · Beden ${bd}` : x.detay;
     return `<div class="s-oge" data-a="${a}"><img src="${yol(x.img)}" alt="" width="68" height="68"><div><b>${x.ad}</b><small>${alt}</small></div><span>${fmt(x.fiyat * n)}</span>${x.hazneler ? gun7(x.hazneler) : ""}
       ${x.hazneler ? `<details class="s-renk"${acik.has(x.anahtar) ? " open" : ""}><summary>Günlere göre renkler</summary><ol>${x.hazneler.map((k, i) => `<li>${T.GUN[i]}: ${S.kombiAd(k)}</li>`).join("")}</ol></details>` : ""}
       <div class="s-kont"><button type="button" data-is="-" aria-label="Bir azalt">−</button><output aria-label="Adet">${n}</output><button type="button" data-is="+" aria-label="Bir artır"${n >= S.SINIR ? " disabled" : ""}>+</button>${x.tip === "CUSTOM7" ? '<button type="button" data-is="duzenle">Düzenle</button>' : ""}<button type="button" data-is="sil">Sil</button></div></div>`; });
@@ -1129,7 +1129,7 @@ function tGoster(ox, oy) {
     setTimeout(() => { if (no === tNo) tImg.src = src; g.remove(); }, 270);
   });
   }
-  tImg.alt = tGor === 5 ? `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}, yandan` : tGor === 6 ? `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}, arkadan` : tGor === 7 ? `${S.kombiAd(tSku)}, bel lastiği yakın çekim` : tGor === 8 ? `${R[K[tSku].govde].ad} kumaş yakın çekim` : tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}, üzerinde` : `KOVAN kısa paçalı boxer, ${S.kombiAd(tSku)}`;
+  tImg.alt = tGor === 5 ? `${S.isim(tSku)} kısa paçalı boxer, ${S.kombiAd(tSku)}, yandan` : tGor === 6 ? `${S.isim(tSku)} kısa paçalı boxer, ${S.kombiAd(tSku)}, arkadan` : tGor === 7 ? `${S.kombiAd(tSku)}, bel lastiği yakın çekim` : tGor === 8 ? `${R[K[tSku].govde].ad} kumaş yakın çekim` : tGor === 2 ? `${S.kombiAd(tSku)}, açık Fişek tüpte` : tGor === 3 ? "Kapalı Fişek tüp, pirinç kapak" : tGor === 4 ? `${S.isim(tSku)} kısa paçalı boxer, ${S.kombiAd(tSku)}, üzerinde` : `${S.isim(tSku)} kısa paçalı boxer, ${S.kombiAd(tSku)}`;
   const kk = (n, a) => { const m = $("img", tGb[n]); if (m.getAttribute("src") !== a) m.src = a; }; // aynı adresi yeniden atamak yüklemeyi yarıda kesiyordu
   kk(0, yol(SF(K[tSku].img_k))); kk(1, tKaynak(tSku, 1)); kk(2, tKaynak(tSku, 2)); kk(3, yol("img/fisek/fisek_kapali_1x.webp?v=8")); kk(4, yol(MK(K[tSku].img_k))); kk(5, MV(tSku, "_yan_k")); kk(6, MV(tSku, "_arka_k")); kk(7, MV(tSku, "_bel_k")); kk(8, yol(`img/model/${K[tSku].govde}_kumas_k.webp?v=8`));
 }
@@ -1146,7 +1146,7 @@ function tCiz(ox, oy) {
   tSahne.style.setProperty("--z", ZEMIN[k.govde] || "#DDD8CF"); $("#tekli").style.setProperty("--bgs", tonla(k.govde));
   // aynı gövdenin diğer bel seçenekleri önceden yüklensin (geçiş beklemesin)
   if (tYakin) setTimeout(() => K[tSku].govde === k.govde && KOMBILER.filter(c => c.govde === k.govde).forEach(c => { new Image().src = yol(SF(c.img)); }), 700); // önce ana fotoğraf iner
-  $("#t-ad").textContent = `KOVAN kısa paçalı boxer. ${S.kombiAd(tSku)}.`;
+  $("#t-ad").textContent = `${S.isim(tSku)} kısa paçalı boxer. ${S.kombiAd(tSku)}.`;
   $("#t-g").textContent = R[k.govde].ad; $("#t-b").textContent = R[k.bel].ad; $("#t-ozet").textContent = S.kombiAd(tSku);
   $("#t-govde").innerHTML = GOVDE.map(g => `<button type="button" aria-pressed="${g === k.govde}" aria-label="${R[g].ad} gövde" title="${R[g].ad}" style="--r:${R[g].hex};--t:${TIK(g)}"><i></i></button>`).join("");
   $("#t-bel").innerHTML = belSira(KOMBILER.filter(c => c.govde === k.govde), tSku);
@@ -1163,7 +1163,7 @@ tSahne.addEventListener("pointerleave", () => { tSahne.style.setProperty("--ry",
 function tekliAc(sku, bedene) { clearTimeout(tasiT); tSku = sku; tGor = 0; tGb.forEach((x, j) => x.setAttribute("aria-pressed", j === 0)); tCiz(50, 50); if (bedene) bedeneGit($("#tekli [data-beden]")); else bolumeGit("tekli"); }
 $("#marka-git").addEventListener("click", e => { e.preventDefault(); tekliAc("OI-02-GCE-GCE"); });
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); tYakin = true; tCiz(); } }, { rootMargin: "350px 0px" }).observe($("#tekli"));
-ekle("tekli", () => K[tSku].kosullu ? "Bu kombinasyon haslık testinden sonra satışa çıkacak." : !beden ? "Önce bedenini seç." : null, () => S.tekli(tSku, beden), () => `Tekli, ${S.kombiAd(tSku)}, ${beden} sepette.`,
+ekle("tekli", () => K[tSku].kosullu ? "Bu kombinasyon haslık testinden sonra satışa çıkacak." : !beden ? "Önce bedenini seç." : null, () => S.tekli(tSku, beden), () => `${S.isim(tSku)}, ${S.kombiAd(tSku)}, ${beden} sepette.`,
   () => K[tSku].kosullu ? "Testten sonra" : !beden ? "Beden seç" : "Sepete ekle", h => { if (h.includes("beden")) bedenYon("tekli")(); else $("#t-bel").scrollIntoView({ behavior: AZ ? "auto" : "smooth", block: "center" }); });
 tCiz();
 
@@ -1277,7 +1277,7 @@ if (!AZ && matchMedia("(max-width:760px)").matches) new IntersectionObserver((g,
 function rafCiz(anim) {
   const s = SERI.find(x => x.id === kolId);
   $$("#seri-l button").forEach(b => { const o = b.dataset.id === kolId, l = b.parentElement; b.setAttribute("aria-pressed", o); if (o && anim) l.scrollTo({ left: b.offsetLeft - l.offsetLeft - 18, behavior: DAV() }); });
-  raf.innerHTML = s.ks.map((k, i) => `<button type="button" class="urun${anim && !AZ ? " gir" : ""}" style="animation-delay:${i * 25}ms" data-sku="${k.sku}"><div class="f"><img src="${yol(SF(k.img_k))}" alt="KOVAN, ${S.kombiAd(k.sku)}" loading="lazy" decoding="async" draggable="false"></div><b>${R[k.govde].ad}</b><small><i style="--b:${R[k.bel].hex}"></i>${R[k.bel].ad} bel${k.kosullu ? ", testten sonra" : ""}</small></button>`).join("");
+  raf.innerHTML = s.ks.map((k, i) => `<button type="button" class="urun${anim && !AZ ? " gir" : ""}" style="animation-delay:${i * 25}ms" data-sku="${k.sku}"><div class="f"><img src="${yol(SF(k.img_k))}" alt="${R[k.govde].isim}, ${S.kombiAd(k.sku)}" loading="lazy" decoding="async" draggable="false"></div><b>${R[k.govde].isim}</b><small><i style="--b:${R[k.bel].hex}"></i>${k.govde === k.bel ? R[k.govde].ad : `${R[k.govde].ad}, ${R[k.bel].ad} bel`}${k.kosullu ? ", testten sonra" : ""}</small></button>`).join("");
   $("#raf-say").textContent = `${s.ad}, ${s.ks.length} ürün`;
   raf.scrollLeft = 0; requestAnimationFrame(rafCubuk);
 }
