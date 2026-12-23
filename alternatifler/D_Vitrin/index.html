@@ -142,23 +142,27 @@ body.acik-panel header:not(.koyu) nav a.vurgu{color:inherit;text-decoration:unde
   .al{margin-top:12px;gap:2px 14px}.al .btn{min-height:48px}
 }
 /* üç satın alma yolu */
-.yollar{padding-block:clamp(32px,3.8vw,56px)!important}
-.yollar h2{font-weight:720;font-stretch:84%;font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.1;margin-bottom:18px}
-.yol-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.yol{position:relative;display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px solid var(--c);border-radius:8px;text-decoration:none;transition:border-color .2s}
-.yol:hover{border-color:var(--s)}
-.yol img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#D9D4CA}
-.yol span{display:block}
-.yol .y-ad{font-weight:700;font-size:1.25rem}
-.yol .y-ac{font-size:.9375rem;line-height:1.4;color:#B4BECB;margin-top:2px}
-.yol .y-f{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:8px}
-.yol .y-f small{font-family:AN;font-size:.875rem;color:#B4BECB}
-.yol .y-fark{font-size:.9rem;margin-top:3px}
-.yol .y-git{font-family:AN;font-size:1rem;color:var(--s);margin-top:8px}
-.yol:hover .y-git{color:var(--k)}
-#yollar{scroll-margin-top:0}
-@media (max-width:1100px){.yol{grid-template-columns:1fr;align-content:start}.yol img{aspect-ratio:3/2}}
-@media (max-width:760px){.yol-l{grid-template-columns:1fr;gap:8px}.yol img{aspect-ratio:1}}
+/* Nasıl almak istersin? · üç seçenek, yatık duran gerçek Oi tüpleri (parçalar: site/img/tup, kaynak fotoğraf kutu/05_tekli_kapali) */
+.bol.tp{padding:0;background:none;color:#0E1A2B;isolation:isolate;overflow:hidden;scroll-margin-top:0}
+.tp::before,.tp-foto{filter:brightness(1.14) saturate(.8)}.tp::before{content:"";position:absolute;inset:0;z-index:-1;background:#C1A99A}
+.tp-foto{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.tp-y{display:grid;gap:22px;padding:4px 16px 28px}
+.bol.tp h2{margin:0;font-size:1.55rem;font-stretch:115%;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:#0E1A2B}
+.oi-tup{--h:86px;--q:calc(var(--h)/387);--u:calc(var(--q)*405);position:relative;display:block;height:var(--h);color:#0E1A2B;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.oi-tup::before{content:"";position:absolute;left:3%;right:1%;bottom:-13px;height:26px;border-radius:50%;background:rgba(52,32,20,.62);filter:blur(9px)}
+.oi-tup .go{position:absolute;inset:0 var(--u) 0 0;border:0 solid transparent;border-image:url(../../site/img/tup/govde.webp?v=1) 0 132 0 146 fill/0 calc(var(--q)*132) 0 calc(var(--q)*146) stretch}
+.oi-tup .go::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--q)*146 - 2px);right:calc(var(--q)*132 - 2px);background:url(../../site/img/tup/orta.webp?v=1) 0 0/100% 100%}
+.oi-tup .ku{position:absolute;top:1.5%;height:97%;width:calc(var(--q)*360);max-width:none;left:calc(100% - var(--u) - var(--q)*132);transform-origin:20% 50%;transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+.oi-tup .ka{position:absolute;top:-2%;height:104%;right:0;width:calc(var(--q)*262);color:#4a2f0b;filter:drop-shadow(-4px 1px 3px rgba(20,10,4,.5));transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}.oi-tup .ka img{display:block;width:100%;height:100%}.oi-tup .ka svg{position:absolute;left:12%;top:50%;width:34%;margin-top:-17%;filter:drop-shadow(0 1px 0 rgba(255,232,180,.7))}
+.oi-tup .ya{position:absolute;left:calc(var(--q)*122);right:calc(var(--u) + var(--q)*142);top:0;bottom:0;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:8px;white-space:nowrap}
+.oi-tup b{font-size:1.16rem;font-weight:680;font-stretch:104%;letter-spacing:-.025em;line-height:1.15}.oi-tup small{grid-row:2;font-size:.875rem;color:#333C4B;margin-top:3px}.oi-tup em{grid-area:1/2/3/3;font-style:normal;font-weight:650;font-size:1rem}
+.oi-tup:hover .ka,.oi-tup:active .ka{transform:translateX(10px)}.oi-tup:hover .ku,.oi-tup:active .ku{transform:scaleX(1.18)}.oi-tup:focus-visible{outline:3px solid #0E1A2B;outline-offset:8px;border-radius:12px}
+.tp .onz{color:#0E1A2B;border-color:rgba(14,26,43,.45);margin:8px 0 0}
+@media (prefers-reduced-motion:no-preference){.tp-y.gor .ka{animation:tpka 1s cubic-bezier(.3,.8,.3,1)}.tp-y.gor .ku{animation:tpku 1s cubic-bezier(.3,.8,.3,1)}.tp-y.gor .oi-tup:nth-of-type(2) *{animation-delay:.2s}.tp-y.gor .oi-tup:nth-of-type(3) *{animation-delay:.4s}@keyframes tpka{45%{transform:translateX(10px)}}@keyframes tpku{45%{transform:scaleX(1.18)}}}
+@media (prefers-reduced-motion:reduce){.oi-tup .ka,.oi-tup .ku{transition:none}}
+@media (max-width:380px){.oi-tup{--h:80px}.oi-tup small{display:none}.oi-tup em{grid-area:2/1/3/2;font-weight:500;margin-top:2px}}
+@media (min-width:620px){.tp-foto{aspect-ratio:2/1}.tp-y{max-width:600px;margin:0 auto;padding-bottom:48px;gap:30px}.oi-tup{--h:104px}.bol.tp h2{font-size:1.9rem}.oi-tup b{font-size:1.45rem}.oi-tup small{font-size:1rem}.oi-tup em{font-size:1.2rem}}
+@media (min-width:1360px){.tp{display:grid;grid-template-columns:1.62fr 1fr;height:clamp(600px,41.7vw,800px)}.tp::before{background:linear-gradient(#A18C7D,#B09A8B 25%,#BAA597 50%,#B9A496)}.tp-foto{height:100%;aspect-ratio:auto;object-position:60% 50%;-webkit-mask:linear-gradient(90deg,#000 97.5%,transparent);mask:linear-gradient(90deg,#000 97.5%,transparent)}.tp-y{align-content:center;max-width:none;margin:0;padding:0 clamp(48px,4vw,80px) 0 20px;gap:32px}.oi-tup{--h:clamp(104px,7.4vw,128px)}.bol.tp h2{font-size:1.8rem}}
 /* bölümler */
 .bol{position:relative;z-index:2;padding:clamp(72px,5.5vw,84px) clamp(20px,5vw,80px);background:var(--l2)}
 .bol-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
@@ -474,9 +478,6 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   .bol-bas h2,.bas-u h2{font-size:2.1rem}
   .bas .fiyat-k{display:none}
   .bas .not{margin-top:6px}
-  .yol{grid-template-columns:92px minmax(0,1fr);gap:14px;padding:8px 26px 8px 8px}
-  .yol .y-ad{font-size:1.1rem}.yol .y-ac{margin-top:0}.yol .y-f{margin-top:2px}.yol .y-fark{margin-top:0}.yol .y-git{display:none}.yol .fiyat{font-size:1.5rem}
-  .yol::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border:solid var(--s);border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
   /* alt gezinme */
   .alt-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:65;background:rgba(8,17,29,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--c);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .alt-nav a,.alt-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;justify-content:center;background:none;border:0;padding:0;text-decoration:none;font-family:AN;font-size:.8125rem;color:var(--s);position:relative}
@@ -577,10 +578,12 @@ footer small{grid-column:1/-1;color:var(--s);font-family:AN;border-top:1px solid
   </div>
 </section>
 
-<section class="bol yollar" id="yollar" style="background:var(--l)">
-  <h2>Nasıl almak istersin?</h2>
-  <div class="yol-l" id="yol-l"></div>
-  <p class="onz">Önizleme: fiyatlar taslaktır, satış yapılmaz.</p>
+<section class="bol tp" id="yollar">
+  <img class="tp-foto" src="../../site/img/kutu/07_aile_k.webp?v=8" srcset="../../site/img/kutu/07_aile_k.webp?v=8 400w, ../../site/img/kutu/07_aile.webp?v=8 1536w" sizes="(min-width:1360px) 62vw, 100vw" width="1536" height="1024" alt="Lacivert yedili kutu ve yanında iki tekli tüp" loading="lazy" decoding="async">
+  <div class="tp-y" id="yol-l">
+    <h2>Nasıl almak istersin?</h2>
+    <p class="onz">Önizleme: fiyatlar taslaktır, satış yapılmaz.</p>
+  </div>
 </section>
 
 <section class="bol" id="tekli">
@@ -704,12 +707,11 @@ $$("[data-fiyat]").forEach(x => x.textContent = fmt(V.fiyat[x.dataset.fiyat]));
 // tutar, adet başı ve farklar yalnız V.fiyat'tan hesaplanır; fark pozitif değilse metin hiç yazılmaz
 const FY = V.fiyat, tam = n => (Number.isInteger(n) ? "" : "yaklaşık ") + fmt(Math.round(n)), taneYaz = k => "Tanesi " + tam(FY[k] / 7), tekliFark = k => FY.TEKLI * 7 - FY[k];
 $$("[data-tane]").forEach(x => { const k = x.dataset.tane, f = tekliFark(k); x.textContent = taneYaz(k) + (f > 0 ? `, yedi tekliden ${fmt(f)} az` : ""); });
-{ const oz = FY.CUSTOM7 - FY.SET7, f = tekliFark("SET7");
-  $("#yol-l").innerHTML = [
-    ["tekli", "kutu/06_tekli_acik_k", "Tekli", "Gövdeyi ve bel lastiğini seç. Fişek tüpte.", "TEKLI", "tek boxer", "", "Tekli seç"],
-    ["tamdolu", "kutu/03_7li_ustten_k", "Tam Dolu 7'li", "Yedi boxer. Renkleri biz seçtik.", "SET7", taneYaz("SET7"), f > 0 ? `Yedi tekliden ${fmt(f)} az` : "", "Setlere bak"],
-    ["ozel", "tambur/foto_bos_1x", "Kendi Şarjörün", "Yedi boxer. Her rengini sen seç.", "CUSTOM7", taneYaz("CUSTOM7"), oz > 0 ? `${fmt(oz)} farkla renkler senin` : "", "Tasarlamaya başla"]
-  ].map(([id, g, ad, ac, k, bir, fark, git]) => `<a class="yol" href="#${id}"><img src="${yol(`img/${g}.webp?v=8`)}" alt="" width="400" height="400" loading="lazy" decoding="async"><span><span class="y-ad">${ad}</span><span class="y-ac">${ac}</span><span class="y-f"><span class="fiyat">${fmt(FY[k])}</span><small>${bir}</small></span>${fark ? `<span class="y-fark">${fark}</span>` : ""}<span class="y-git">${git}</span></span></a>`).join(""); }
+{ const kap = $("#yol-l"), g = n => yol(`img/tup/${n}.webp?v=1`);
+  $("h2", kap).insertAdjacentHTML("afterend", [["tekli", "k1", "Tekli", "Bir boxer, rengini seç", "TEKLI"], ["tamdolu", "k7", "Tam Dolu 7'li", "Renkleri biz seçtik", "SET7"], ["ozel", "k0", "Kendi Şarjörün", "Renkleri sen seç", "CUSTOM7"]]
+    .map(([id, q, ad, ac, k]) => `<a class="oi-tup" href="#${id}"><img class="ku" src="${g(q)}" alt="" width="360" height="372"><span class="go"></span><span class="ka"><img src="${g("kapak")}" alt="" width="262" height="403"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="ya"><b>${ad}</b> <small>${ac}</small> <em>${fmt(FY[k])}</em></span></a>`).join(""));
+  // kapaklar bölüme gelince bir kez aralanır: basılabildikleri anlaşılsın
+  new IntersectionObserver((es, io) => { if (es.some(x => x.isIntersecting)) { io.disconnect(); kap.classList.add("gor"); } }, { threshold: .6 }).observe(kap); }
 // O01: ürün bilgisi tek kaynaktan (veri.js model.kumas); "taslak" notu orada kesinleşince kendiliğinden kalkar
 const [KUMAS, KUMAS_NOT] = V.model.kumas.replace(/\)$/, "").split(" ("), TS = V.teslimat || {};
 const BILGI = { tekli: "1 kısa paçalı boxer, siyah Fişek tüp, pirinç kapak. Boxer lacivert karton şeride sarılı gelir.", tamdolu: "7 kısa paçalı boxer, lacivert şarjör kutu. Yedi hazne, her günde bir rulo.", ozel: "Seçtiğin 7 boxer, lacivert şarjör kutu. Her boxer kendi gününün haznesinde." };
