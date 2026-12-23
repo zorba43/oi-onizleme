@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oi · D · Vitrin (önizleme)</title>
-<link rel="preload" as="image" href="../../site/img/model/OI-02-GCE-GCE.webp?v=8" fetchpriority="high">
+<link rel="preload" as="image" href="../../site/img/model/OI-02-FLD-FLD.webp?v=8" fetchpriority="high">
 <link rel="icon" href="../../site/img/logo/Oi_logo_pirinc.svg">
 <style>
 @font-face{font-family:A;src:url(../../site/font/Archivo-VF.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -23,6 +23,7 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 h1,h2,h3,p{margin:0}
 .tane{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .onizleme{position:fixed;left:14px;bottom:12px;z-index:60;font-family:AN;font-size:.8125rem;color:var(--s);opacity:.8}
+body.acik-panel .onizleme{color:var(--l);opacity:1}
 
 /* açılış: şarjör döner ve kilitlenir, mermi yuvaya sürülür, slogan açılır, logo üst menüdeki yerine uçar */
 .giris{position:fixed;inset:0;z-index:200;display:grid;place-items:center;cursor:pointer}
@@ -695,7 +696,7 @@ const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [..
 const AZ = T.AZ, Q = new URLSearchParams(location.search), B = V.bedenler;
 const KOMBILER = V.kombinasyonlar;
 const SF = p => p.replace("img/urun/", "img/urun/seffaf/") + "?v=8", MK = p => p.replace("img/urun/", "img/model/") + "?v=8"; // v3: Codex model fotoğrafları (eski önbellek görünmesin) // fonu kaldırılmış ürün
-const SIRA = ["GCE","BRT","KRS","DMN","KBL","ATS","KND","FLD"].filter(g => KOMBILER.some(k => k.govde === g));
+const SIRA = ["FLD","KND","ATS","KBL","DMN","KRS","BRT","GCE"].filter(g => KOMBILER.some(k => k.govde === g));
 const GOVDE = SIRA;
 const SATIR = { GCE:"Markanın kendi rengi. Gece mavisi, sessiz ve derin.", BRT:"Barut. Her şeyin altına giyilen siyah.", KRS:"Kurşun. Siyaha en yakın gri, daha yumuşak.", DMN:"Duman melanj. Hafif, açık, gündelik.", KBL:"Kobalt. Şarjörün canlı yüzü.", ATS:"Ateş. Hafta sonu için bir kırmızı.", KND:"Kahverengi. Sıcak, toprak bir koyu ton.", FLD:"Fildişi. Işığı toplayan açık ton." };
 let beden = null; try { beden = localStorage.getItem("oi_d_beden"); } catch (e) {}
@@ -1107,7 +1108,7 @@ const bedenYon = tur => () => bedeneGit($(`[data-ekle="${tur}"]`).closest(".iki"
 const ZEMIN = { GCE: "#DDD2BF", BRT: "#D3CFC8", KRS: "#D6DCE2", DMN: "#1C2B41", KBL: "#E6DCC8", ATS: "#DAD3CA", KND: "#D3DEE3", FLD: "#3A2F26" };
 // şarjör siyah kutu: zemin hep açık kalır, rengin tonunu taşır
 const ZEMIN_T = { ...ZEMIN, DMN: "#D6DCE2", FLD: "#E4D9C6" };
-var tSku = secili.GCE, tYakin = false; let tGor = 0; // tYakin: galeri görselleri bölüm yaklaşınca yüklenir
+var tSku = secili[SIRA[0]], tYakin = false; let tGor = 0; // tYakin: galeri görselleri bölüm yaklaşınca yüklenir
 const tImg = $("#t-img"), tSahne = $("#t-sahne"), tGb = $$(".gorunum button", tSahne);
 const MV = (s, ek) => yol(MK(K[s].img).replace(".webp", ek + ".webp"));
 const tKaynak = (s, g) => g === 5 ? MV(s, "_yan") : g === 6 ? MV(s, "_arka") : g === 7 ? MV(s, "_bel") : g === 8 ? yol(`img/model/${K[s].govde}_kumas.webp?v=8`) : g === 1 ? yol(`img/rulo/${R[K[s].govde].dosya}_yan.webp?v=8`) : g === 2 ? yol(`img/fisek/${R[K[s].govde].dosya}_acik.webp?v=8`) : g === 3 ? yol("img/fisek/fisek_kapali.webp?v=8") : g === 4 ? yol(MK(K[s].img)) : yol(SF(K[s].img));
